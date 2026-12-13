@@ -37,6 +37,7 @@
   const menuNote = $('[data-vmenu-note]');
   const menuCopied = $('[data-vmenu-copied]');
   let waDelay = 3000;
+  let shownPairing = { code: '', at: 0 };
 
   const redirectLogin = () => window.location.replace('login');
 
@@ -121,9 +122,13 @@
     }
     if (pairBtn) pairBtn.disabled = !available || isCloud;
     if (pairNumberEl) pairNumberEl.disabled = !available || isCloud;
+
+    if (state.pairingCode) shownPairing = { code: state.pairingCode, at: Date.now() };
+    if (state.connected || state.error) shownPairing = { code: '', at: 0 };
+    const keepPairing = Boolean(shownPairing.code) && Date.now() - shownPairing.at < 120000;
     if (pairCodeEl) {
-      pairCodeEl.hidden = !state.pairingCode;
-      pairCodeEl.textContent = state.pairingCode ? `Kode pairing: ${state.pairingCode}` : '';
+      pairCodeEl.hidden = !keepPairing;
+      pairCodeEl.textContent = keepPairing ? `Kode pairing: ${shownPairing.code} (berlaku beberapa menit)` : '';
     }
     if (qrEl) {
       qrEl.replaceChildren();
@@ -184,7 +189,12 @@
       const state = await api('/api/wa/status');
       renderWa(state);
       setWaError('');
-      waDelay = state.available === false || state.status === 'unavailable' ? 15000 : 3000;
+      waDelay =
+        state.available === false || state.status === 'unavailable'
+          ? 15000
+          : state.status === 'qr' || state.mode === 'pairing'
+            ? 1500
+            : 3000;
     } catch (error) {
       setWaError(error.message);
       waDelay = 15000;

@@ -1698,7 +1698,7 @@ h4 {
 }
 
 .wa-qr-wrap img {
-  width: min(100%, 260px);
+  width: min(100%, 280px);
   height: auto;
   border-radius: 12px;
   background: #fff;
