@@ -235,3 +235,100 @@ test('searchSong prefers word-synced BiniLyrics/lrc.red or LyricsPlus over line-
   assert.equal(track.lines[0].words.length, 2);
   assert.equal(track.lines[0].end, 25.388);
 });
+
+test('parseTtml preserves nested x-bg spans without dropping syllable timings', () => {
+  const xml = `
+    <tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata">
+      <body>
+        <div>
+          <p begin="10.0" end="14.5">
+            <span begin="10.0" end="11.2">Satu</span>
+            <span ttm:role="x-bg"><span begin="11.5" end="13.2">(Ooh)</span></span>
+          </p>
+        </div>
+      </body>
+    </tt>
+  `;
+  const parsed = parseTtml(xml);
+  assert.equal(parsed.lines.length, 1);
+  assert.deepEqual(parsed.lines[0].words, [
+    { time: 10, end: 11.2, text: 'Satu' },
+    { time: 11.5, end: 13.2, text: '(Ooh)' }
+  ]);
+});
+
+test('searchSong avoids wrong-duration word-synced versions and refines mismatched YouTube audio', async () => {
+  const ytQueries = [];
+  const track = await withFetch(
+    async (url) => {
+      const target = String(url);
+      if (target.includes('itunes.apple.com')) {
+        return jsonResponse({
+          results: [
+            {
+              trackName: 'Komang',
+              artistName: 'Raim Laode',
+              collectionName: 'Komang',
+              artworkUrl100: '',
+              trackTimeMillis: 222000
+            }
+          ]
+        });
+      }
+      if (target.includes('lrclib.net/api/get')) {
+        return jsonResponse({
+          trackName: 'Komang',
+          artistName: 'Raim Laode',
+          duration: 222,
+          syncedLyrics: '[00:12.00]Dari kejauhan tergambar'
+        });
+      }
+      if (target.includes('lrclib.net/api/search')) return jsonResponse([]);
+      if (target.includes('lyrics-api.binimum.org/getLyrics')) {
+        return jsonResponse({
+          results: [
+            {
+              track_name: 'Komang (Sped Up)',
+              artist_name: 'Raim Laode',
+              duration: 165,
+              timing_type: 'word',
+              lyricsUrl: 'https://lrc.red/s/WRONG.ttml'
+            }
+          ]
+        });
+      }
+      if (target.includes('lrc.red/s/WRONG.ttml')) {
+        return textResponse(
+          '<tt xmlns="http://www.w3.org/ns/ttml"><body dur="2:45.000"><div><p begin="8.0" end="10.0"><span begin="8.0" end="10.0">Dari</span></p></div></body></tt>'
+        );
+      }
+      if (target.includes('lyricsplus.')) return jsonResponse({}, false, 404);
+      if (target.includes('/api/ytplay')) {
+        const parsed = new URL(target);
+        const q = parsed.searchParams.get('q') || '';
+        ytQueries.push(q);
+        if (q.includes('official audio')) {
+          return rawResponse({
+            status: true,
+            title: 'Raim Laode - Komang (Official Audio)',
+            duration: 222,
+            data: { filename: 'komang.mp3', extension: 'mp3', url: 'https://cdn.example.com/studio.mp3' }
+          });
+        }
+        return rawResponse({
+          status: true,
+          title: 'Komang Sped Up TikTok Version',
+          duration: 165,
+          data: { filename: 'sped.mp3', extension: 'mp3', url: 'https://cdn.example.com/sped.mp3' }
+        });
+      }
+      return rawResponse({ status: false });
+    },
+    () => searchSong('Komang')
+  );
+
+  assert.equal(track.lyricsSource, 'lrclib');
+  assert.equal(track.audioUrl, 'https://cdn.example.com/studio.mp3');
+  assert.ok(ytQueries.some((q) => q.includes('official audio')));
+});
+

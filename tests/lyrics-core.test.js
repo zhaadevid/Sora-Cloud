@@ -75,3 +75,34 @@ test('distributeWords avoids rushing lines followed by long idle gaps', () => {
   assert.ok(totalDuration >= 6, `expected >= 6s, got ${totalDuration}`);
   assert.ok(totalDuration <= 14, `expected <= 14s, got ${totalDuration}`);
 });
+
+test('LRC parsing preserves trailing word end timestamp and line end', () => {
+  const [line] = parseLrc('[00:10.00]<00:10.00>Halo <00:11.00>dunia<00:12.50>');
+  assert.equal(line.end, 12.5);
+  assert.deepEqual(line.words, [
+    { time: 10, text: 'Halo' },
+    { time: 11, text: 'dunia', end: 12.5 }
+  ]);
+});
+
+test('distributeWords matches normal/fast vocal pace without dragging short lines over gaps', () => {
+  const fastLines = [
+    { time: 0, text: 'Satu dua tiga empat' },
+    { time: 2, text: 'Lima enam tujuh delapan' },
+    { time: 4, text: 'Hold on' },
+    { time: 16, text: 'Sembilan sepuluh sebelas' }
+  ];
+  const paceFactor = estimateTrackPace(fastLines);
+  assert.ok(paceFactor < 1, `expected < 1 paceFactor, got ${paceFactor}`);
+
+  const words = distributeWords('Hold on', 4, 16, 14, { paceFactor });
+  const totalDuration = words[words.length - 1].end - words[0].time;
+  assert.ok(totalDuration < 4, `expected < 4s for short fast phrase, got ${totalDuration}`);
+});
+
+test('distributeWords spans cleanly to explicitEnd when provided', () => {
+  const words = distributeWords('Mimpi adalah kunci', 10, 13.5, 14, { explicitEnd: true });
+  const lastEnd = words[words.length - 1].end;
+  assert.ok(lastEnd >= 13.3 && lastEnd <= 13.5, `expected end near 13.5, got ${lastEnd}`);
+});
+

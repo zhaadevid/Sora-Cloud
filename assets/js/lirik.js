@@ -29,6 +29,37 @@
   let scrollLastTs = 0;
   let userScrollUntil = 0;
   let searchSeq = 0;
+  let isBuffering = false;
+  let clockBaseAudio = 0;
+  let clockBasePerf = 0;
+  let lastObservedAudio = -1;
+
+  const anchorClock = (time) => {
+    const t = Number.isFinite(time) && time >= 0 ? time : 0;
+    clockBaseAudio = t;
+    clockBasePerf = performance.now();
+    lastObservedAudio = t;
+  };
+
+  const getSyncedAudioTime = () => {
+    if (!audio) return 0;
+    const duration = Number.isFinite(audio.duration) ? audio.duration : track?.duration || 0;
+    if (audio.ended && duration) return duration;
+    const raw = Number.isFinite(audio.currentTime) ? Math.max(0, audio.currentTime) : 0;
+    if (audio.paused || isBuffering || audio.readyState < 2) {
+      anchorClock(raw);
+      return raw;
+    }
+    const now = performance.now();
+    if (Math.abs(raw - lastObservedAudio) > 0.0005 || !clockBasePerf) {
+      anchorClock(raw);
+      return raw;
+    }
+    const rate = Number.isFinite(audio.playbackRate) && audio.playbackRate > 0 ? audio.playbackRate : 1;
+    const predicted = clockBaseAudio + ((now - clockBasePerf) / 1000) * rate;
+    const bounded = Math.min(raw + 0.22 * rate, Math.max(raw, predicted));
+    return duration > 0 ? Math.min(duration, bounded) : bounded;
+  };
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -136,8 +167,13 @@
       const lastSrcWord = lastLine.words[lastLine.words.length - 1];
       const lastWord = lastEntry.words[lastEntry.words.length - 1];
       if (lastWord) {
-        const srcEnd = Number.isFinite(lastSrcWord?.end) && lastSrcWord.end > lastSrcWord.time ? lastSrcWord.end : endTime;
-        lastWord.next = Math.max(lastWord.time + 0.3, Math.min(srcEnd, endTime));
+        let fallbackNext = endTime;
+        if (!explicitEnd && !Number.isFinite(lastSrcWord?.end) && lastEntry.words.length > 1) {
+          const avgDur = Math.max(0.35, (lastWord.time - lastEntry.words[0].time) / (lastEntry.words.length - 1));
+          fallbackNext = Math.min(endTime, lastWord.time + Math.max(0.8, Math.min(3.5, avgDur * 1.5)));
+        }
+        const srcEnd = Number.isFinite(lastSrcWord?.end) && lastSrcWord.end > lastSrcWord.time ? lastSrcWord.end : fallbackNext;
+        lastWord.next = Math.max(lastWord.time + 0.25, Math.min(srcEnd, endTime));
       }
       return;
     }
@@ -147,7 +183,7 @@
       lastLine.time,
       endTime,
       explicitEnd ? Math.max(14, endTime - lastLine.time) : 14,
-      { paceFactor: trackPace }
+      { paceFactor: trackPace, explicitEnd: Boolean(explicitEnd) }
     );
     if (updated.length !== lastEntry.words.length) return;
     updated.forEach((word, i) => {
@@ -172,6 +208,16 @@
       }
     };
 
+    const currentLine = index >= 0 ? track.lines[index] : null;
+    const nextLineStart = index >= 0 && index + 1 < track.lines.length ? track.lines[index + 1].time : Infinity;
+    const inInstrumentalBreak = Boolean(
+      currentLine &&
+        Number.isFinite(currentLine.end) &&
+        currentLine.end > currentLine.time &&
+        nextLineStart - currentLine.end > 1.5 &&
+        effectiveTime > currentLine.end + 0.45
+    );
+
     if (index !== active) {
       if (active >= 0) {
         lineEls[active]?.row.classList.remove('is-active');
@@ -179,11 +225,14 @@
       }
       active = index;
       lineEls.forEach((entry, i) => {
-        entry.row.classList.toggle('is-active', i === index);
-        entry.row.classList.toggle('is-past', index >= 0 && i < index);
+        entry.row.classList.toggle('is-active', i === index && !inInstrumentalBreak);
+        entry.row.classList.toggle('is-past', index >= 0 && (i < index || (i === index && inInstrumentalBreak)));
         if (i !== index) hideFill(entry);
       });
       scrollToLine(index);
+    } else if (index >= 0 && lineEls[index]) {
+      lineEls[index].row.classList.toggle('is-active', !inInstrumentalBreak);
+      lineEls[index].row.classList.toggle('is-past', inInstrumentalBreak);
     }
 
     if (index < 0) return;
@@ -216,7 +265,7 @@
   const syncProgressUi = () => {
     if (!audio) return;
     const duration = Number.isFinite(audio.duration) ? audio.duration : track?.duration || 0;
-    const current = audio.ended && duration ? duration : Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    const current = getSyncedAudioTime();
     updateActive(current);
     if (progressEl) progressEl.style.width = `${duration ? Math.min(100, (current / duration) * 100) : 0}%`;
     if (timeEl) timeEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
@@ -249,7 +298,7 @@
               line.time,
               effectiveLineEnd,
               explicitEnd ? Math.max(14, effectiveLineEnd - line.time) : 14,
-              { paceFactor: trackPace }
+              { paceFactor: trackPace, explicitEnd: Boolean(explicitEnd) }
             )
           : [];
       const words = [];
@@ -275,7 +324,11 @@
           wrap.appendChild(wordEl);
           if (wordIndex < lineWords.length - 1) wrap.appendChild(document.createTextNode(' '));
           const hardNext = lineWords[wordIndex + 1]?.time ?? effectiveLineEnd;
-          const wordNext = Number.isFinite(word.end) && word.end > word.time ? Math.min(word.end, hardNext) : hardNext;
+          let wordNext = Number.isFinite(word.end) && word.end > word.time ? Math.min(word.end, hardNext) : hardNext;
+          if (!Number.isFinite(word.end) && wordIndex === lineWords.length - 1 && !explicitEnd && lineWords.length > 1) {
+            const avgDur = Math.max(0.35, (word.time - lineWords[0].time) / (lineWords.length - 1));
+            wordNext = Math.min(hardNext, word.time + Math.max(0.8, Math.min(3.5, avgDur * 1.5)));
+          }
           words.push({
             el: wordEl,
             fill: wordFill,
@@ -335,6 +388,8 @@
   const resetAudioPlayback = () => {
     window.cancelAnimationFrame(raf);
     raf = 0;
+    isBuffering = false;
+    anchorClock(0);
     stopScrollAnim();
     if (audio && !audio.paused) audio.pause();
     setIcon('play');
@@ -424,6 +479,8 @@
   });
 
   audio?.addEventListener('play', () => {
+    isBuffering = false;
+    anchorClock(audio.currentTime);
     setIcon('pause');
     playBtn.setAttribute('aria-label', 'Jeda lagu');
     userScrollUntil = 0;
@@ -432,11 +489,32 @@
   });
 
   audio?.addEventListener('playing', () => {
+    isBuffering = false;
+    anchorClock(audio.currentTime);
     window.cancelAnimationFrame(raf);
     tick();
   });
 
+  audio?.addEventListener('waiting', () => {
+    isBuffering = true;
+    anchorClock(audio.currentTime);
+    syncProgressUi();
+  });
+
+  audio?.addEventListener('stalled', () => {
+    isBuffering = true;
+    anchorClock(audio.currentTime);
+    syncProgressUi();
+  });
+
+  audio?.addEventListener('ratechange', () => {
+    anchorClock(audio.currentTime);
+    syncProgressUi();
+  });
+
   audio?.addEventListener('pause', () => {
+    isBuffering = false;
+    anchorClock(audio.currentTime);
     setIcon('play');
     playBtn.setAttribute('aria-label', 'Putar lagu');
     window.cancelAnimationFrame(raf);
@@ -444,16 +522,20 @@
   });
 
   audio?.addEventListener('timeupdate', () => {
+    anchorClock(audio.currentTime);
     if (audio.paused) syncProgressUi();
   });
 
   audio?.addEventListener('seeked', () => {
+    isBuffering = false;
+    anchorClock(audio.currentTime);
     userScrollUntil = 0;
     syncProgressUi();
     scrollToLine(active);
   });
 
   audio?.addEventListener('ended', () => {
+    isBuffering = false;
     setIcon('play');
     playBtn.setAttribute('aria-label', 'Putar lagu');
     window.cancelAnimationFrame(raf);
@@ -461,6 +543,7 @@
   });
 
   audio?.addEventListener('loadedmetadata', () => {
+    anchorClock(audio.currentTime);
     syncLastLineTiming();
     if (timeEl) timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
   });
