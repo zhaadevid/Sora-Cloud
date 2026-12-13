@@ -1,8 +1,8 @@
 # Sora Cloud - Website
 
-Landing page, referensi command, dokumentasi, login, dan dashboard untuk **Zhaa MD**, WhatsApp multifunction bot. Tema **Liquid Glass** dengan palet susu dan terracotta. Login hanya melalui Google dengan Supabase, dan koneksi WhatsApp memakai QR Baileys.
+Landing page, referensi command, dokumentasi, login, dan dashboard untuk **Clint XD**, WhatsApp multifunction bot. Tema **Liquid Glass** dengan palet susu dan terracotta. Login hanya melalui Google dengan Supabase, dan koneksi WhatsApp memakai QR Baileys.
 
-Sora Cloud adalah nama situs; Zhaa MD adalah produk bot yang dipresentasikan di dalamnya.
+Sora Cloud adalah nama situs; Clint XD adalah produk bot yang dipresentasikan di dalamnya.
 
 ## Menjalankan
 
@@ -33,6 +33,8 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 | `privacy-policy.html` | Kebijakan Privasi di `/privacy-policy`. |
 | `terms-of-service.html` | Ketentuan Layanan di `/terms-of-service`. |
 | `404.html` | Halaman salah masuk untuk rute yang tidak ada. |
+
+URL bersih (tanpa `.html`) dipakai di seluruh situs: Vercel memakai `cleanUrls`, dan server lokal memetakan `/docs` ke `docs.html`.
 
 Tombol **Connect WhatsApp** di landing page menuju `login.html`; setelah login pengguna diarahkan ke `dashboard.html`.
 
@@ -178,7 +180,15 @@ Semua command memakai prefiks `.v`, misalnya `.vmenu`, `.vbrat`, `.vsticker`. `.
 
 Command `.lirikvid <judul lagu>` (juga `.vlirikvid`) mencari lagu, mengambil lirik tersinkron dari LRCLIB, dan membalas cuplikan lirik plus tautan ke `lirik.html`.
 
-Halaman `lirik.html` menampilkan artwork, judul, dan daftar lirik. Baris aktif diperbesar dan teksnya terisi mengikuti waktu lagu (efek karaoke) memakai `clip-path`, bukan gradien. Audio diambil dari endpoint YouTube Music gateway bila tersedia; jika tidak, lirik tetap tampil tanpa sinkronisasi. Bilah progres dapat diklik untuk seek, dan setiap baris lirik dapat diklik untuk melompat ke waktunya.
+Halaman `lirik.html` menampilkan artwork, judul, dan artis di atas daftar lirik pada panggung gelap dengan teks putih. Baris aktif diperbesar dan teksnya terisi mengikuti waktu lagu (efek karaoke) memakai `clip-path`, bukan gradien. Jika LRCLIB menyediakan timing per kata, tiap kata terisi sendiri secara halus. Audio diambil dari endpoint YouTube Music gateway bila tersedia; jika tidak, lirik tetap tampil tanpa sinkronisasi. Bilah progres dapat diklik untuk seek, dan setiap baris lirik dapat diklik untuk melompat ke waktunya.
+
+## System dan Inspect di WhatsApp
+
+- `.vping` mengirim menu box-drawing berisi platform, CPU, load, RAM, storage, uptime, versi Node, dan latensi ping jaringan.
+- `.vinspect <url>` mengambil status HTTP, judul, meta description, H1, server, ukuran, dan waktu respons. Jika Playwright/Chromium tersedia di server, bot juga mengirim screenshot; jika tidak, informasi teks tetap dikirim.
+- URL privat/localhost ditolak (SSRF), hanya `http`/`https`, dan redirect akhir divalidasi.
+
+Catatan: MCP Chrome DevTools adalah alat agen/IDE, bukan bagian runtime bot. Di server bot, fungsi screenshot memakai browser headless langsung melalui Playwright.
 
 ## Login Google dengan Supabase
 

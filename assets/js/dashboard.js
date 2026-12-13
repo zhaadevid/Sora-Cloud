@@ -6,7 +6,7 @@
   const configured = Boolean(config.url && config.anonKey && createClient) && window.location.protocol !== 'file:';
 
   if (!configured) {
-    window.location.replace('login.html');
+    window.location.replace('login');
     return;
   }
 
@@ -38,7 +38,7 @@
   const menuCopied = $('[data-vmenu-copied]');
   let waDelay = 3000;
 
-  const redirectLogin = () => window.location.replace('login.html');
+  const redirectLogin = () => window.location.replace('login');
 
   const renderUser = (user) => {
     const metadata = user?.user_metadata || {};

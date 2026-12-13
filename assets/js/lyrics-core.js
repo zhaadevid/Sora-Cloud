@@ -4,7 +4,30 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // Parses LRC text into sorted { time, text } lines.
+  const fractionMs = (fraction = '') =>
+    fraction.length === 3 ? Number(fraction) : fraction.length === 2 ? Number(fraction) * 10 : fraction.length === 1 ? Number(fraction) * 100 : 0;
+
+  // Enhanced LRC word timings: <mm:ss.xx>kata
+  const parseWords = (content, lineTime, offsetMs) => {
+    const tags = [...content.matchAll(/<(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?>/g)];
+    if (!tags.length) return [];
+
+    const words = [];
+    const lead = content.slice(0, tags[0].index).trim();
+    if (lead) words.push({ time: lineTime, text: lead });
+
+    tags.forEach((tag, index) => {
+      const from = tag.index + tag[0].length;
+      const to = index + 1 < tags.length ? tags[index + 1].index : content.length;
+      const text = content.slice(from, to).trim();
+      if (!text) return;
+      const time = Number(tag[1]) * 60 + Number(tag[2]) + fractionMs(tag[3]) / 1000 - offsetMs / 1000;
+      words.push({ time: Math.max(0, time), text });
+    });
+    return words;
+  };
+
+  // Parses LRC text into sorted { time, text, words } lines.
   const parseLrc = (text) => {
     if (!text) return [];
     const lines = [];
@@ -20,17 +43,13 @@
       const stamps = [...raw.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
       if (!stamps.length) continue;
 
-      const content = raw
-        .replace(/\[[^\]]*\]/g, '')
-        .replace(/<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>/g, '')
-        .trim();
+      const content = raw.replace(/\[[^\]]*\]/g, '').trim();
+      const plain = content.replace(/<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>/g, '').trim();
 
       for (const stamp of stamps) {
-        const fraction = stamp[3] || '';
-        const fractionMs =
-          fraction.length === 3 ? Number(fraction) : fraction.length === 2 ? Number(fraction) * 10 : fraction.length === 1 ? Number(fraction) * 100 : 0;
-        const time = Number(stamp[1]) * 60 + Number(stamp[2]) + fractionMs / 1000 - offsetMs / 1000;
-        lines.push({ time: Math.max(0, time), text: content });
+        const time = Math.max(0, Number(stamp[1]) * 60 + Number(stamp[2]) + fractionMs(stamp[3]) / 1000 - offsetMs / 1000);
+        const words = parseWords(content, time, offsetMs);
+        lines.push({ time, text: plain, ...(words.length ? { words } : {}) });
       }
     }
 

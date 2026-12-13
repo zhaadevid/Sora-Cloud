@@ -58,7 +58,7 @@
         sunGlowColor: 0xd9a38e
       });
     } catch (error) {
-      console.warn('[Zhaa MD] Efek Vanta tidak dapat dimuat.', error);
+      console.warn('[Clint XD] Efek Vanta tidak dapat dimuat.', error);
     }
   };
 
@@ -86,12 +86,12 @@
             await loadScript('assets/vendor/three.min.js');
             await loadScript('assets/vendor/vanta.clouds.min.js');
             initVanta();
-          })().catch((error) => console.warn('[Zhaa MD] Vanta dilewati.', error))
+          })().catch((error) => console.warn('[Clint XD] Vanta dilewati.', error))
         : Promise.resolve();
 
     const lottieTask = loadScript('assets/vendor/lottie.min.js')
       .then(initLottie)
-      .catch((error) => console.warn('[Zhaa MD] Lottie dilewati.', error));
+      .catch((error) => console.warn('[Clint XD] Lottie dilewati.', error));
 
     Promise.allSettled([vantaTask, lottieTask]);
   });

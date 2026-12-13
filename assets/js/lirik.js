@@ -53,26 +53,43 @@
     if (!track?.lines?.length) return;
     const index = core.activeLine(track.lines, time);
 
+    const hideFill = (entry) => {
+      if (!entry) return;
+      if (entry.fill) entry.fill.hidden = true;
+      for (const word of entry.words) word.fill.hidden = true;
+    };
+
     if (index !== active) {
       if (active >= 0) {
         lineEls[active]?.row.classList.remove('is-active');
-        if (lineEls[active]) lineEls[active].fill.hidden = true;
+        hideFill(lineEls[active]);
       }
       active = index;
       lineEls.forEach((entry, i) => {
         entry.row.classList.toggle('is-active', i === index);
         entry.row.classList.toggle('is-past', i < index);
-        if (i !== index) entry.fill.hidden = true;
+        if (i !== index) hideFill(entry);
       });
-      if (index >= 0) {
-        lineEls[index].fill.hidden = false;
-        scrollToLine(index);
-      }
+      if (index >= 0) scrollToLine(index);
     }
 
-    if (index >= 0) {
+    if (index < 0) return;
+    const entry = lineEls[index];
+
+    if (entry.words.length) {
+      for (const word of entry.words) {
+        const span = Math.max(0.05, word.next - word.time);
+        const progress = Math.min(1, Math.max(0, (time - word.time) / span));
+        word.fill.hidden = false;
+        word.fill.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
+      }
+      return;
+    }
+
+    if (entry.fill) {
       const progress = core.lineProgress(track.lines, index, time);
-      lineEls[index].fill.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
+      entry.fill.hidden = false;
+      entry.fill.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
     }
   };
 
@@ -87,22 +104,50 @@
 
   const renderLines = (lines) => {
     linesEl.replaceChildren();
-    lineEls = lines.map((line) => {
+    lineEls = lines.map((line, lineIndex) => {
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'lyric-line';
+      const nextLineTime = lines[lineIndex + 1]?.time ?? line.time + 4;
+      const words = [];
 
-      const base = document.createElement('span');
-      base.className = 'lyric-line-base';
-      base.textContent = line.text;
+      if (line.words?.length) {
+        const wrap = document.createElement('span');
+        wrap.className = 'lyric-words';
+        line.words.forEach((word, wordIndex) => {
+          const wordEl = document.createElement('span');
+          wordEl.className = 'lyric-word';
 
-      const fill = document.createElement('span');
-      fill.className = 'lyric-line-fill';
-      fill.setAttribute('aria-hidden', 'true');
-      fill.hidden = true;
-      fill.textContent = line.text;
+          const wordBase = document.createElement('span');
+          wordBase.className = 'lyric-word-base';
+          wordBase.textContent = word.text;
 
-      row.append(base, fill);
+          const wordFill = document.createElement('span');
+          wordFill.className = 'lyric-word-fill';
+          wordFill.setAttribute('aria-hidden', 'true');
+          wordFill.hidden = true;
+          wordFill.textContent = word.text;
+
+          wordEl.append(wordBase, wordFill);
+          wrap.appendChild(wordEl);
+          if (wordIndex < line.words.length - 1) wrap.appendChild(document.createTextNode(' '));
+          words.push({ fill: wordFill, time: word.time, next: line.words[wordIndex + 1]?.time ?? nextLineTime });
+        });
+        row.appendChild(wrap);
+      } else {
+        const base = document.createElement('span');
+        base.className = 'lyric-line-base';
+        base.textContent = line.text;
+
+        const fill = document.createElement('span');
+        fill.className = 'lyric-line-fill';
+        fill.setAttribute('aria-hidden', 'true');
+        fill.hidden = true;
+        fill.textContent = line.text;
+
+        row.append(base, fill);
+      }
+
       row.addEventListener('click', () => {
         if (!audio?.src) return;
         audio.currentTime = line.time;
@@ -110,7 +155,7 @@
       });
 
       linesEl.appendChild(row);
-      return { row, fill };
+      return { row, fill: row.querySelector('.lyric-line-fill'), words };
     });
   };
 

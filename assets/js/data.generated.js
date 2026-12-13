@@ -5,7 +5,7 @@
  */
 window.ZHAA_DATA = {
   "config": {
-    "name": "Zhaa MD",
+    "name": "Clint XD",
     "tagline": "One Bot. Endless Possibilities.",
     "description": "WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
     "version": "1.0.0",
@@ -1027,9 +1027,9 @@ window.ZHAA_DATA = {
     },
     {
       "name": ".ping",
-      "category": "Search & Utilities",
-      "description": "Mengukur latensi respons bot.",
-      "usage": ".ping",
+      "category": "Owner & System",
+      "description": "Menampilkan RAM, CPU, storage, platform, dan latensi server.",
+      "usage": ".vping",
       "status": "local"
     },
     {
@@ -1263,6 +1263,13 @@ window.ZHAA_DATA = {
       "category": "Downloader",
       "description": "Mencari lirik lagu dan membuka pemutar lirik Sora Cloud.",
       "usage": ".lirikvid <judul lagu>",
+      "status": "local"
+    },
+    {
+      "name": ".inspect",
+      "category": "Search & Utilities",
+      "description": "Mengambil informasi halaman web dan screenshot bila browser tersedia.",
+      "usage": ".vinspect <url>",
       "status": "local"
     }
   ]

@@ -6,12 +6,12 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sora-cloud.vercel.app/docs.html</loc>
+    <loc>https://sora-cloud.vercel.app/docs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sora-cloud.vercel.app/lirik.html</loc>
+    <loc>https://sora-cloud.vercel.app/lirik</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

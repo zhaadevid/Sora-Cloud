@@ -31,13 +31,13 @@
   client.auth
     .getSession()
     .then(({ data }) => {
-      if (data.session) window.location.replace('dashboard.html');
+      if (data.session) window.location.replace('dashboard');
     })
     .catch(() => setStatus('Sesi tidak dapat dibaca.'));
 
   googleButton?.addEventListener('click', async () => {
     setStatus('Mengalihkan ke Google...');
-    const redirectTo = new URL('dashboard.html', window.location.href).href;
+    const redirectTo = new URL('dashboard', window.location.href).href;
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo }

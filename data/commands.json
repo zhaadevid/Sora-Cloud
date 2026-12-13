@@ -526,9 +526,9 @@
   },
   {
     "name": ".ping",
-    "category": "Search & Utilities",
-    "description": "Mengukur latensi respons bot.",
-    "usage": ".ping",
+    "category": "Owner & System",
+    "description": "Menampilkan RAM, CPU, storage, platform, dan latensi server.",
+    "usage": ".vping",
     "status": "planned"
   },
   {
@@ -704,6 +704,13 @@
     "category": "Downloader",
     "description": "Mencari lirik lagu dan membuka pemutar lirik Sora Cloud.",
     "usage": ".lirikvid <judul lagu>",
+    "status": "planned"
+  },
+  {
+    "name": ".inspect",
+    "category": "Search & Utilities",
+    "description": "Mengambil informasi halaman web dan screenshot bila browser tersedia.",
+    "usage": ".vinspect <url>",
     "status": "planned"
   }
 ]

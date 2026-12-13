@@ -17,9 +17,24 @@ test('LRC parsing handles metadata, offsets, fractions, and multiple stamps', ()
   ]);
 });
 
-test('LRC parsing ignores empty lines and word-level tags', () => {
+test('LRC parsing ignores empty lines and keeps word-level tags in text', () => {
   const lines = parseLrc('[00:02.00] <00:02.00>Halo <00:02.50>dunia\n\n[00:04.00]');
-  assert.deepEqual(lines, [{ time: 2, text: 'Halo dunia' }]);
+  assert.equal(lines.length, 1);
+  assert.equal(lines[0].text, 'Halo dunia');
+  assert.deepEqual(lines[0].words, [
+    { time: 2, text: 'Halo' },
+    { time: 2.5, text: 'dunia' }
+  ]);
+});
+
+test('LRC parsing keeps per-word timings for enhanced lyrics', () => {
+  const [line] = parseLrc('[00:10.00]<00:10.00>Mimpi <00:11.25>adalah <00:12.50>kunci');
+  assert.equal(line.text, 'Mimpi adalah kunci');
+  assert.deepEqual(line.words, [
+    { time: 10, text: 'Mimpi' },
+    { time: 11.25, text: 'adalah' },
+    { time: 12.5, text: 'kunci' }
+  ]);
 });
 
 test('activeLine finds the current line', () => {

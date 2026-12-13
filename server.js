@@ -343,11 +343,11 @@ const handler = (request, response) => {
   }
 
   if (pathname === '/') pathname = '/index.html';
-  const pageAliases = {
-    '/privacy-policy': '/privacy-policy.html',
-    '/terms-of-service': '/terms-of-service.html'
-  };
-  if (pageAliases[pathname]) pathname = pageAliases[pathname];
+  // Clean URLs: /docs serves docs.html, matching Vercel's cleanUrls setting.
+  if (!path.extname(pathname)) {
+    const candidate = `${pathname.replace(/\/$/, '')}.html`;
+    if (isPublicPath(candidate)) pathname = candidate;
+  }
   if (!isPublicPath(pathname)) {
     sendNotFound(response);
     return;

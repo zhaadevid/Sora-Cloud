@@ -2,7 +2,7 @@
   "name": "sora-cloud-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Situs Sora Cloud: landing page, command reference, dan dokumentasi Zhaa MD.",
+  "description": "Situs Sora Cloud: landing page, command reference, dan dokumentasi Clint XD.",
   "scripts": {
     "start": "node server.js",
     "build:data": "node scripts/build-data.js",

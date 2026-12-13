@@ -151,6 +151,6 @@
   try {
     initDocsPage();
   } catch (error) {
-    console.error('[Zhaa MD]', error);
+    console.error('[Clint XD]', error);
   }
 })();

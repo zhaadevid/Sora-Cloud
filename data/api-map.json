@@ -269,6 +269,8 @@
     ".maintenance",
     ".logs",
     ".config",
-    ".lirikvid"
+    ".lirikvid",
+    ".ping",
+    ".inspect"
   ]
 }
