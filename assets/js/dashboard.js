@@ -30,6 +30,9 @@
   const noticeTextEl = $('[data-wa-notice-text]');
   const connectBtn = $('[data-wa-connect]');
   const logoutBtn = $('[data-wa-logout]');
+  const pairBtn = $('[data-wa-pair]');
+  const pairNumberEl = $('[data-wa-pair-number]');
+  const pairCodeEl = $('[data-wa-pair-code]');
   const menuEl = $('[data-vmenu-preview]');
   const menuNote = $('[data-vmenu-note]');
   const menuCopied = $('[data-vmenu-copied]');
@@ -116,6 +119,12 @@
       logoutBtn.disabled = !available || isCloud;
       logoutBtn.hidden = isCloud;
     }
+    if (pairBtn) pairBtn.disabled = !available || isCloud;
+    if (pairNumberEl) pairNumberEl.disabled = !available || isCloud;
+    if (pairCodeEl) {
+      pairCodeEl.hidden = !state.pairingCode;
+      pairCodeEl.textContent = state.pairingCode ? `Kode pairing: ${state.pairingCode}` : '';
+    }
     if (qrEl) {
       qrEl.replaceChildren();
       if (isCloud) {
@@ -136,6 +145,16 @@
         icon.setAttribute('aria-hidden', 'true');
         const text = document.createElement('span');
         text.textContent = 'WhatsApp terhubung.';
+        wrap.append(icon, text);
+        qrEl.appendChild(wrap);
+      } else if (state.pairingCode) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wa-placeholder';
+        const icon = document.createElement('i');
+        icon.className = 'fa-icon fa-solid fa-key';
+        icon.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.textContent = 'Masukkan kode pairing di WhatsApp → Perangkat tertaut → Tautkan dengan nomor telepon.';
         wrap.append(icon, text);
         qrEl.appendChild(wrap);
       } else if (state.qr) {
@@ -212,6 +231,40 @@
     } catch (error) {
       setWaError(error.message);
     }
+  });
+
+  let pairingBusy = false;
+  const requestPairing = async () => {
+    if (pairingBusy) return;
+    const number = (pairNumberEl?.value || '').trim();
+    if (!number) {
+      setWaError('Masukkan nomor WhatsApp terlebih dahulu.');
+      return;
+    }
+    pairingBusy = true;
+    setWaError('');
+    if (pairBtn) pairBtn.disabled = true;
+    try {
+      renderWa(
+        await api('/api/wa/pair', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ number })
+        })
+      );
+      window.clearTimeout(waTimer);
+      refreshWa();
+    } catch (error) {
+      setWaError(error.message);
+      if (pairBtn) pairBtn.disabled = false;
+    } finally {
+      pairingBusy = false;
+    }
+  };
+
+  pairBtn?.addEventListener('click', requestPairing);
+  pairNumberEl?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') requestPairing();
   });
 
   $('[data-wa-logout]')?.addEventListener('click', async () => {

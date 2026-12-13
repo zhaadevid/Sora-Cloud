@@ -133,7 +133,8 @@ Nama provider upstream tidak pernah ditampilkan di situs, dokumentasi, maupun re
 `lib/whatsapp.js` menjalankan koneksi WhatsApp lewat Baileys dari server Node lokal:
 
 - QR dibuat sebagai PNG data URL dan ditampilkan di dashboard.
-- Sesi disimpan di `.wa-auth/` (jangan di-commit).
+- Alternatif QR: masukkan nomor WhatsApp di dashboard lalu tekan **Minta kode** untuk mendapatkan kode pairing 8 digit (WhatsApp > Perangkat tertaut > Tautkan dengan nomor telepon).
+- Sesi disimpan di `.wa-auth/` (jangan di-commit). Saat server restart, sesi yang tersimpan otomatis dilanjutkan.
 - Reconnect otomatis; logout menghapus folder sesi.
 - Pesan `.vmenu` membalas menu ASCII berisi semua command dengan prefiks `.v`.
 - Pesan `.v<command>` diteruskan ke gateway API.
@@ -291,6 +292,7 @@ npm run build:data
 | `GET /api/vmenu` | Teks menu ASCII dan jumlah command. |
 | `GET /api/wa/status` | Status konektor WhatsApp, QR, dan pengguna. |
 | `POST /api/wa/connect` | Memulai koneksi dan pembuatan QR. |
+| `POST /api/wa/pair` | Minta kode pairing untuk nomor WhatsApp. |
 | `POST /api/wa/logout` | Logout dan hapus sesi. |
 | `GET|POST /api/wa/webhook` | Verifikasi dan penerimaan webhook WhatsApp Cloud API. |
 

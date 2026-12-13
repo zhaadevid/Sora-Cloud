@@ -76,6 +76,19 @@
           </button>
         </div>
 
+        <div class="wa-pair">
+          <label class="wa-pair-label" for="wa-pair-number">Atau tautkan dengan kode pairing</label>
+          <div class="wa-pair-row">
+            <input class="wa-pair-input" id="wa-pair-number" data-wa-pair-number type="tel" inputmode="numeric" autocomplete="tel" placeholder="6281234567890" aria-describedby="wa-pair-help">
+            <button class="btn btn-outline btn-sm" type="button" data-wa-pair>
+              <i class="fa-icon fa-solid fa-key" aria-hidden="true"></i>
+              Minta kode
+            </button>
+          </div>
+          <p class="wa-pair-help" id="wa-pair-help">Masukkan nomor dengan kode negara. Lalu buka WhatsApp &rarr; Perangkat tertaut &rarr; Tautkan dengan nomor telepon.</p>
+          <p class="wa-pair-code" data-wa-pair-code hidden></p>
+        </div>
+
         <dl class="wa-meta">
           <div><dt>Nomor</dt><dd data-wa-user>Belum terhubung</dd></div>
           <div><dt>Mode</dt><dd data-wa-mode>-</dd></div>

@@ -1698,7 +1698,7 @@ h4 {
 }
 
 .wa-qr-wrap img {
-  width: min(100%, 220px);
+  width: min(100%, 260px);
   height: auto;
   border-radius: 12px;
   background: #fff;
@@ -1829,6 +1829,74 @@ h4 {
   min-height: 1em;
   margin-top: 6px;
   color: var(--accent-text);
+}
+
+.wa-pair {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.wa-pair-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted-strong);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wa-pair-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wa-pair-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.wa-pair-input::placeholder {
+  color: var(--muted);
+}
+
+.wa-pair-input:focus {
+  border-color: var(--accent-line);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.wa-pair-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wa-pair-help {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.dashboard-card .wa-pair-code {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: #6f2f1d;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-align: center;
 }
 
 /* Legal pages ------------------------------------------------------------- */

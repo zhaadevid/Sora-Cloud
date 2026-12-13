@@ -154,6 +154,7 @@ const handler = (request, response) => {
 
   const waAction =
     url.pathname === '/api/wa/connect' ||
+    url.pathname === '/api/wa/pair' ||
     url.pathname === '/api/wa/logout' ||
     url.pathname === '/api/wa/webhook';
   if (request.method !== 'GET' && request.method !== 'HEAD' && !(waAction && request.method === 'POST')) {
@@ -273,6 +274,20 @@ const handler = (request, response) => {
         );
         return;
       }
+      if (url.pathname === '/api/wa/pair') {
+        if (useCloud()) {
+          sendJson(response, 200, { ...cloud.getState(), detail: 'Cloud API tidak memakai kode pairing.' });
+          return;
+        }
+        try {
+          const raw = await readRawBody(request);
+          const body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
+          sendJson(response, 200, await getWhatsapp().requestPairing(body.number));
+        } catch {
+          sendJson(response, 400, { ok: false, error: 'Body harus JSON dengan field number.' });
+        }
+        return;
+      }
       if (url.pathname === '/api/wa/logout') {
         sendJson(
           response,
@@ -365,6 +380,13 @@ if (require.main === module) {
     console.log(`Sora Cloud berjalan di http://${host}:${port}`);
     console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
   });
+
+  // Resume the saved WhatsApp session automatically after a restart.
+  if (fs.existsSync(path.join(root, '.wa-auth', 'creds.json'))) {
+    getWhatsapp()
+      .start()
+      .catch((error) => console.warn('[whatsapp] gagal melanjutkan sesi:', error.message));
+  }
 }
 
 module.exports = handler;
