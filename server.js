@@ -77,6 +77,7 @@ const MIME = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8'
 };
 
@@ -128,6 +129,9 @@ const isPublicPath = (pathname) =>
   pathname === '/dashboard.html' ||
   pathname === '/404.html' ||
   pathname === '/robots.txt' ||
+  pathname === '/sitemap.xml' ||
+  pathname === '/favicon.ico' ||
+  pathname === '/favicon.png' ||
   pathname.startsWith('/assets/');
 
 const handler = (request, response) => {
