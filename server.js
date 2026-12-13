@@ -20,7 +20,9 @@ let whatsapp;
 const getWhatsapp = () => (whatsapp ??= require('./lib/whatsapp'));
 
 const root = __dirname;
-const port = Number(process.env.PORT) || 3000;
+// Pterodactyl/panel eggs usually expose the allocated port as SERVER_PORT.
+const port = Number(process.env.PORT || process.env.SERVER_PORT || process.env.MAIN_PORT) || 3000;
+const host = process.env.HOST || '0.0.0.0';
 
 // Minimal .env loader so local development matches Vercel environment variables.
 const envFile = path.join(root, '.env');
@@ -355,8 +357,8 @@ const handler = (request, response) => {
 const server = http.createServer(handler);
 
 if (require.main === module) {
-  server.listen(port, () => {
-    console.log(`Sora Cloud berjalan di http://localhost:${port}`);
+  server.listen(port, host, () => {
+    console.log(`Sora Cloud berjalan di http://${host}:${port}`);
     console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
   });
 }

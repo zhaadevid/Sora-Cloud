@@ -197,6 +197,24 @@ Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak 
 
 Vercel cocok untuk situs, gateway, dan login. Konektor WhatsApp Baileys sebaiknya dijalankan di server Node persisten.
 
+## Hosting di panel Pterodactyl
+
+Pterodactyl menjalankan proyek ini sebagai server Node di dalam container, bukan sebagai situs statis. Cara ini cocok untuk konektor Baileys karena proses tetap hidup dan folder sesi tersimpan di volume server.
+
+1. **Egg/runtime**: buat server dengan egg Node.js dan pilih Node **20 atau 22** (Baileys membutuhkan Node >= 20). Alokasikan minimal **1 GB RAM**.
+2. **Upload**: masukkan isi proyek (bukan folder pembungkusnya) ke `/home/container`, lalu unzip.
+3. **Install dependency** dari console panel:
+   ```bash
+   npm install --omit=dev
+   ```
+4. **Konfigurasi**: buat `.env` dari `.env.example`, lalu isi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan (opsional) `WA_*` atau `SORA_API_KEY`.
+5. **Startup command**: `node server.js` (atau `npm start`).
+6. **Port**: cukup satu alokasi port. `server.js` membaca `PORT`, `SERVER_PORT`, atau `MAIN_PORT` dari panel, dan listen di `0.0.0.0`. Jika egg tidak menyediakan variabel itu, tambahkan `PORT=<port alokasi>` ke `.env`.
+7. **Domain/OAuth**: Supabase Site URL dan Redirect URLs harus memuat alamat panel yang dibuka pengguna, misalnya `http://IP:PORT` atau `https://wa.domain-anda/dashboard.html` jika memakai reverse proxy.
+8. **Sesi WhatsApp**: `.wa-auth/` berada di `/home/container` dan bertahan selama volume server tidak dihapus. Jangan hapus folder itu kecuali ingin logout.
+
+Console panel adalah pengganti terminal lokal: `npm run build:data` juga bisa dijalankan di sana setelah mengubah konfigurasi Supabase. Backup server dari panel sudah mencakup file proyek dan sesi WhatsApp.
+
 Base URL resmi: `https://sora-cloud.vercel.app`.
 
 Jika halaman menampilkan "This page is unavailable" / `404: NOT_FOUND` di Vercel:
