@@ -124,7 +124,7 @@ const sendNotFound = (response) => {
     body = fs.readFileSync(path.join(root, '404.html'));
   } catch {
     body = Buffer.from(
-      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Sora Cloud</title></head><body style="font-family:system-ui;background:#070709;color:#f4f4f5;padding:48px"><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a style="color:#9183ff" href="/">Kembali ke beranda</a></p></body></html>'
+      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Clint XD</title></head><body style="font-family:system-ui;background:#070709;color:#f4f4f5;padding:48px"><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a style="color:#9183ff" href="/">Kembali ke beranda</a></p></body></html>'
     );
   }
   response.writeHead(404, {
@@ -391,7 +391,7 @@ const server = http.createServer(handler);
 
 if (require.main === module) {
   server.listen(port, host, () => {
-    console.log(`Sora Cloud berjalan di http://${host}:${port}`);
+    console.log(`Clint XD berjalan di http://${host}:${port}`);
     console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
   });
 

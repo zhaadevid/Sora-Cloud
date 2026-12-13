@@ -2390,3 +2390,42 @@ h4 {
 .commands-footer .results-note {
   color: var(--text-soft);
 }
+
+/* Mobile polish ------------------------------------------------------------ */
+@media (max-width: 520px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .dashboard-topbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .dashboard-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dashboard-user-name {
+    max-width: none;
+  }
+
+  .wa-pair-row,
+  .lirik-form,
+  .lirik-controls {
+    flex-wrap: wrap;
+  }
+
+  .wa-pair-row .btn,
+  .lirik-form .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .lirik-time {
+    width: 100%;
+    text-align: right;
+  }
+}

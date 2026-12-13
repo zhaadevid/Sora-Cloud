@@ -78,7 +78,7 @@ test('inbound .vmenu is answered through the Cloud API', async () => {
     const payload = JSON.parse(calls[0].options.body);
     assert.equal(payload.to, '6281234567890');
     assert.equal(payload.type, 'text');
-    assert.match(payload.text.body, /SORA CLOUD \/\/ VMENU/);
+    assert.match(payload.text.body, /CLINT XD \/\/ VMENU/);
   } finally {
     global.fetch = originalFetch;
   }

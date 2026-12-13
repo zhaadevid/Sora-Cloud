@@ -1261,7 +1261,7 @@ window.ZHAA_DATA = {
     {
       "name": ".lirikvid",
       "category": "Downloader",
-      "description": "Mencari lirik lagu dan membuka pemutar lirik Sora Cloud.",
+      "description": "Mencari lirik lagu dan membuka pemutar lirik Clint XD.",
       "usage": ".lirikvid <judul lagu>",
       "status": "local"
     },

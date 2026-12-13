@@ -1,8 +1,8 @@
-# Sora Cloud - Website
+# Clint XD - Website
 
 Landing page, referensi command, dokumentasi, login, dan dashboard untuk **Clint XD**, WhatsApp multifunction bot. Tema **Liquid Glass** dengan palet susu dan terracotta. Login hanya melalui Google dengan Supabase, dan koneksi WhatsApp memakai QR Baileys.
 
-Sora Cloud adalah nama situs; Clint XD adalah produk bot yang dipresentasikan di dalamnya.
+Clint XD adalah nama situs; Clint XD adalah produk bot yang dipresentasikan di dalamnya.
 
 ## Menjalankan
 

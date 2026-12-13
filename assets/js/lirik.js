@@ -179,7 +179,7 @@
     playerEl.hidden = false;
     titleEl.textContent = data.title || 'Tanpa judul';
     subEl.textContent = [data.artist, data.album].filter(Boolean).join(' · ');
-    document.title = `${data.title} - Lyric Player | SORA CLOUD`;
+    document.title = `${data.title} - Lyric Player | CLINT XD`;
 
     if (data.artwork) {
       artEl.src = data.artwork;

@@ -8,7 +8,7 @@ const commands = require('../data/commands.json');
 test('vmenu uses box drawing and the .v prefix', () => {
   const menu = buildVMenu();
   assert.match(menu.text, /^\u250C/m);
-  assert.match(menu.text, /\u2502 SORA CLOUD \/\/ VMENU/);
+  assert.match(menu.text, /\u2502 CLINT XD \/\/ VMENU/);
   assert.match(menu.text, /\.vmenu/);
   assert.match(menu.text, /\.vbrat/);
   assert.match(menu.text, /\u2514/);
