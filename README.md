@@ -123,6 +123,11 @@ Nama provider upstream tidak pernah ditampilkan di situs, dokumentasi, maupun re
 
 Karena Baileys membutuhkan koneksi persisten dan penyimpanan sesi, jalankan konektor di server Node (VPS/Rumah), bukan di Vercel serverless.
 
+Di Vercel, endpoint `/api/wa/*` tetap tersedia tetapi hanya sebagai jembatan:
+
+- Tanpa `SORA_WA_URL`, dashboard menampilkan status "Konektor offline" dengan penjelasan (bukan 404).
+- Dengan `SORA_WA_URL` diisi alamat server Node konektor, permintaan (termasuk bearer token Supabase) diteruskan ke server itu, sehingga QR tetap bisa dipakai dari situs yang di-host Vercel.
+
 ## Command dan VMenu
 
 Semua command memakai prefiks `.v`, misalnya `.vmenu`, `.vbrat`, `.vsticker`. `.vmenu` menampilkan seluruh command dalam kotak box-drawing yang dikelompokkan per kategori. Generator ada di `lib/vmenu.js` dan diuji di `tests/vmenu.test.js`.
@@ -216,7 +221,7 @@ npm run build:data
 | `POST /api/wa/connect` | Memulai koneksi dan pembuatan QR. |
 | `POST /api/wa/logout` | Logout dan hapus sesi. |
 
-Route `/api/wa/*` memerlukan bearer token Supabase.
+Route `/api/wa/*` memerlukan bearer token Supabase. Di Vercel route ini menjadi jembatan ke `SORA_WA_URL`; tanpa variabel itu status konektor dilaporkan offline.
 
 `/api/status` mengembalikan `online: false` karena instalasi ini belum terhubung ke koneksi WhatsApp. Status API hanya melaporkan apakah key sudah dikonfigurasi, bukan klaim bahwa semua endpoint aktif.
 

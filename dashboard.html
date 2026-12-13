@@ -40,15 +40,23 @@
     </header>
 
     <div class="dashboard-grid">
-      <section class="dashboard-card" aria-labelledby="wa-title">
+      <section class="dashboard-card dashboard-card-wa" aria-labelledby="wa-title">
         <div class="dashboard-card-head">
           <div>
             <p class="eyebrow">WhatsApp <span class="eyebrow-code">CONNECTOR</span></p>
             <h2 id="wa-title">Hubungkan WhatsApp</h2>
           </div>
-          <span class="wa-status" data-wa-status>Memuat</span>
+          <span class="wa-status" data-wa-status aria-live="polite">Memuat</span>
         </div>
         <p>Pindai QR dengan WhatsApp di ponsel. Sesi disimpan di server, bukan di browser.</p>
+
+        <div class="wa-notice" data-wa-notice hidden>
+          <i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i>
+          <div>
+            <strong>Konektor belum tersedia</strong>
+            <span data-wa-notice-text></span>
+          </div>
+        </div>
 
         <div class="wa-qr-wrap" data-wa-qr>
           <div class="wa-placeholder">
@@ -68,11 +76,12 @@
           </button>
         </div>
 
-        <div class="wa-meta">
-          <div><span>Nomor</span><span data-wa-user>Belum terhubung</span></div>
-          <div><span>Pembaruan</span><span data-wa-updated>-</span></div>
-        </div>
-        <p class="dashboard-error" data-wa-error></p>
+        <dl class="wa-meta">
+          <div><dt>Nomor</dt><dd data-wa-user>Belum terhubung</dd></div>
+          <div><dt>Mode</dt><dd data-wa-mode>-</dd></div>
+          <div><dt>Pembaruan</dt><dd data-wa-updated>-</dd></div>
+        </dl>
+        <p class="dashboard-error" data-wa-error role="alert"></p>
       </section>
 
       <section class="dashboard-card" aria-labelledby="vmenu-title">
@@ -89,6 +98,7 @@
         <p>Kirim <code>.vmenu</code> di WhatsApp untuk mendapatkan daftar ini. Semua command memakai awalan <code>.v</code>.</p>
         <pre class="dashboard-menu-preview" data-vmenu-preview>Memuat menu...</pre>
         <p class="dashboard-note" data-vmenu-note></p>
+        <p class="dashboard-note dashboard-copied" data-vmenu-copied role="status" aria-live="polite"></p>
       </section>
     </div>
 

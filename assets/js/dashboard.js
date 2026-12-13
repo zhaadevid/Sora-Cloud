@@ -22,10 +22,17 @@
   const statusEl = $('[data-wa-status]');
   const qrEl = $('[data-wa-qr]');
   const userEl = $('[data-wa-user]');
+  const modeEl = $('[data-wa-mode]');
   const updatedEl = $('[data-wa-updated]');
   const errorEl = $('[data-wa-error]');
+  const noticeEl = $('[data-wa-notice]');
+  const noticeTextEl = $('[data-wa-notice-text]');
+  const connectBtn = $('[data-wa-connect]');
+  const logoutBtn = $('[data-wa-logout]');
   const menuEl = $('[data-vmenu-preview]');
   const menuNote = $('[data-vmenu-note]');
+  const menuCopied = $('[data-vmenu-copied]');
+  let waDelay = 3000;
 
   const redirectLogin = () => window.location.replace('login.html');
 
@@ -60,8 +67,20 @@
     }
     const type = response.headers.get('content-type') || '';
     const payload = type.includes('application/json') ? await response.json() : await response.text();
+    if (response.status === 404) throw new Error('Konektor WhatsApp tidak tersedia di alamat ini.');
     if (!response.ok) throw new Error(payload?.error || `Permintaan gagal (${response.status}).`);
     return payload;
+  };
+
+  const formatUser = (user) => {
+    if (!user) return 'Belum terhubung';
+    const name = user.name || '';
+    const digits = String(user.id || '')
+      .split('@')[0]
+      .split(':')[0]
+      .replace(/\D/g, '');
+    if (name && digits) return `${name} · +${digits}`;
+    return name || (digits ? `+${digits}` : 'Terhubung');
   };
 
   const setWaError = (message) => {
@@ -69,11 +88,20 @@
   };
 
   const renderWa = (state) => {
+    const status = state.status || 'unknown';
+    const available = state.available !== false && status !== 'unavailable';
     if (statusEl) {
-      statusEl.textContent = state.label || state.status || 'Tidak diketahui';
-      statusEl.classList.toggle('is-connected', state.status === 'connected');
-      statusEl.classList.toggle('is-pending', state.status === 'qr' || state.status === 'connecting');
+      statusEl.textContent = state.label || status;
+      statusEl.classList.toggle('is-connected', status === 'connected');
+      statusEl.classList.toggle('is-pending', status === 'qr' || status === 'connecting');
+      statusEl.classList.toggle('is-offline', !available || status === 'disconnected');
     }
+    if (noticeEl) {
+      noticeEl.hidden = available;
+      if (noticeTextEl) noticeTextEl.textContent = state.detail || 'Konektor WhatsApp tidak tersedia di halaman ini.';
+    }
+    if (connectBtn) connectBtn.disabled = !available;
+    if (logoutBtn) logoutBtn.disabled = !available;
     if (qrEl) {
       qrEl.replaceChildren();
       if (state.connected) {
@@ -98,23 +126,27 @@
         icon.className = 'fa-icon fa-brands fa-whatsapp';
         icon.setAttribute('aria-hidden', 'true');
         const text = document.createElement('span');
-        text.textContent = 'Klik Hubungkan untuk membuat QR.';
+        text.textContent = available ? 'Klik Hubungkan untuk membuat QR.' : 'Menunggu konektor WhatsApp.';
         wrap.append(icon, text);
         qrEl.appendChild(wrap);
       }
     }
-    if (userEl) userEl.textContent = state.user?.name || state.user?.id || 'Belum terhubung';
+    if (userEl) userEl.textContent = formatUser(state.user);
+    if (modeEl) modeEl.textContent = available ? 'Server Node' : 'Offline';
     if (updatedEl) updatedEl.textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('id-ID') : '-';
   };
 
   const refreshWa = async () => {
     try {
-      renderWa(await api('/api/wa/status'));
+      const state = await api('/api/wa/status');
+      renderWa(state);
       setWaError('');
+      waDelay = state.available === false || state.status === 'unavailable' ? 15000 : 3000;
     } catch (error) {
       setWaError(error.message);
+      waDelay = 15000;
     } finally {
-      waTimer = window.setTimeout(refreshWa, 2500);
+      waTimer = window.setTimeout(refreshWa, waDelay);
     }
   };
 
@@ -173,9 +205,13 @@
     if (!lastMenu) return;
     try {
       await navigator.clipboard.writeText(lastMenu);
+      if (menuCopied) menuCopied.textContent = 'Menu disalin ke clipboard.';
     } catch {
-      /* clipboard can be unavailable outside secure contexts */
+      if (menuCopied) menuCopied.textContent = 'Clipboard tidak tersedia. Pilih teks menu secara manual.';
     }
+    window.setTimeout(() => {
+      if (menuCopied) menuCopied.textContent = '';
+    }, 3000);
   });
 
   client.auth.onAuthStateChange((event, nextSession) => {

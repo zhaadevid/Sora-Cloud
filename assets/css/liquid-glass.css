@@ -1770,6 +1770,67 @@ h4 {
   font-size: 11px;
 }
 
+.wa-status.is-offline {
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.wa-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: 14px;
+  background-color: var(--accent-soft);
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.wa-notice[hidden] {
+  display: none;
+}
+
+.wa-notice .fa-icon {
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+.wa-notice strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.wa-meta dt,
+.wa-meta dd {
+  margin: 0;
+}
+
+.wa-meta dt {
+  flex: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wa-meta dd {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-copied {
+  min-height: 1em;
+  margin-top: 6px;
+  color: var(--accent-text);
+}
+
 /* Responsive -------------------------------------------------------------- */
 @media (max-width: 1080px) {
   .hero-vertical {
