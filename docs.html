@@ -201,15 +201,16 @@
                 <tr><td><code>SUPABASE_URL</code></td><td>Environment</td><td>URL proyek Supabase untuk login Google.</td></tr>
                 <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Environment</td><td>Anon key Supabase. Publik, dilindungi Row Level Security.</td></tr>
                 <tr><td><code>SORA_WA_URL</code></td><td>Environment</td><td>Opsional. Alamat server Node konektor WhatsApp jika dashboard di-host terpisah (mis. Vercel).</td></tr>
-                <tr><td><code>WA_API_KEY</code></td><td>Environment</td><td>Opsional. Mengaktifkan WhatsApp Cloud API resmi.</td></tr>
+                <tr><td><code>WA_ACCESS_TOKEN</code></td><td>Environment</td><td>Opsional. Access token Meta Cloud API (mode langsung).</td></tr>
+                <tr><td><code>WA_API_KEY</code></td><td>Environment</td><td>Opsional. API key penyedia proxy Cloud API.</td></tr>
                 <tr><td><code>WA_PHONE_NUMBER_ID</code></td><td>Environment</td><td>ID nomor WhatsApp Business untuk Cloud API.</td></tr>
                 <tr><td><code>WA_VERIFY_TOKEN</code></td><td>Environment</td><td>Token verifikasi webhook Cloud API.</td></tr>
-                <tr><td><code>WA_WEBHOOK_SECRET</code></td><td>Environment</td><td>Secret untuk memvalidasi signature webhook.</td></tr>
+                <tr><td><code>WA_WEBHOOK_SECRET</code></td><td>Environment</td><td>Secret untuk memvalidasi signature webhook (atau <code>WA_APP_SECRET</code> dari Meta).</td></tr>
                 <tr><td><code>whatsappNumber</code></td><td><code>config/bot.json</code></td><td>Nomor kontak bot. Opsional.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Konektor mendukung dua mode: <strong>Baileys</strong> dengan QR untuk server Node yang berjalan terus, atau <strong>WhatsApp Cloud API</strong> resmi jika <code>WA_API_KEY</code> dan <code>WA_PHONE_NUMBER_ID</code> diisi. Pada mode Cloud API, daftarkan webhook <code>https://domain-anda/api/wa/webhook</code> di dashboard penyedia, lalu isi <code>WA_VERIFY_TOKEN</code> dan <code>WA_WEBHOOK_SECRET</code>.</p>
+          <p>Konektor mendukung dua mode: <strong>Baileys</strong> dengan QR untuk server Node yang berjalan terus, atau <strong>WhatsApp Cloud API</strong> resmi (Meta). Untuk mode Cloud API, isi <code>WA_PHONE_NUMBER_ID</code> dan <code>WA_ACCESS_TOKEN</code> (langsung ke Meta) atau <code>WA_API_KEY</code> (lewat penyedia proxy). Daftarkan webhook <code>https://domain-anda/api/wa/webhook</code> di dashboard Meta atau penyedia, lalu isi <code>WA_VERIFY_TOKEN</code> dan <code>WA_WEBHOOK_SECRET</code> (atau <code>WA_APP_SECRET</code>).</p>
           <p>Jalankan <code>npm run build:data</code> setelah mengubah konfigurasi Supabase, lalu mulai ulang server dengan <code>npm start</code>.</p>
           <p>Untuk integrasi API dan deployment Vercel, lihat <a href="#api-guide">API Guide</a>.</p>
 

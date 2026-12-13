@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 const cloud = require('../lib/whatsapp-cloud');
 
-const ENV_KEYS = ['WA_API_KEY', 'WA_PHONE_NUMBER_ID', 'WA_VERIFY_TOKEN', 'WA_WEBHOOK_SECRET'];
+const ENV_KEYS = ['WA_API_KEY', 'WA_ACCESS_TOKEN', 'WA_PHONE_NUMBER_ID', 'WA_VERIFY_TOKEN', 'WA_WEBHOOK_SECRET', 'WA_API_BASE'];
 const saved = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
 const restore = () => {
   for (const key of ENV_KEYS) {
@@ -79,6 +79,28 @@ test('inbound .vmenu is answered through the Cloud API', async () => {
     assert.equal(payload.to, '6281234567890');
     assert.equal(payload.type, 'text');
     assert.match(payload.text.body, /SORA CLOUD \/\/ VMENU/);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test('direct Meta Graph API is used when only an access token is set', async () => {
+  delete process.env.WA_API_KEY;
+  delete process.env.WA_API_BASE;
+  process.env.WA_ACCESS_TOKEN = 'meta-token';
+  process.env.WA_PHONE_NUMBER_ID = '999';
+  const calls = [];
+  const originalFetch = global.fetch;
+  global.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return { ok: true, status: 200, json: async () => ({ messages: [{ id: 'wamid.2' }] }) };
+  };
+
+  try {
+    await cloud.sendText('628111', 'Halo');
+    assert.equal(calls[0].url, 'https://graph.facebook.com/v23.0/999/messages');
+    assert.equal(calls[0].options.headers.Authorization, 'Bearer meta-token');
+    assert.equal(calls[0].options.headers['x-api-key'], undefined);
   } finally {
     global.fetch = originalFetch;
   }

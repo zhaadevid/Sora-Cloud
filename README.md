@@ -151,13 +151,15 @@ Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta). Co
 
 | Variabel | Keterangan |
 | --- | --- |
-| `WA_API_KEY` | API key penyedia Cloud API. |
+| `WA_ACCESS_TOKEN` | Access token Meta Cloud API (mode langsung ke Meta). |
+| `WA_API_KEY` | API key penyedia proxy Cloud API (mode alternatif). |
 | `WA_PHONE_NUMBER_ID` | ID nomor WhatsApp Business yang terhubung. |
 | `WA_VERIFY_TOKEN` | Token verifikasi webhook (bebas kamu tentukan, harus sama dengan yang diisi di dashboard penyedia). |
 | `WA_WEBHOOK_SECRET` | Secret untuk memvalidasi `X-Hub-Signature-256`. |
-| `WA_API_BASE` | Opsional. Base URL Cloud API. |
+| `WA_APP_SECRET` | Alternatif secret signature dari Meta. |
+| `WA_API_BASE` | Opsional. Base URL Cloud API. Default: `graph.facebook.com/v23.0` jika hanya ada access token. |
 
-Jika `WA_API_KEY` dan `WA_PHONE_NUMBER_ID` terisi, konektor Cloud API otomatis dipakai dan dashboard menampilkan mode Cloud API (tanpa QR). URL webhook yang didaftarkan di penyedia:
+Jika `WA_PHONE_NUMBER_ID` dan salah satu dari `WA_ACCESS_TOKEN`/`WA_API_KEY` terisi, konektor Cloud API otomatis dipakai dan dashboard menampilkan mode Cloud API (tanpa QR). URL webhook yang didaftarkan di dashboard Meta atau penyedia:
 
 ```text
 https://domain-anda/api/wa/webhook
