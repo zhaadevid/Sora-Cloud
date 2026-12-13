@@ -14,7 +14,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { proxyApi, providerCount } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
-const whatsapp = require('./lib/whatsapp');
+// Lazy-loaded so static/API-only deployments never pull in the Baileys stack.
+let whatsapp;
+const getWhatsapp = () => (whatsapp ??= require('./lib/whatsapp'));
 
 const root = __dirname;
 const port = Number(process.env.PORT) || 3000;
@@ -198,7 +200,7 @@ const handler = (request, response) => {
           response.end('Method Not Allowed');
           return;
         }
-        sendJson(response, 200, whatsapp.getState());
+        sendJson(response, 200, getWhatsapp().getState());
         return;
       }
 
@@ -209,11 +211,11 @@ const handler = (request, response) => {
       }
 
       if (url.pathname === '/api/wa/connect') {
-        sendJson(response, 200, await whatsapp.start());
+        sendJson(response, 200, await getWhatsapp().start());
         return;
       }
       if (url.pathname === '/api/wa/logout') {
-        sendJson(response, 200, await whatsapp.logout());
+        sendJson(response, 200, await getWhatsapp().logout());
         return;
       }
       sendNotFound(response);
