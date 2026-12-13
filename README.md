@@ -159,7 +159,7 @@ Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta). Co
 | `WA_APP_SECRET` | Alternatif secret signature dari Meta. |
 | `WA_API_BASE` | Opsional. Base URL Cloud API. Default: `graph.facebook.com/v23.0` jika hanya ada access token. |
 
-Jika `WA_PHONE_NUMBER_ID` dan salah satu dari `WA_ACCESS_TOKEN`/`WA_API_KEY` terisi, konektor Cloud API otomatis dipakai dan dashboard menampilkan mode Cloud API (tanpa QR). URL webhook yang didaftarkan di dashboard Meta atau penyedia:
+Di server Node persisten (Pterodactyl/VPS), **Baileys adalah default**. Set `WA_MODE=cloud` untuk memakai Cloud API. Di Vercel, Cloud API otomatis dipakai jika `WA_PHONE_NUMBER_ID` dan salah satu dari `WA_ACCESS_TOKEN`/`WA_API_KEY` terisi. Dashboard menyesuaikan mode (Cloud API tanpa QR). URL webhook yang didaftarkan di dashboard Meta atau penyedia:
 
 ```text
 https://domain-anda/api/wa/webhook

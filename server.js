@@ -15,6 +15,10 @@ const path = require('node:path');
 const { proxyApi, providerCount } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
 const cloud = require('./lib/whatsapp-cloud');
+
+// Baileys is the default on a persistent Node server (Pterodactyl/VPS).
+// Cloud API is only used when explicitly requested with WA_MODE=cloud.
+const useCloud = () => process.env.WA_MODE === 'cloud' && cloud.isConfigured();
 // Lazy-loaded so static/API-only deployments never pull in the Baileys stack.
 let whatsapp;
 const getWhatsapp = () => (whatsapp ??= require('./lib/whatsapp'));
@@ -249,7 +253,7 @@ const handler = (request, response) => {
           response.end('Method Not Allowed');
           return;
         }
-        sendJson(response, 200, cloud.isConfigured() ? cloud.getState() : getWhatsapp().getState());
+        sendJson(response, 200, useCloud() ? cloud.getState() : getWhatsapp().getState());
         return;
       }
 
@@ -263,7 +267,7 @@ const handler = (request, response) => {
         sendJson(
           response,
           200,
-          cloud.isConfigured()
+          useCloud()
             ? { ...cloud.getState(), detail: 'Cloud API tidak memakai QR. Nomor dikelola di dashboard penyedia dan pesan masuk lewat webhook.' }
             : await getWhatsapp().start()
         );
@@ -273,7 +277,7 @@ const handler = (request, response) => {
         sendJson(
           response,
           200,
-          cloud.isConfigured()
+          useCloud()
             ? { ...cloud.getState(), detail: 'Cloud API tidak menyimpan sesi WhatsApp di server ini, jadi tidak ada yang perlu diputus.' }
             : await getWhatsapp().logout()
         );
