@@ -18,6 +18,7 @@ module.exports = async (request, response) => {
     if (result.endpointId) response.setHeader('X-API-Endpoint', result.endpointId);
     response.end(result.body);
   } catch (error) {
+    console.error('[gateway]', error);
     response.status(500).json({ ok: false, error: 'Terjadi kesalahan pada proxy API.' });
   }
 };

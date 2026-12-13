@@ -128,7 +128,7 @@ const isPublicPath = (pathname) =>
   pathname === '/robots.txt' ||
   pathname.startsWith('/assets/');
 
-const server = http.createServer((request, response) => {
+const handler = (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
   const waAction = url.pathname === '/api/wa/connect' || url.pathname === '/api/wa/logout';
@@ -284,9 +284,16 @@ const server = http.createServer((request, response) => {
     });
     stream.pipe(response);
   });
-});
+};
 
-server.listen(port, () => {
-  console.log(`Sora Cloud berjalan di http://localhost:${port}`);
-  console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
-});
+const server = http.createServer(handler);
+
+if (require.main === module) {
+  server.listen(port, () => {
+    console.log(`Sora Cloud berjalan di http://localhost:${port}`);
+    console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
+  });
+}
+
+module.exports = handler;
+module.exports.server = server;
