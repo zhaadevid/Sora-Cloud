@@ -5,12 +5,35 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
+    autoDeploy: true
+    # Opsional (khusus Render plan berbayar): aktifkan disk persisten agar sesi WA,
+    # pengaturan bot, dan riwayat order tersimpan di /var/data saat redeploy.
+    # disk:
+    #   name: clint-xd-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
+      - key: APP_URL
+        sync: false
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
       - key: SORA_API_KEY
+        sync: false
+      - key: SORA_GATEWAY_KEY
+        sync: false
+      - key: BUATQRIS_ACCOUNT_ID
+        sync: false
+      - key: BUATQRIS_SECRET_TOKEN
+        sync: false
+      - key: BUATQRIS_WEBHOOK_SECRET
+        sync: false
+      - key: BUATQRIS_METHOD
+        sync: false
+      - key: XKIRO_API_KEY
         sync: false

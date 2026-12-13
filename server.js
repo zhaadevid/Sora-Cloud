@@ -204,7 +204,13 @@ const isPublicPath = (pathname) =>
   pathname.startsWith('/assets/');
 
 const handler = (request, response) => {
-  const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+  let url;
+  try {
+    url = new URL(request.url || '/', 'http://localhost');
+  } catch {
+    sendText(request, response, 400, 'Permintaan URL tidak valid.');
+    return;
+  }
 
   const postAction =
     url.pathname === '/api/wa/connect' ||
@@ -243,13 +249,15 @@ const handler = (request, response) => {
 
   if (url.pathname === '/api/auth/session') {
     if (!enforceRateLimit(request, response, 'auth-session', 40, 60_000)) return;
-    requireAuth(request).then((auth) => {
-      if (!auth.ok) {
-        sendJson(request, response, auth.status, { ok: false, error: auth.error });
-        return;
-      }
-      sendJson(request, response, 200, { ok: true, user: auth.user });
-    });
+    requireAuth(request)
+      .then((auth) => {
+        if (!auth.ok) {
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        sendJson(request, response, 200, { ok: true, user: auth.user });
+      })
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memverifikasi sesi.' }));
     return;
   }
 
@@ -303,13 +311,15 @@ const handler = (request, response) => {
       return;
     }
 
-    requireAuth(request).then((auth) => {
-      if (!auth.ok) {
-        sendJson(request, response, auth.status, { ok: false, error: auth.error });
-        return;
-      }
-      runProxy();
-    });
+    requireAuth(request)
+      .then((auth) => {
+        if (!auth.ok) {
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        runProxy();
+      })
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memverifikasi akses gateway.' }));
     return;
   }
 
@@ -319,13 +329,15 @@ const handler = (request, response) => {
       response.end('Method Not Allowed');
       return;
     }
-    requireAuth(request).then((auth) => {
-      if (!auth.ok) {
-        sendJson(request, response, auth.status, { ok: false, error: auth.error });
-        return;
-      }
-      sendJson(request, response, 200, buildVMenu(getBotSettings(auth.user.id)));
-    });
+    requireAuth(request)
+      .then((auth) => {
+        if (!auth.ok) {
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        sendJson(request, response, 200, buildVMenu(getBotSettings(auth.user.id)));
+      })
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memuat menu bot.' }));
     return;
   }
 
@@ -391,9 +403,14 @@ const handler = (request, response) => {
           sendJson(request, response, auth.status, { ok: false, error: auth.error });
           return;
         }
-        const proto = String(request.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-        const hostHeader = String(request.headers['x-forwarded-host'] || request.headers.host || '').split(',')[0].trim();
-        const originUrl = hostHeader ? `${proto}://${hostHeader}` : '';
+        const configuredOrigin = String(process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || '')
+          .trim()
+          .replace(/\/$/, '');
+        const rawProto = String(request.headers['x-forwarded-proto'] || 'https').split(',')[0].trim().toLowerCase();
+        const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : 'https';
+        const rawHost = String(request.headers['x-forwarded-host'] || request.headers.host || '').split(',')[0].trim();
+        const safeHost = /^[a-z0-9.-]+(?::\d{1,5})?$/i.test(rawHost) ? rawHost : '';
+        const originUrl = configuredOrigin || (safeHost ? `${proto}://${safeHost}` : '');
         const order = await createPlanOrder({ user: auth.user, originUrl });
         sendJson(request, response, 200, { ok: true, order });
       })
@@ -455,6 +472,10 @@ const handler = (request, response) => {
             body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
           } catch {
             sendJson(request, response, 400, { ok: false, error: 'Body JSON tidak valid.' });
+            return;
+          }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(request, response, 400, { ok: false, error: 'Body harus berupa objek JSON.' });
             return;
           }
           const wantsWhitelist =
@@ -565,6 +586,10 @@ const handler = (request, response) => {
           if (!activeOwner) setActiveWaOwnerId(auth.user.id);
           const raw = await readRawBody(request);
           const body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(request, response, 400, { ok: false, error: 'Body harus JSON dengan field number.' });
+            return;
+          }
           sendJson(request, response, 200, await getWhatsapp().requestPairing(body.number));
         } catch {
           sendJson(request, response, 400, { ok: false, error: 'Body harus JSON dengan field number.' });
@@ -607,7 +632,11 @@ const handler = (request, response) => {
         setCachedLyrics(cacheKey, track);
         sendJson(request, response, 200, track, { 'Cache-Control': 'public, max-age=300' });
       })
-      .catch((error) => sendJson(request, response, 404, { ok: false, error: error.message }));
+      .catch((error) => {
+        const msg = String(error?.message || 'Gagal mencari lagu.');
+        const status = /wajib diisi/i.test(msg) ? 400 : /tidak ditemukan/i.test(msg) ? 404 : 502;
+        sendJson(request, response, status, { ok: false, error: msg });
+      });
     return;
   }
 
@@ -637,7 +666,7 @@ const handler = (request, response) => {
   }
 
   if (pathname === '/') pathname = '/index.html';
-  // Clean URLs: /docs serves docs.html, matching Vercel's cleanUrls setting.
+  // Clean URLs: /docs serves docs.html.
   if (!path.extname(pathname)) {
     const candidate = `${pathname.replace(/\/$/, '')}.html`;
     if (isPublicPath(candidate)) pathname = candidate;

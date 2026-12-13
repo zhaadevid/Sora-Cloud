@@ -233,11 +233,16 @@
       }
     };
 
+    if (window.location.protocol === 'file:') {
+      apply(false, 'API status memerlukan server aktif (npm start).');
+      return;
+    }
+
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 3500);
 
     try {
-      const response = await fetch('./api/status', {
+      const response = await fetch('/api/status', {
         signal: controller.signal,
         headers: { Accept: 'application/json' }
       });

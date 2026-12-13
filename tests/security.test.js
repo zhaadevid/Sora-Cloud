@@ -163,3 +163,26 @@ test('bot settings are isolated per userId and strip injected userId fields', ()
     }
   }
 });
+
+test('bot settings for authenticated userId do not leak legacy settings', () => {
+  const uNew = `test-user-isolated-${Date.now()}`;
+  const cfg = path.resolve(__dirname, '..', 'config', 'bot-settings.json');
+  const hadCfg = fs.existsSync(cfg);
+  const prevRaw = hadCfg ? fs.readFileSync(cfg, 'utf8') : null;
+  try {
+    saveBotSettings({ botName: 'LegacyOnlyBot', ownerNumber: '628999999999' });
+    assert.equal(getBotSettings('').botName, 'LegacyOnlyBot');
+    assert.equal(getBotSettings(uNew).botName, 'Clint XD');
+  } finally {
+    if (prevRaw !== null) fs.writeFileSync(cfg, prevRaw, 'utf8');
+    else if (fs.existsSync(cfg)) fs.unlinkSync(cfg);
+  }
+});
+
+test('server handles malformed Host headers safely without throwing', async () => {
+  const res = await invokeServer('/api/status', {
+    headers: { host: 'invalid host:abc' }
+  });
+  assert.equal(res.statusCode, 200);
+});
+

@@ -28,6 +28,7 @@
   let scrollTarget = 0;
   let scrollLastTs = 0;
   let userScrollUntil = 0;
+  let searchSeq = 0;
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -120,25 +121,40 @@
     return lastTime + 6;
   };
 
+  let trackPace = 1;
+
   const syncLastLineTiming = () => {
     if (!track?.lines?.length || !lineEls.length) return;
     const lastIndex = track.lines.length - 1;
     const lastLine = track.lines[lastIndex];
     const lastEntry = lineEls[lastIndex];
     if (!lastLine || !lastEntry || !lastEntry.words.length) return;
-    const endTime = resolveSongEnd(track.lines);
+    const rawEnd = resolveSongEnd(track.lines);
+    const explicitEnd = Number.isFinite(lastLine.end) && lastLine.end > lastLine.time ? Math.min(rawEnd, lastLine.end) : 0;
+    const endTime = explicitEnd || rawEnd;
     if (lastLine.words?.length) {
+      const lastSrcWord = lastLine.words[lastLine.words.length - 1];
       const lastWord = lastEntry.words[lastEntry.words.length - 1];
-      if (lastWord) lastWord.next = Math.max(lastWord.time + 0.3, endTime);
+      if (lastWord) {
+        const srcEnd = Number.isFinite(lastSrcWord?.end) && lastSrcWord.end > lastSrcWord.time ? lastSrcWord.end : endTime;
+        lastWord.next = Math.max(lastWord.time + 0.3, Math.min(srcEnd, endTime));
+      }
       return;
     }
     if (typeof core.distributeWords !== 'function') return;
-    const updated = core.distributeWords(lastLine.text, lastLine.time, endTime, 10);
+    const updated = core.distributeWords(
+      lastLine.text,
+      lastLine.time,
+      endTime,
+      explicitEnd ? Math.max(14, endTime - lastLine.time) : 14,
+      { paceFactor: trackPace }
+    );
     if (updated.length !== lastEntry.words.length) return;
     updated.forEach((word, i) => {
-      const fallbackEnd = word.end ?? (updated[i + 1]?.time ?? endTime);
+      const hardNext = updated[i + 1]?.time ?? endTime;
+      const wordEnd = Number.isFinite(word.end) && word.end > word.time ? Math.min(word.end, hardNext) : hardNext;
       lastEntry.words[i].time = word.time;
-      lastEntry.words[i].next = updated[i + 1]?.time ?? fallbackEnd;
+      lastEntry.words[i].next = wordEnd;
     });
   };
 
@@ -217,15 +233,24 @@
     linesEl.replaceChildren();
     linesEl.scrollTop = 0;
     const songEnd = resolveSongEnd(lines);
+    trackPace = typeof core.estimateTrackPace === 'function' ? core.estimateTrackPace(lines) : 1;
     lineEls = lines.map((line, lineIndex) => {
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'lyric-line';
       const nextLineTime = lines[lineIndex + 1]?.time ?? songEnd;
+      const explicitEnd = Number.isFinite(line.end) && line.end > line.time ? Math.min(nextLineTime, line.end) : 0;
+      const effectiveLineEnd = explicitEnd || nextLineTime;
       const lineWords = line.words?.length
         ? line.words
         : typeof core.distributeWords === 'function'
-          ? core.distributeWords(line.text, line.time, nextLineTime, 10)
+          ? core.distributeWords(
+              line.text,
+              line.time,
+              effectiveLineEnd,
+              explicitEnd ? Math.max(14, effectiveLineEnd - line.time) : 14,
+              { paceFactor: trackPace }
+            )
           : [];
       const words = [];
 
@@ -249,12 +274,13 @@
           wordEl.append(wordBase, wordFill);
           wrap.appendChild(wordEl);
           if (wordIndex < lineWords.length - 1) wrap.appendChild(document.createTextNode(' '));
-          const fallbackEnd = word.end ?? (lineWords[wordIndex + 1]?.time ?? nextLineTime);
+          const hardNext = lineWords[wordIndex + 1]?.time ?? effectiveLineEnd;
+          const wordNext = Number.isFinite(word.end) && word.end > word.time ? Math.min(word.end, hardNext) : hardNext;
           words.push({
             el: wordEl,
             fill: wordFill,
             time: word.time,
-            next: lineWords[wordIndex + 1]?.time ?? fallbackEnd
+            next: Math.max(word.time + 0.05, wordNext)
           });
         });
         row.appendChild(wrap);
@@ -306,18 +332,29 @@
     }
   };
 
+  const resetAudioPlayback = () => {
+    window.cancelAnimationFrame(raf);
+    raf = 0;
+    stopScrollAnim();
+    if (audio && !audio.paused) audio.pause();
+    setIcon('play');
+    if (playBtn) playBtn.setAttribute('aria-label', 'Putar lagu');
+  };
+
   const render = (data) => {
+    resetAudioPlayback();
     track = data;
     playerEl.hidden = false;
     titleEl.textContent = data.title || 'Tanpa judul';
     subEl.textContent = [data.artist, data.album].filter(Boolean).join(' · ');
     document.title = `${data.title} - Lyric Player | CLINT XD`;
 
-    if (data.artwork) {
+    if (data.artwork && /^https?:\/\//i.test(data.artwork)) {
       artEl.src = data.artwork;
       artEl.hidden = false;
       artFallback.hidden = true;
     } else {
+      artEl.removeAttribute('src');
       artEl.hidden = true;
       artFallback.hidden = false;
     }
@@ -327,7 +364,7 @@
     if (data.lines?.length) renderLines(data.lines);
     else renderPlain(data.plain || '');
 
-    if (data.audioUrl) {
+    if (data.audioUrl && /^https?:\/\//i.test(data.audioUrl)) {
       audio.src = data.audioUrl;
       playBtn.disabled = false;
       noteEl.textContent = '';
@@ -348,16 +385,20 @@
   const search = async (song, updateUrl = false) => {
     const query = String(song || '').trim();
     if (!query) return;
+    const reqId = ++searchSeq;
+    resetAudioPlayback();
     setStatus('Mencari lagu dan lirik...');
     playerEl.hidden = true;
     try {
       const response = await fetch(`/api/lyrics?song=${encodeURIComponent(query)}`, { headers: { Accept: 'application/json' } });
       const payload = await response.json();
+      if (reqId !== searchSeq) return;
       if (!response.ok) throw new Error(payload?.error || `Permintaan gagal (${response.status}).`);
       if (updateUrl) history.replaceState(null, '', `?song=${encodeURIComponent(query)}`);
       setStatus('');
       render(payload);
     } catch (error) {
+      if (reqId !== searchSeq) return;
       setStatus(error.message, true);
     }
   };
@@ -422,6 +463,22 @@
   audio?.addEventListener('loadedmetadata', () => {
     syncLastLineTiming();
     if (timeEl) timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+  });
+
+  audio?.addEventListener('error', () => {
+    if (!audio.getAttribute('src')) return;
+    window.cancelAnimationFrame(raf);
+    setIcon('play');
+    if (playBtn) {
+      playBtn.setAttribute('aria-label', 'Putar lagu');
+      playBtn.disabled = true;
+    }
+    if (noteEl) noteEl.textContent = 'Stream audio gagal dimuat. Lirik tetap ditampilkan.';
+  });
+
+  artEl?.addEventListener('error', () => {
+    artEl.hidden = true;
+    if (artFallback) artFallback.hidden = false;
   });
 
   barEl?.addEventListener('click', (event) => {

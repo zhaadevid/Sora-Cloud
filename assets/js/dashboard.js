@@ -71,6 +71,8 @@
   let currentIsPremium = false;
 
   let waDelay = 3000;
+  let waRefreshSeq = 0;
+  let pairingBusy = false;
   let shownPairing = { code: '', at: 0 };
 
   let isRedirecting = false;
@@ -454,9 +456,19 @@
     syncWaDb(state);
   };
 
+  const scheduleWaRefresh = (delay = waDelay) => {
+    window.clearTimeout(waTimer);
+    if (isRedirecting) return;
+    waTimer = window.setTimeout(refreshWa, delay);
+  };
+
   const refreshWa = async () => {
+    if (isRedirecting) return;
+    const seq = ++waRefreshSeq;
+    window.clearTimeout(waTimer);
     try {
       const state = await api('/api/wa/status');
+      if (isRedirecting || seq !== waRefreshSeq) return;
       renderWa(state);
       waDelay =
         state.available === false || state.status === 'unavailable'
@@ -465,10 +477,13 @@
             ? 1500
             : 3000;
     } catch (error) {
+      if (isRedirecting || seq !== waRefreshSeq) return;
       setWaError(error instanceof TypeError ? 'Konektor tidak terjangkau. Server mungkin sedang restart.' : error.message);
       waDelay = 15000;
     } finally {
-      waTimer = window.setTimeout(refreshWa, waDelay);
+      if (!isRedirecting && seq === waRefreshSeq) {
+        scheduleWaRefresh(waDelay);
+      }
     }
   };
 
@@ -777,7 +792,6 @@
     }
   });
 
-  let pairingBusy = false;
   const requestPairing = async () => {
     if (pairingBusy) return;
     const number = (pairNumberEl?.value || '').trim();

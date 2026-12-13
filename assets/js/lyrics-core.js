@@ -27,10 +27,10 @@
     return words;
   };
 
-  // Parses LRC text into sorted { time, text, words } lines.
+  // Parses LRC text into sorted { time, text, words, end? } lines.
   const parseLrc = (text) => {
     if (!text) return [];
-    const lines = [];
+    const entries = [];
     let offsetMs = 0;
 
     for (const raw of String(text).split(/\r?\n/)) {
@@ -48,12 +48,27 @@
 
       for (const stamp of stamps) {
         const time = Math.max(0, Number(stamp[1]) * 60 + Number(stamp[2]) + fractionMs(stamp[3]) / 1000 - offsetMs / 1000);
-        const words = parseWords(content, time, offsetMs);
-        lines.push({ time, text: plain, ...(words.length ? { words } : {}) });
+        const words = plain ? parseWords(content, time, offsetMs) : [];
+        entries.push({ time, text: plain, ...(words.length ? { words } : {}) });
       }
     }
 
-    return lines.filter((line) => line.text).sort((a, b) => a.time - b.time);
+    entries.sort((a, b) => a.time - b.time);
+
+    // Blank timestamped lines in LRC indicate where the preceding lyric ended (instrumental/idle start).
+    const lines = [];
+    for (const entry of entries) {
+      if (!entry.text) {
+        const prev = lines[lines.length - 1];
+        if (prev && entry.time > prev.time && !Number.isFinite(prev.end)) {
+          prev.end = entry.time;
+        }
+        continue;
+      }
+      lines.push(entry);
+    }
+
+    return lines;
   };
 
   // Index of the line that is active at `time` (-1 before the first line).
@@ -78,27 +93,66 @@
   const lineProgress = (lines, index, time) => {
     if (!lines || index < 0 || index >= lines.length) return 0;
     const start = lines[index].time;
-    const end = index + 1 < lines.length ? lines[index + 1].time : start + 4;
+    const nextStart = index + 1 < lines.length ? lines[index + 1].time : start + 4;
+    const explicitEnd = Number(lines[index].end);
+    const end = Number.isFinite(explicitEnd) && explicitEnd > start && explicitEnd < nextStart ? explicitEnd : nextStart;
     if (end <= start) return 1;
     return Math.min(1, Math.max(0, (time - start) / (end - start)));
   };
 
+  // Estimates a song's singing pace multiplier (1.0..1.45) from non-idle intervals so slow tracks are not rushed.
+  const estimateTrackPace = (lines) => {
+    if (!Array.isArray(lines) || lines.length < 3) return 1;
+    const rates = [];
+    for (let i = 0; i < lines.length - 1; i += 1) {
+      const line = lines[i];
+      const next = lines[i + 1];
+      const end = Number.isFinite(line.end) && line.end > line.time ? Math.min(line.end, next.time) : next.time;
+      const gap = end - line.time;
+      const words = String(line.text || '').trim().split(/\s+/).filter(Boolean).length;
+      if (words >= 2 && gap >= 1.2 && gap <= 16) {
+        rates.push(gap / words);
+      }
+    }
+    if (!rates.length) return 1;
+    rates.sort((a, b) => a - b);
+    const median = rates[Math.floor(rates.length / 2)];
+    return Math.min(1.45, Math.max(1, median / 0.72));
+  };
+
   // Splits a lyric line into per-word timings across [start, end] when word tags are absent.
-  const distributeWords = (text, start, end, maxSpan = 0) => {
+  const distributeWords = (text, start, end, maxSpan = 0, options = {}) => {
     const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
     if (!tokens.length) return [];
     const rawSpan = Math.max(0.35, (Number(end) || start + 4) - start);
-    const naturalSpan = Math.max(3.2, tokens.length * 0.7);
-    const activeSpan = maxSpan > 0 && rawSpan > maxSpan ? Math.min(rawSpan, naturalSpan) : rawSpan;
-    const span = maxSpan > 0 ? Math.max(0.35, activeSpan * 0.94) : activeSpan;
-    const total = tokens.reduce((sum, token) => sum + Math.max(1, token.length), 0) || 1;
+    let span = rawSpan;
+
+    if (maxSpan > 0) {
+      const paceFactor = Number.isFinite(options?.paceFactor) && options.paceFactor > 0 ? Math.min(1.5, Math.max(0.9, options.paceFactor)) : 1;
+      const charCount = tokens.reduce((sum, token) => sum + token.length, 0);
+      const naturalSpan = Math.max(4.8, (tokens.length * 0.95 + charCount * 0.08 + 1.3) * paceFactor);
+      const activeSpan =
+        rawSpan > naturalSpan
+          ? Math.min(rawSpan, Math.min(maxSpan, naturalSpan + (rawSpan - naturalSpan) * 0.22))
+          : rawSpan;
+      span = Math.max(0.35, activeSpan * 0.94);
+    }
+
+    const weights = tokens.map((token, idx) => {
+      const base = Math.max(1, token.length);
+      const pause = /[.,;!?…]$/.test(token) ? 1.4 : 0;
+      const sustain = idx === tokens.length - 1 ? 1.2 : 0;
+      return base + pause + sustain;
+    });
+    const total = weights.reduce((sum, weight) => sum + weight, 0) || 1;
+
     let cursor = start;
-    return tokens.map((token) => {
+    return tokens.map((token, idx) => {
       const time = cursor;
-      cursor += (span * Math.max(1, token.length)) / total;
+      cursor += (span * weights[idx]) / total;
       return { time, text: token, end: cursor };
     });
   };
 
-  return { parseLrc, activeLine, lineProgress, distributeWords };
+  return { parseLrc, activeLine, lineProgress, distributeWords, estimateTrackPace };
 });

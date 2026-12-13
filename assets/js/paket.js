@@ -56,12 +56,23 @@
     return supabaseClient;
   };
 
-  const getSessionToken = async () => {
+  const getSessionToken = async (forceRefresh = false) => {
     const client = getSupabase();
     if (!client) return '';
     try {
-      const { data } = await client.auth.getSession();
-      return data?.session?.access_token || '';
+      if (!forceRefresh) {
+        const { data } = await client.auth.getSession();
+        const session = data?.session;
+        if (session?.access_token) {
+          const expiresAtMs = Number(session.expires_at || 0) * 1000;
+          if (!expiresAtMs || expiresAtMs >= Date.now() + 60000) {
+            return session.access_token;
+          }
+        }
+      }
+      const { data: refreshed, error } = await client.auth.refreshSession();
+      if (error || !refreshed?.session?.access_token) return '';
+      return refreshed.session.access_token;
     } catch {
       return '';
     }

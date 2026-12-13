@@ -3,12 +3,18 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { searchSong } = require('../lib/lyrics');
+const { searchSong, parseTtml, parseLyricsPlus } = require('../lib/lyrics');
 
 const jsonResponse = (payload, ok = true, status = 200) => ({
   ok,
   status,
   json: async () => payload
+});
+
+const textResponse = (text, ok = true, status = 200) => ({
+  ok,
+  status,
+  text: async () => text
 });
 
 // The gateway reads the raw bytes and content-type of upstream responses.
@@ -116,4 +122,116 @@ test('searchSong reports a clear error when nothing is found', async () => {
       await assert.rejects(() => searchSong('tidak ada lagu ini'), /tidak ditemukan/i);
     }
   );
+});
+
+test('parseTtml merges syllable spans into words and strips translation spans', () => {
+  const xml = `
+    <tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata">
+      <body dur="3:52.787">
+        <div>
+          <p begin="13.064" end="17.546">
+            <span begin="13.064" end="13.673">Mim</span><span begin="13.673" end="14.916">pi</span>
+            <span begin="15.217" end="16.366">ada&amp;lah</span>
+            <span ttm:role="x-translation" begin="13.0" end="17.5">Dream</span>
+          </p>
+        </div>
+      </body>
+    </tt>
+  `;
+  const parsed = parseTtml(xml);
+  assert.ok(Math.abs(parsed.duration - 232.787) < 0.01);
+  assert.equal(parsed.lines.length, 1);
+  assert.equal(parsed.lines[0].text, 'Mimpi ada&lah');
+  assert.equal(parsed.lines[0].end, 17.546);
+  assert.deepEqual(parsed.lines[0].words, [
+    { time: 13.064, end: 14.916, text: 'Mimpi' },
+    { time: 15.217, end: 16.366, text: 'ada&lah' }
+  ]);
+});
+
+test('parseLyricsPlus merges syllables and skips t=0 title banners', () => {
+  const parsed = parseLyricsPlus(
+    {
+      type: 'Word',
+      lyrics: [
+        { time: 0, duration: 90, text: 'Multo - Cup of Joe' },
+        {
+          time: 22726,
+          duration: 2662,
+          text: 'Humingang malalim',
+          syllabus: [
+            { time: 22726, duration: 1437, text: 'Humingang ' },
+            { time: 24163, duration: 266, text: 'ma' },
+            { time: 24429, duration: 653, text: 'la' },
+            { time: 25082, duration: 306, text: 'lim' }
+          ]
+        }
+      ]
+    },
+    { title: 'Multo', artist: 'Cup of Joe' }
+  );
+
+  assert.equal(parsed.lines.length, 1);
+  assert.equal(parsed.lines[0].time, 22.726);
+  assert.equal(parsed.lines[0].end, 25.388);
+  assert.deepEqual(parsed.lines[0].words, [
+    { time: 22.726, end: 24.163, text: 'Humingang' },
+    { time: 24.163, end: 25.388, text: 'malalim' }
+  ]);
+});
+
+test('searchSong prefers word-synced BiniLyrics/lrc.red or LyricsPlus over line-synced LRCLIB', async () => {
+  const track = await withFetch(
+    async (url) => {
+      const target = String(url);
+      if (target.includes('itunes.apple.com')) {
+        return jsonResponse({
+          results: [
+            {
+              trackName: 'Multo',
+              artistName: 'Cup of Joe',
+              collectionName: 'Silakbo',
+              artworkUrl100: '',
+              trackTimeMillis: 238000
+            }
+          ]
+        });
+      }
+      if (target.includes('lrclib.net/api/get')) {
+        return jsonResponse({
+          trackName: 'Multo',
+          artistName: 'Cup of Joe',
+          duration: 238,
+          syncedLyrics: '[00:22.72]Humingang malalim'
+        });
+      }
+      if (target.includes('lrclib.net/api/search')) return jsonResponse([]);
+      if (target.includes('lyrics-api.binimum.org/getLyrics')) {
+        return jsonResponse({
+          results: [
+            {
+              track_name: 'Multo',
+              artist_name: 'Cup of Joe',
+              duration: 238,
+              isrc: 'PHV032412915',
+              timing_type: 'word',
+              lyricsUrl: 'https://lrc.red/s/PHV032412915.ttml'
+            }
+          ]
+        });
+      }
+      if (target.includes('lrc.red/s/PHV032412915.ttml')) {
+        return textResponse(
+          '<tt xmlns="http://www.w3.org/ns/ttml"><body dur="3:58.000"><div><p begin="22.726" end="25.388"><span begin="22.726" end="24.163">Humingang</span> <span begin="24.163" end="25.388">malalim</span></p></div></body></tt>'
+        );
+      }
+      if (target.includes('lyricsplus.')) return jsonResponse({}, false, 404);
+      return rawResponse({ status: false });
+    },
+    () => searchSong('Multo Cup of Joe')
+  );
+
+  assert.equal(track.lyricsSource, 'lrc.red');
+  assert.equal(track.lines[0].words.length, 2);
+  assert.equal(track.lines[0].end, 25.388);
 });

@@ -112,6 +112,11 @@
           await validateAndRedirect(exchanged.session);
           return;
         }
+        const { data: fallback } = await supabaseClient.auth.getSession();
+        if (fallback?.session) {
+          await validateAndRedirect(fallback.session);
+          return;
+        }
       }
     } catch {
       /* wait for user action */
@@ -143,17 +148,19 @@
           window.top.location.href = data.url;
           return;
         } catch {
-          statusEl.replaceChildren();
-          statusEl.classList.remove('is-error');
-          const msg = document.createTextNode('Klik tautan berikut untuk melanjutkan login Google di tab baru: ');
-          const link = document.createElement('a');
-          link.href = data.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.textContent = 'Lanjutkan ke Google';
-          link.style.textDecoration = 'underline';
-          link.style.fontWeight = '600';
-          statusEl.append(msg, link);
+          if (statusEl) {
+            statusEl.replaceChildren();
+            statusEl.classList.remove('is-error');
+            const msg = document.createTextNode('Klik tautan berikut untuk melanjutkan login Google di tab baru: ');
+            const link = document.createElement('a');
+            link.href = data.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Lanjutkan ke Google';
+            link.style.textDecoration = 'underline';
+            link.style.fontWeight = '600';
+            statusEl.append(msg, link);
+          }
           googleButton.disabled = false;
         }
       }

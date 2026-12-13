@@ -34,15 +34,15 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 | `terms-of-service.html` | Ketentuan Layanan di `/terms-of-service`. |
 | `404.html` | Halaman salah masuk untuk rute yang tidak ada. |
 
-URL bersih (tanpa `.html`) dipakai di seluruh situs: Vercel memakai `cleanUrls`, dan server lokal memetakan `/docs` ke `docs.html`.
+URL bersih (tanpa `.html`) dipakai di seluruh situs: `server.js` memetakan `/docs` ke `docs.html`.
 
 Tombol **Jadibot** di landing page menuju `dashboard.html`; pengguna yang belum masuk otomatis diarahkan ke `login.html` untuk autentikasi Google.
 
 URL publik:
 
-- `https://sora-cloud.vercel.app/`
-- `https://sora-cloud.vercel.app/privacy-policy`
-- `https://sora-cloud.vercel.app/terms-of-service`
+- `https://clintxd.soracloud.my.id/`
+- `https://clintxd.soracloud.my.id/privacy-policy`
+- `https://clintxd.soracloud.my.id/terms-of-service`
 
 ## Struktur
 
@@ -52,28 +52,29 @@ URL publik:
 ├── docs.html                  # Dokumentasi dengan sidebar dan hash routing
 ├── login.html                 # Login Google via Supabase
 ├── dashboard.html             # Dashboard + konektor WhatsApp
+├── lirik.html                 # Pemutar lirik tersinkron
 ├── privacy-policy.html        # Kebijakan Privasi
 ├── terms-of-service.html      # Ketentuan Layanan
 ├── 404.html                   # Halaman salah masuk
-├── favicon.ico / favicon.png   # Ikon situs
+├── favicon.ico / favicon.png  # Ikon situs
+├── robots.txt                 # Aturan crawler
 ├── sitemap.xml                # Peta URL publik
-├── server.js                  # Server statis + API lokal + konektor WhatsApp
-├── vercel.json                # Konfigurasi fungsi, rewrite, dan header Vercel
-├── api/
-│   ├── gateway.js             # Proxy API dengan allowlist endpoint
-│   ├── status.js
-│   ├── features.js
-│   ├── commands.js
-│   ├── vmenu.js               # Menu ASCII untuk hosting statis
-│   └── wa/                    # Jembatan konektor WhatsApp (status, connect, logout)
+├── render.yaml                # Blueprint Web Service Render.com
+├── server.js                  # Server Node HTTP + API + konektor WhatsApp
 ├── lib/
+│   ├── auth.js                # Verifikasi bearer token Supabase, rate limit, security headers
+│   ├── bot-settings.js        # Pengaturan bot per pemilik sesi (/var/data atau config/)
+│   ├── codelyrics.js          # Generator video lirik terminal (.vcodelyrics)
 │   ├── gateway.js             # Validasi parameter, allowlist, failover multi-provider
-│   ├── whatsapp.js            # Konektor Baileys: QR, sesi, `.vmenu`, `.v<command>`
-│   ├── whatsapp-cloud.js      # Konektor WhatsApp Cloud API: kirim pesan, webhook, signature
+│   ├── inspect.js             # Inspeksi URL & screenshot aman (anti-SSRF)
 │   ├── lyrics.js              # Pencarian lagu, lirik LRCLIB, audio YT Music, pesan .lirikvid
-│   ├── wa-proxy.js            # Jembatan ke SORA_WA_URL atau status offline yang jelas
+│   ├── payments.js            # Checkout QRIS & langganan paket Plan
+│   ├── sysinfo.js             # Info sistem & format .vping
+│   ├── whatsapp.js            # Konektor Baileys: QR, pairing, sesi, `.vmenu`, `.v<command>`
+│   ├── whatsapp-cloud.js      # Konektor WhatsApp Cloud API: kirim pesan, webhook, signature
 │   ├── command-args.js        # Parser argumen command bersama
 │   ├── vmenu.js               # Generator menu ASCII `.vmenu`
+│   ├── xkiro.js               # Generator tema terminal AI opsional
 │   └── ai-reaction.js         # Reaksi jam saat AI memproses, centang setelah selesai
 ├── config/
 │   ├── bot.json               # Nama, versi, kontak, nomor WhatsApp
@@ -87,25 +88,24 @@ URL publik:
 │   └── schema.sql             # Tabel profil, preferensi, RLS, trigger
 ├── scripts/
 │   └── build-data.js          # Validasi JSON + generate bundel frontend
-├── tests/
-│   ├── ai-reaction.test.js
-│   ├── gateway.test.js
-│   └── vmenu.test.js
+├── tests/                     # Suite unit & security tests (node --test)
 └── assets/
     ├── css/
-    │   ├── styles.css         # Layout dan komponen dasar
     │   └── liquid-glass.css   # Skin Liquid Glass (susu & terracotta)
     ├── js/
+    │   ├── boot.js
+    │   ├── brand-notation.js
     │   ├── data.generated.js
     │   ├── supabase-config.generated.js
     │   ├── site.js
     │   ├── login.js           # Login Google Supabase
-    │   ├── dashboard.js       # Guard sesi, polling QR, menu vmenu
+    │   ├── dashboard.js       # Guard sesi, polling QR, pengaturan bot
     │   ├── home.js
     │   ├── docs.js
-    │   └── effects.js
-    ├── lottie/chrome-pulse.json
-    ├── vendor/                # FontAwesome, three.js, Vanta Clouds, lottie-web, supabase-js
+    │   ├── lirik.js
+    │   ├── lyrics-core.js
+    │   └── paket.js
+    ├── vendor/                # FontAwesome, three.js, Vanta Clouds, rough-notation, supabase-js
     └── img/favicon.svg
 ```
 
@@ -144,16 +144,11 @@ Nama provider upstream tidak pernah ditampilkan di situs, dokumentasi, maupun re
 - Pesan `.vmenu` membalas menu ASCII berisi semua command dengan prefiks `.v`.
 - Pesan `.v<command>` diteruskan ke gateway API.
 
-Karena Baileys membutuhkan koneksi persisten dan penyimpanan sesi, jalankan konektor di server Node (VPS/Rumah), bukan di Vercel serverless.
-
-Di Vercel, endpoint `/api/wa/*` tetap tersedia tetapi hanya sebagai jembatan:
-
-- Tanpa `SORA_WA_URL`, dashboard menampilkan status "Konektor offline" dengan penjelasan (bukan 404).
-- Dengan `SORA_WA_URL` diisi alamat server Node konektor, permintaan (termasuk bearer token Supabase) diteruskan ke server itu, sehingga QR tetap bisa dipakai dari situs yang di-host Vercel.
+Karena Baileys membutuhkan koneksi persisten dan penyimpanan sesi, jalankan konektor di server Node persisten seperti Render.com, VPS, atau Pterodactyl.
 
 ## WhatsApp Cloud API (opsional)
 
-Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta). Cocok untuk hosting serverless karena tidak butuh socket persisten.
+Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta).
 
 | Variabel | Keterangan |
 | --- | --- |
@@ -165,13 +160,13 @@ Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta). Co
 | `WA_APP_SECRET` | Alternatif secret signature dari Meta. |
 | `WA_API_BASE` | Opsional. Base URL Cloud API. Default: `graph.facebook.com/v23.0` jika hanya ada access token. |
 
-Di server Node persisten (Pterodactyl/VPS), **Baileys adalah default**. Set `WA_MODE=cloud` untuk memakai Cloud API. Di Vercel, Cloud API otomatis dipakai jika `WA_PHONE_NUMBER_ID` dan salah satu dari `WA_ACCESS_TOKEN`/`WA_API_KEY` terisi. Dashboard menyesuaikan mode (Cloud API tanpa QR). URL webhook yang didaftarkan di dashboard Meta atau penyedia:
+Di server Node persisten (Render/Pterodactyl/VPS), **Baileys adalah default**. Set `WA_MODE=cloud` untuk memakai Cloud API. Dashboard menyesuaikan mode (Cloud API tanpa QR). URL webhook yang didaftarkan di dashboard Meta atau penyedia:
 
 ```text
 https://domain-anda/api/wa/webhook
 ```
 
-Webhook menerima pesan teks, memvalidasi signature, lalu menjalankan `.vmenu` atau `.v<command>` seperti konektor Baileys. Baileys tetap dipakai untuk pengembangan lokal bila variabel Cloud API kosong.
+Webhook menerima pesan teks, memvalidasi signature, lalu menjalankan `.vmenu` atau `.v<command>` seperti konektor Baileys. Baileys tetap dipakai untuk pengembangan lokal bila `WA_MODE` tidak disetel.
 
 ## Command dan VMenu
 
@@ -207,7 +202,7 @@ Login di situs hanya melalui Google. Supabase menangani OAuth, sesi, dan databas
 1. Buat proyek Supabase.
 2. Buat OAuth Client ID/Secret tipe Web Application di Google Cloud Console.
 3. Di Supabase: Authentication > Providers > Google, isi Client ID dan Secret.
-4. Di Authentication > URL Configuration, tambahkan URL situs dan redirect URL (`https://sora-cloud.vercel.app` dan `http://localhost:3000`).
+4. Di Authentication > URL Configuration, tambahkan URL situs dan redirect URL (`https://clintxd.soracloud.my.id`, URL `.onrender.com` Anda, dan `http://localhost:3000`).
 5. Jalankan `supabase/schema.sql` di SQL Editor.
 6. Isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` di `.env`, atau isi `config/supabase.json`.
 7. Jalankan `npm run build:data`.
@@ -224,8 +219,8 @@ Proyek sudah menyertakan `render.yaml` dan endpoint `/healthz` agar siap di-depl
 2. Build Command: `npm install && npm run build`
 3. Start Command: `npm start`
 4. Health Check Path: `/healthz`
-5. Environment Variables: isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` (atau gunakan `config/supabase.json`), serta `SORA_API_KEY` bila memakai endpoint berbayar. `PORT` diisi otomatis oleh Render.
-6. Opsional: pasang Persistent Disk di `/var/data` agar sesi WhatsApp (`.wa-auth`) tetap tersimpan saat redeploy.
+5. Environment Variables: isi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SORA_API_KEY`, `SORA_GATEWAY_KEY` (opsional), serta variabel `BUATQRIS_*` dan `XKIRO_API_KEY` bila digunakan. `PORT` dan `RENDER_EXTERNAL_URL` diisi otomatis oleh Render.
+6. Opsional (plan berbayar): pasang Persistent Disk di `/var/data` (atau aktifkan blok `disk:` pada `render.yaml`) agar sesi WhatsApp (`/var/data/wa-auth`), pengaturan bot, dan data order tetap tersimpan saat redeploy.
 
 ## Hosting di panel Pterodactyl
 
@@ -260,16 +255,6 @@ Console panel adalah pengganti terminal lokal: `npm run build:data` juga bisa di
 Fork Baileys (`vendor/baileys`) dan `libsignal` (`vendor/libsignal`) sudah divendorkan, jadi instalasi tidak membutuhkan akses `git` ke GitHub. Jika panel memblokir install-scripts untuk `whatsapp-rust-bridge`, setujui script itu lewat kebijakan npm panel.
 
 Peringatan `npm warn install-scripts ... blocked` bukan error fatal. Jika Baileys gagal dimuat saat QR dibuat, jalankan `npm rebuild @whiskeysockets/baileys protobufjs` atau setujui script-nya dengan `npm install-scripts approve @whiskeysockets/baileys protobufjs`.
-
-Base URL resmi: `https://sora-cloud.vercel.app`.
-
-Jika halaman menampilkan "This page is unavailable" / `404: NOT_FOUND` di Vercel:
-
-1. Pastikan `index.html` berada tepat di Root Directory proyek (bukan di dalam subfolder) dan namanya huruf kecil semua.
-2. Di Project Settings > Build and Deployment, pilih Framework Preset **Other**, kosongkan Build Command, dan isi Output Directory dengan `.` (atau kosongkan jika root sudah benar).
-3. Buka tab Source/Output pada deployment untuk memastikan `index.html` benar-benar ada di output.
-4. Pastikan URL yang dibuka adalah domain proyek yang benar (Project > Domains), bukan URL deployment lama yang sudah dihapus. Tambahkan `sora-cloud.vercel.app` di menu Domains jika tersedia.
-5. Situs multi-halaman seperti ini tidak memerlukan rewrite catch-all; rewrite ke `index.html` justru akan menutupi `404.html`.
 
 ## Konfigurasi
 
@@ -327,9 +312,9 @@ npm run build:data
 | `POST /api/wa/logout` | Logout dan hapus sesi. |
 | `GET|POST /api/wa/webhook` | Verifikasi dan penerimaan webhook WhatsApp Cloud API. |
 
-Route `/api/wa/*` memerlukan bearer token Supabase. Di Vercel route ini menjadi jembatan ke `SORA_WA_URL`; tanpa variabel itu status konektor dilaporkan offline.
+Route `/api/wa/*` dan `/api/gateway` (selain `?catalog=1`) memerlukan bearer token Supabase atau header gateway yang sah.
 
-`/api/status` mengembalikan `online: false` karena instalasi ini belum terhubung ke koneksi WhatsApp. Status API hanya melaporkan apakah key sudah dikonfigurasi, bukan klaim bahwa semua endpoint aktif.
+`/api/status` mengembalikan `online: false` saat konektor WhatsApp belum terhubung.
 
 ## Pengujian
 
@@ -344,13 +329,13 @@ Mencakup reaksi AI, failover gateway multi-provider, dan generator VMenu.
 - Tidak ada emoji. Ikon memakai FontAwesome yang divendorkan lokal.
 - Tidak ada gradien; tema memakai warna solid susu dan terracotta dengan efek kaca.
 - Tidak ada statistik, nomor WhatsApp, tautan GitHub, atau status online yang dikarang.
-- Tidak ada antarmuka tiruan, data rekaan, atau jalur autentikasi alternatif; satu-satunya animasi dekoratif adalah Vanta dan Lottie.
+- Tidak ada antarmuka tiruan, data rekaan, atau jalur autentikasi alternatif; animasi dekoratif hero menggunakan Vanta Clouds.
 - Jumlah fitur dan command dihitung dari data konfigurasi.
 - Status command dibedakan: Via API, Bot-side, dan Belum dipetakan.
 
 ## Aksesibilitas dan responsivitas
 
 - HTML semantik, skip link, fokus yang terlihat, `aria-expanded`, dan dialog native.
-- Mendukung `prefers-reduced-motion`; Vanta dan Lottie tidak berjalan saat reduced motion.
+- Mendukung `prefers-reduced-motion`; animasi Vanta tidak berjalan saat reduced motion.
 - Audit axe-core WCAG A/AA: 0 pelanggaran pada desktop dan mobile.
 - Tidak ada horizontal overflow pada lebar 320-1440 px.

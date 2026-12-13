@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { parseLrc, activeLine, lineProgress } = require('../assets/js/lyrics-core');
+const { parseLrc, activeLine, lineProgress, distributeWords, estimateTrackPace } = require('../assets/js/lyrics-core');
 
 test('LRC parsing handles metadata, offsets, fractions, and multiple stamps', () => {
   const lines = parseLrc(
@@ -21,6 +21,7 @@ test('LRC parsing ignores empty lines and keeps word-level tags in text', () => 
   const lines = parseLrc('[00:02.00] <00:02.00>Halo <00:02.50>dunia\n\n[00:04.00]');
   assert.equal(lines.length, 1);
   assert.equal(lines[0].text, 'Halo dunia');
+  assert.equal(lines[0].end, 4);
   assert.deepEqual(lines[0].words, [
     { time: 2, text: 'Halo' },
     { time: 2.5, text: 'dunia' }
@@ -47,10 +48,30 @@ test('activeLine finds the current line', () => {
   assert.equal(activeLine([], 5), -1);
 });
 
-test('lineProgress fills between the current and next line', () => {
+test('lineProgress fills between the current and next line or explicit end', () => {
   const lines = [{ time: 10 }, { time: 20 }];
   assert.equal(lineProgress(lines, 0, 10), 0);
   assert.equal(lineProgress(lines, 0, 15), 0.5);
   assert.equal(lineProgress(lines, 0, 25), 1);
   assert.equal(lineProgress(lines, -1, 15), 0);
+
+  const withEnd = [{ time: 10, end: 15 }, { time: 40 }];
+  assert.equal(lineProgress(withEnd, 0, 12.5), 0.5);
+  assert.equal(lineProgress(withEnd, 0, 15), 1);
+});
+
+test('distributeWords avoids rushing lines followed by long idle gaps', () => {
+  const slowLines = [
+    { time: 0, text: 'Satu dua tiga empat' },
+    { time: 8, text: 'Lima enam tujuh delapan' },
+    { time: 16, text: 'Sembilan sepuluh sebelas' },
+    { time: 45, text: 'Setelah jeda panjang' }
+  ];
+  const paceFactor = estimateTrackPace(slowLines);
+  assert.ok(paceFactor > 1.1);
+
+  const words = distributeWords('Sembilan sepuluh sebelas', 16, 45, 14, { paceFactor });
+  const totalDuration = words[words.length - 1].end - words[0].time;
+  assert.ok(totalDuration >= 6, `expected >= 6s, got ${totalDuration}`);
+  assert.ok(totalDuration <= 14, `expected <= 14s, got ${totalDuration}`);
 });
