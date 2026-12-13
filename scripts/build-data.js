@@ -121,8 +121,21 @@ const target = path.join(root, 'assets/js/data.generated.js');
 fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, output, 'utf8');
 
-const supabaseUrl = process.env.SUPABASE_URL || supabaseConfig.url || '';
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || supabaseConfig.anonKey || '';
+const envFirst = (...names) => names.map((name) => process.env[name]).find(Boolean) || '';
+const supabaseUrl =
+  envFirst('SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL', 'VITE_SUPABASE_URL', 'PUBLIC_SUPABASE_URL') ||
+  supabaseConfig.url ||
+  '';
+const supabaseAnonKey =
+  envFirst(
+    'SUPABASE_ANON_KEY',
+    'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+    'VITE_SUPABASE_ANON_KEY',
+    'PUBLIC_SUPABASE_ANON_KEY',
+    'SUPABASE_KEY'
+  ) ||
+  supabaseConfig.anonKey ||
+  '';
 const supabaseTarget = path.join(root, 'assets/js/supabase-config.generated.js');
 const supabaseOutput = [
   '/*',
