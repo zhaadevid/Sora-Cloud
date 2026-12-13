@@ -212,6 +212,7 @@
           </div>
           <p>Konektor mendukung dua mode: <strong>Baileys</strong> dengan QR untuk server Node yang berjalan terus, atau <strong>WhatsApp Cloud API</strong> resmi (Meta). Untuk mode Cloud API, isi <code>WA_PHONE_NUMBER_ID</code> dan <code>WA_ACCESS_TOKEN</code> (langsung ke Meta) atau <code>WA_API_KEY</code> (lewat penyedia proxy). Daftarkan webhook <code>https://domain-anda/api/wa/webhook</code> di dashboard Meta atau penyedia, lalu isi <code>WA_VERIFY_TOKEN</code> dan <code>WA_WEBHOOK_SECRET</code> (atau <code>WA_APP_SECRET</code>).</p>
           <p>Di panel Pterodactyl, jalankan proyek sebagai server Node (egg Node.js, Node 20+), upload isi proyek ke <code>/home/container</code>, jalankan <code>npm install --omit=dev</code>, lalu start dengan <code>node server.js</code>. Port dari panel dibaca dari <code>PORT</code>/<code>SERVER_PORT</code>. Tambahkan alamat panel ke Redirect URLs Supabase agar login Google kembali ke dashboard dengan benar.</p>
+          <p>Akses default adalah <code>http://IP-node:port-alokasi</code>. Pterodactyl tidak menyediakan domain; gunakan reverse proxy (misalnya Caddy) atau Cloudflare Tunnel untuk mengarahkan domain ke port tersebut, lalu perbarui Site URL dan Redirect URLs Supabase ke domain HTTPS itu.</p>
           <p>Jalankan <code>npm run build:data</code> setelah mengubah konfigurasi Supabase, lalu mulai ulang server dengan <code>npm start</code>.</p>
           <p>Untuk integrasi API dan deployment Vercel, lihat <a href="#api-guide">API Guide</a>.</p>
 

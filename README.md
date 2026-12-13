@@ -215,6 +215,21 @@ Pterodactyl menjalankan proyek ini sebagai server Node di dalam container, bukan
 
 Console panel adalah pengganti terminal lokal: `npm run build:data` juga bisa dijalankan di sana setelah mengubah konfigurasi Supabase. Backup server dari panel sudah mencakup file proyek dan sesi WhatsApp.
 
+### Akses dari luar dan domain
+
+- Alamat default: `http://<IP-node>:<port-alokasi>`. Port yang dicetak server (misalnya `26531`) harus sama dengan allocation yang terpasang di server panel. Jika berbeda, set `PORT=<port-alokasi>` di `.env`.
+- Jika `IP:port` tidak bisa dibuka, periksa allocation di menu Network, firewall host, dan apakah port itu memang port publik node (bukan IP internal Docker).
+- Pterodactyl tidak memberi domain. Sambungkan domain lewat reverse proxy di mesin yang bisa menjangkau port tersebut, misalnya Caddy:
+  ```caddy
+  wa.domain-anda.com {
+    reverse_proxy 127.0.0.1:26531
+  }
+  ```
+  Jika tidak ada IP publik, gunakan Cloudflare Tunnel (`cloudflared tunnel --url http://127.0.0.1:26531`) atau layanan serupa.
+- Setelah domain HTTPS aktif, perbarui Supabase Site URL dan Redirect URLs ke `https://wa.domain-anda.com` dan `https://wa.domain-anda.com/dashboard.html`.
+
+Peringatan `npm warn install-scripts ... blocked` bukan error fatal. Jika Baileys gagal dimuat saat QR dibuat, jalankan `npm rebuild @whiskeysockets/baileys protobufjs` atau setujui script-nya dengan `npm install-scripts approve @whiskeysockets/baileys protobufjs`.
+
 Base URL resmi: `https://sora-cloud.vercel.app`.
 
 Jika halaman menampilkan "This page is unavailable" / `404: NOT_FOUND` di Vercel:
