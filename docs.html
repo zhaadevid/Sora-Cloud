@@ -113,6 +113,7 @@
           <a class="docs-nav-link" href="#troubleshooting" data-doc-link><span class="docs-nav-num">07</span> Troubleshooting</a>
           <a class="docs-nav-link" href="#faq-docs" data-doc-link><span class="docs-nav-num">08</span> FAQ</a>
           <a class="docs-nav-link" href="#api-guide" data-doc-link><span class="docs-nav-num">09</span> API Guide</a>
+          <a class="docs-nav-link" href="#legal" data-doc-link><span class="docs-nav-num">10</span> Legal</a>
         </nav>
         <p class="docs-nav-foot">Sora Cloud<br>Zhaa MD <span data-version>v--</span></p>
       </aside>
@@ -154,7 +155,6 @@
               <tbody>
                 <tr><td>Prefix</td><td><code>.</code> (titik)</td></tr>
                 <tr><td>Format</td><td><code>.command &lt;argumen&gt;</code></td></tr>
-                <tr><td>Contoh</td><td><code>.weather Jakarta</code></td></tr>
                 <tr><td>Status</td><td>Badge pada halaman Commands atau Command Guide</td></tr>
               </tbody>
             </table>
@@ -200,7 +200,6 @@
               <tbody>
                 <tr><td><code>SUPABASE_URL</code></td><td>Environment</td><td>URL proyek Supabase untuk login Google.</td></tr>
                 <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Environment</td><td>Anon key Supabase. Publik, dilindungi Row Level Security.</td></tr>
-                <tr><td><code>SORA_DEV_BYPASS_AUTH</code></td><td>Environment</td><td>Hanya untuk pengembangan lokal. Jangan aktifkan di server publik.</td></tr>
                 <tr><td><code>SORA_WA_URL</code></td><td>Environment</td><td>Opsional. Alamat server Node konektor WhatsApp jika dashboard di-host terpisah (mis. Vercel).</td></tr>
                 <tr><td><code>whatsappNumber</code></td><td><code>config/bot.json</code></td><td>Nomor kontak bot. Opsional.</td></tr>
               </tbody>
@@ -220,7 +219,7 @@
 
         <article class="doc-article" id="command-guide" data-doc-page>
           <h2 class="doc-title">Command Guide</h2>
-          <p class="doc-lead">Referensi seluruh command yang terdokumentasi, lengkap dengan kategori, contoh penggunaan, dan status ketersediaan.</p>
+          <p class="doc-lead">Referensi seluruh command yang terdokumentasi, lengkap dengan kategori dan status ketersediaan.</p>
 
           <div class="callout">
             <span class="callout-title"><i class="fa-icon fa-solid fa-terminal" aria-hidden="true"></i> Cara membaca status</span>
@@ -231,13 +230,13 @@
           <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel anatomi command">
             <table class="doc-table">
               <thead>
-                <tr><th>Bagian</th><th>Contoh</th><th>Arti</th></tr>
+                <tr><th>Bagian</th><th>Arti</th></tr>
               </thead>
               <tbody>
-                <tr><td>Nama</td><td><code>.ytmp3</code></td><td>Command yang dipanggil.</td></tr>
-                <tr><td>Argumen</td><td><code>&lt;url&gt;</code></td><td>Nilai yang wajib dikirim pengguna.</td></tr>
-                <tr><td>Opsi</td><td><code>[on|off]</code></td><td>Nilai opsional atau pilihan.</td></tr>
-                <tr><td>Media</td><td><code>(kirim gambar)</code></td><td>Command membutuhkan lampiran media.</td></tr>
+                <tr><td>Nama</td><td>Command yang dipanggil.</td></tr>
+                <tr><td>Argumen</td><td>Nilai yang wajib dikirim pengguna.</td></tr>
+                <tr><td>Opsi</td><td>Nilai opsional atau pilihan.</td></tr>
+                <tr><td>Media</td><td>Command membutuhkan lampiran media.</td></tr>
               </tbody>
             </table>
           </div>
@@ -255,25 +254,25 @@
 
         <article class="doc-article" id="ai-guide" data-doc-page>
           <h2 class="doc-title">AI Guide</h2>
-          <p class="doc-lead">Ringkasan kemampuan AI Zhaa MD, contoh pemakaian, dan batasan yang perlu diketahui.</p>
+          <p class="doc-lead">Ringkasan kemampuan AI Zhaa MD dan batasan yang perlu diketahui.</p>
 
           <h3>Kemampuan AI</h3>
           <ul data-doc-feature-list="Artificial Intelligence">
             <li>Daftar fitur dimuat dari konfigurasi data.</li>
           </ul>
 
-          <h3>Contoh penggunaan</h3>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel contoh command AI">
+          <h3>Command AI</h3>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel command AI">
             <table class="doc-table">
               <thead>
-                <tr><th>Command</th><th>Contoh</th><th>Fungsi</th></tr>
+                <tr><th>Command</th><th>Fungsi</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>.ai</code></td><td><code>.ai jelaskan hukum Newton</code></td><td>Percakapan dengan model AI.</td></tr>
-                <tr><td><code>.vision</code></td><td><code>.vision apa isi gambar ini</code></td><td>Menganalisis gambar yang dikirim.</td></tr>
-                <tr><td><code>.imagine</code></td><td><code>.imagine kota Tokyo saat hujan</code></td><td>Membuat gambar dari prompt.</td></tr>
-                <tr><td><code>.translate</code></td><td><code>.translate halo dunia</code></td><td>Menerjemahkan teks.</td></tr>
-                <tr><td><code>.summarize</code></td><td><code>.summarize &lt;teks panjang&gt;</code></td><td>Merangkum teks.</td></tr>
+                <tr><td><code>.ai</code></td><td>Percakapan dengan model AI.</td></tr>
+                <tr><td><code>.vision</code></td><td>Menganalisis gambar yang dikirim.</td></tr>
+                <tr><td><code>.imagine</code></td><td>Membuat gambar dari prompt.</td></tr>
+                <tr><td><code>.translate</code></td><td>Menerjemahkan teks.</td></tr>
+                <tr><td><code>.summarize</code></td><td>Merangkum teks.</td></tr>
               </tbody>
             </table>
           </div>
@@ -484,7 +483,7 @@
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="faq-doc-4" role="region" aria-labelledby="faq-doc-trigger-4" hidden>
-                <p>Buka <a href="#command-guide">Command Guide</a> di halaman ini atau halaman Commands di situs utama. Setiap command dilengkapi contoh penggunaan dan status.</p>
+                <p>Buka <a href="#command-guide">Command Guide</a> di halaman ini atau halaman Commands di situs utama. Setiap command dilengkapi kategori dan status.</p>
               </div>
             </div>
             <div class="accordion-item">
@@ -558,19 +557,18 @@
 
           <h3>Gateway API</h3>
           <p>Website menyediakan <code>GET /api/gateway</code>. Ada tiga cara memakai:</p>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel contoh pemanggilan gateway API">
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel parameter gateway API">
             <table class="doc-table">
               <thead>
-                <tr><th>Mode</th><th>Contoh</th><th>Keterangan</th></tr>
+                <tr><th>Mode</th><th>Parameter</th><th>Keterangan</th></tr>
               </thead>
               <tbody>
-                <tr><td>Katalog</td><td><code>/api/gateway?catalog=1</code></td><td>Daftar endpoint yang diizinkan.</td></tr>
-                <tr><td>Command</td><td><code>/api/gateway?cmd=brat&amp;text=Halo</code></td><td>Memakai pemetaan command Zhaa MD.</td></tr>
-                <tr><td>Endpoint</td><td><code>/api/gateway?endpoint=cv1&amp;text=Halo</code></td><td>Memanggil endpoint katalog secara langsung.</td></tr>
+                <tr><td>Katalog</td><td><code>catalog=1</code></td><td>Daftar endpoint yang diizinkan.</td></tr>
+                <tr><td>Command</td><td><code>cmd=&lt;nama&gt;&amp;&lt;param&gt;=&lt;nilai&gt;</code></td><td>Memakai pemetaan command Zhaa MD.</td></tr>
+                <tr><td>Endpoint</td><td><code>endpoint=&lt;id&gt;&amp;&lt;param&gt;=&lt;nilai&gt;</code></td><td>Memanggil endpoint katalog secara langsung.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Contoh lain: <code>cmd=hdimg&amp;url=...</code>, <code>cmd=sholat&amp;provinsi=Jawa%20Barat&amp;kabkota=Kab.%20Kuningan</code>, atau <code>cmd=ytsearch&amp;q=lo-fi</code>.</p>
 
           <h3>Arti status command</h3>
           <ul>
@@ -578,7 +576,7 @@
             <li><strong>Bot-side</strong> - command membutuhkan sesi WhatsApp, state grup, database, atau penjadwal; tidak bisa berdiri sendiri sebagai HTTP API.</li>
             <li><strong>Belum dipetakan</strong> - belum ada endpoint API yang cocok untuk command tersebut.</li>
           </ul>
-          <p>Pengingat waktu sholat adalah contoh bot-side: jadwal diambil dari endpoint Islami, lalu bot menyimpan preferensi pengguna dan menjalankan penjadwal. Gateway API menyediakan data jadwal, bukan pengingat berulang tanpa state.</p>
+          <p>Pengingat waktu sholat berjalan bot-side: jadwal diambil dari endpoint Islami, lalu bot menyimpan preferensi pengguna dan menjalankan penjadwal. Gateway API menyediakan data jadwal, bukan pengingat berulang tanpa state.</p>
 
           <h3>Login Google dan Supabase</h3>
           <p>Situs menyediakan login hanya melalui Google. Supabase menangani OAuth dan menyimpan profil pengguna.</p>
@@ -603,6 +601,24 @@
             <span class="callout-title"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i> Batasan</span>
             <p>Ketersediaan upstream dapat berubah, rate limit dapat diterapkan, dan gateway hanya mengizinkan endpoint dari katalog. Gateway tidak menerima URL arbitrer dari pengguna. Endpoint spam dan manipulasi engagement diblokir secara default.</p>
           </div>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#legal">Legal <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="legal" data-doc-page>
+          <h2 class="doc-title">Legal</h2>
+          <p class="doc-lead">Kebijakan privasi dan ketentuan layanan untuk situs Sora Cloud, gateway API, dan konektor WhatsApp Zhaa MD.</p>
+
+          <h3>Kebijakan Privasi</h3>
+          <p>Menjelaskan data yang diproses saat login Google, menghubungkan WhatsApp, atau memakai command: data akun dari Google, sesi WhatsApp di server, isi pesan yang diproses, preferensi, dan log teknis. Data tidak dijual dan tidak dipakai untuk iklan.</p>
+          <p><a class="btn btn-outline btn-sm" href="privacy-policy">Buka Kebijakan Privasi <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+
+          <h3>Ketentuan Layanan</h3>
+          <p>Mengatur penggunaan yang diizinkan, termasuk larangan spam, manipulasi engagement, penyalahgunaan endpoint, dan pelanggaran ketentuan WhatsApp. API disediakan sebagaimana adanya tanpa jaminan ketersediaan.</p>
+          <p><a class="btn btn-outline btn-sm" href="terms-of-service">Buka Ketentuan Layanan <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
           <div class="doc-next">
             <span>Kembali ke awal</span>
@@ -683,6 +699,8 @@
         <div class="footer-bottom-meta">
           <span>Dibuat oleh Zhaa</span>
           <a href="index.html#home">Beranda</a>
+          <a href="privacy-policy">Privasi</a>
+          <a href="terms-of-service">Ketentuan</a>
           <a href="#getting-started">Kembali ke dokumentasi</a>
         </div>
       </div>

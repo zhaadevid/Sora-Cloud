@@ -29,9 +29,17 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 | `docs.html` | Dokumentasi dengan sidebar dan hash routing. |
 | `login.html` | Login Google (Supabase). |
 | `dashboard.html` | Dashboard pengguna: konektor WhatsApp QR, pratinjau `.vmenu`, status. |
+| `privacy-policy.html` | Kebijakan Privasi di `/privacy-policy`. |
+| `terms-of-service.html` | Ketentuan Layanan di `/terms-of-service`. |
 | `404.html` | Halaman salah masuk untuk rute yang tidak ada. |
 
 Tombol **Connect WhatsApp** di landing page menuju `login.html`; setelah login pengguna diarahkan ke `dashboard.html`.
+
+URL publik:
+
+- `https://sora-cloud.vercel.app/`
+- `https://sora-cloud.vercel.app/privacy-policy`
+- `https://sora-cloud.vercel.app/terms-of-service`
 
 ## Struktur
 
@@ -41,17 +49,24 @@ Tombol **Connect WhatsApp** di landing page menuju `login.html`; setelah login p
 ├── docs.html                  # Dokumentasi dengan sidebar dan hash routing
 ├── login.html                 # Login Google via Supabase
 ├── dashboard.html             # Dashboard + konektor WhatsApp
+├── privacy-policy.html        # Kebijakan Privasi
+├── terms-of-service.html      # Ketentuan Layanan
 ├── 404.html                   # Halaman salah masuk
+├── favicon.ico / favicon.png   # Ikon situs
+├── sitemap.xml                # Peta URL publik
 ├── server.js                  # Server statis + API lokal + konektor WhatsApp
-├── vercel.json                # Konfigurasi fungsi dan header Vercel
+├── vercel.json                # Konfigurasi fungsi, rewrite, dan header Vercel
 ├── api/
 │   ├── gateway.js             # Proxy API dengan allowlist endpoint
 │   ├── status.js
 │   ├── features.js
-│   └── commands.js
+│   ├── commands.js
+│   ├── vmenu.js               # Menu ASCII untuk hosting statis
+│   └── wa/                    # Jembatan konektor WhatsApp (status, connect, logout)
 ├── lib/
 │   ├── gateway.js             # Validasi parameter, allowlist, failover multi-provider
 │   ├── whatsapp.js            # Konektor Baileys: QR, sesi, `.vmenu`, `.v<command>`
+│   ├── wa-proxy.js            # Jembatan ke SORA_WA_URL atau status offline yang jelas
 │   ├── vmenu.js               # Generator menu ASCII `.vmenu`
 │   └── ai-reaction.js         # Reaksi jam saat AI memproses, centang setelah selesai
 ├── config/
@@ -146,7 +161,7 @@ Login di situs hanya melalui Google. Supabase menangani OAuth, sesi, dan databas
 
 Anon key memang publik di frontend. Jangan pernah memakai service role key di browser. Data dilindungi Row Level Security: pengguna hanya dapat membaca dan mengubah profil serta preferensinya sendiri.
 
-Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi palsu. Route dashboard dan WhatsApp memerlukan bearer token Supabase yang valid. `SORA_DEV_BYPASS_AUTH=1` hanya untuk pengembangan lokal.
+Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi palsu. Route dashboard dan WhatsApp memerlukan bearer token Supabase yang valid; tidak ada jalur bypass autentikasi.
 
 ## Deploy ke Vercel
 
@@ -238,6 +253,7 @@ Mencakup reaksi AI, failover gateway multi-provider, dan generator VMenu.
 - Tidak ada emoji. Ikon memakai FontAwesome yang divendorkan lokal.
 - Tidak ada gradien; tema memakai warna solid susu dan terracotta dengan efek kaca.
 - Tidak ada statistik, nomor WhatsApp, tautan GitHub, atau status online palsu.
+- Tidak ada simulasi antarmuka, data contoh, atau bypass autentikasi; satu-satunya animasi dekoratif adalah Vanta dan Lottie.
 - Jumlah fitur dan command dihitung dari data konfigurasi.
 - Status command dibedakan: Via API, Bot-side, dan Belum dipetakan.
 

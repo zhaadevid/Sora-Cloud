@@ -42,8 +42,6 @@ const supabaseUrl = () => process.env.SUPABASE_URL || supabaseConfig.url || '';
 const supabaseAnonKey = () => process.env.SUPABASE_ANON_KEY || supabaseConfig.anonKey || '';
 
 const requireAuth = async (request) => {
-  if (process.env.SORA_DEV_BYPASS_AUTH === '1') return { ok: true, user: null };
-
   const url = supabaseUrl();
   const key = supabaseAnonKey();
   if (!url || !key) return { ok: false, status: 503, error: 'Login belum dikonfigurasi pada server.' };
@@ -128,6 +126,8 @@ const isPublicPath = (pathname) =>
   pathname === '/login.html' ||
   pathname === '/dashboard.html' ||
   pathname === '/404.html' ||
+  pathname === '/privacy-policy.html' ||
+  pathname === '/terms-of-service.html' ||
   pathname === '/robots.txt' ||
   pathname === '/sitemap.xml' ||
   pathname === '/favicon.ico' ||
@@ -253,6 +253,11 @@ const handler = (request, response) => {
   }
 
   if (pathname === '/') pathname = '/index.html';
+  const pageAliases = {
+    '/privacy-policy': '/privacy-policy.html',
+    '/terms-of-service': '/terms-of-service.html'
+  };
+  if (pageAliases[pathname]) pathname = pageAliases[pathname];
   if (!isPublicPath(pathname)) {
     sendNotFound(response);
     return;
