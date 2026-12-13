@@ -49,12 +49,6 @@
         "url": "url"
       }
     },
-    ".mediafire": {
-      "endpoint": "custom_1785127663_2096",
-      "params": {
-        "url": "url"
-      }
-    },
     ".ytsearch": {
       "endpoint": "custom_1784548512_7396",
       "params": {

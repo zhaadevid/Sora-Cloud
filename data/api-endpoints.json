@@ -25,7 +25,7 @@
         "n": "style",
         "t": "string",
         "r": 0,
-        "d": "Genre/gaya musik (contoh: rock, pop, acoustic)."
+        "d": "Genre/gaya musik (rock, pop, acoustic)."
       },
       {
         "n": "instrument",
@@ -190,28 +190,6 @@
     "example": "https://api.example.com/tools/hd/?image=https://images.unsplash.com/photo-1541963463532-d68292c34b19"
   },
   {
-    "id": "tl5",
-    "name": "Linkvertise Bypass",
-    "method": "GET",
-    "path": "/api/bypass",
-    "folder": "Tools",
-    "subfolder": "",
-    "description": "Lewati link pendek otomatis seperti Linkvertise, Safelink, dll.",
-    "outputType": "",
-    "params": [
-      {
-        "n": "url",
-        "t": "string",
-        "r": 1,
-        "d": "URL link pendek yang ingin di-bypass."
-      }
-    ],
-    "needsKey": true,
-    "keyParam": "key",
-    "keyDescription": "API Key API dari dasbor registrasi.",
-    "example": "https://api.example.com/api/bypass?url=https://linkvertise.com/519136/resource-pack-hd?o=sharing"
-  },
-  {
     "id": "tl6",
     "name": "Cek Prime",
     "method": "GET",
@@ -259,7 +237,7 @@
     "needsKey": true,
     "keyParam": "key",
     "keyDescription": "API Key API dari dasbor registrasi.",
-    "example": "https://api.example.com/api/vote/?url=https://contoh.com/polling/123&number=1&key=YOUR_API_KEY"
+    "example": "https://api.example.com/api/vote/?url=https://example.com/polling/123&number=1&key=YOUR_API_KEY"
   },
   {
     "id": "tl8",
@@ -281,7 +259,7 @@
     "needsKey": false,
     "keyParam": "key",
     "keyDescription": "",
-    "example": "https://api.example.com/api/autotrace/?url=https%3A%2F%2Fcontoh.com%2Flogo.png"
+    "example": "https://api.example.com/api/autotrace/?url=https%3A%2F%2Fexample.com%2Flogo.png"
   },
   {
     "id": "tl9",
@@ -303,7 +281,7 @@
     "needsKey": false,
     "keyParam": "key",
     "keyDescription": "",
-    "example": "https://api.example.com/api/pngtojpg/?url=https://contoh.com/gambar.png"
+    "example": "https://api.example.com/api/pngtojpg/?url=https://example.com/gambar.png"
   },
   {
     "id": "dl1",
@@ -848,52 +826,6 @@
     "example": "https://api.example.com/wmp2?text=ngapain+cemburu|kan|cuman+sebatas|teman"
   },
   {
-    "id": "cv5",
-    "name": "Nokia Canvas",
-    "method": "GET",
-    "path": "/nokia",
-    "folder": "Canvas",
-    "subfolder": "",
-    "description": "Mockup layar ponsel legendaris Nokia jadul berisikan sms kustom.",
-    "outputType": "image",
-    "params": [
-      {
-        "n": "text",
-        "t": "string",
-        "r": 1,
-        "d": "Isi SMS teks yang masuk."
-      },
-      {
-        "n": "from",
-        "t": "string",
-        "r": 1,
-        "d": "Pengirim pesan SMS."
-      },
-      {
-        "n": "date",
-        "t": "string",
-        "r": 0,
-        "d": "Tanggal opsional (Format: DD/MM/YYYY)."
-      },
-      {
-        "n": "time",
-        "t": "string",
-        "r": 0,
-        "d": "Waktu opsional (Format: HH:MM)."
-      },
-      {
-        "n": "title",
-        "t": "string",
-        "r": 0,
-        "d": "Judul header layar."
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "",
-    "example": "https://api.example.com/nokia?text=kata-kata+hari+ini&from=API&date=08/06/2026&time=12:00&title=API"
-  },
-  {
     "id": "cv8",
     "name": "IQC",
     "method": "GET",
@@ -950,28 +882,6 @@
     "example": "https://api.example.com/ttqc?url=https://clooud.my.id/uploder/uploads/fRkHHO.jpeg&name=API&text=halo+gua+API"
   },
   {
-    "id": "cv10",
-    "name": "Fake FF solo",
-    "method": "GET",
-    "path": "/fakeff",
-    "folder": "Canvas",
-    "subfolder": "",
-    "description": "Mockup profil game Free Fire versi 2 dengan dukungan karakter unicode pada nickname.",
-    "outputType": "image",
-    "params": [
-      {
-        "n": "usn",
-        "t": "string",
-        "r": 1,
-        "d": "Nickname/username yang ditampilkan pada profil."
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "",
-    "example": "https://api.example.com/fakeff?usn=API"
-  },
-  {
     "id": "cv11",
     "name": "IQC Dark",
     "method": "GET",
@@ -1004,80 +914,6 @@
     "keyParam": "key",
     "keyDescription": "",
     "example": "https://api.example.com/iqc-dark?text=aku+lucu+gak%3F&time=01.27&url=https://clooud.my.id/uploder/uploads/fRkHHO.jpeg"
-  },
-  {
-    "id": "cv12",
-    "name": "Instagram Story Image",
-    "method": "GET",
-    "path": "/igstory-img",
-    "folder": "Canvas",
-    "subfolder": "",
-    "description": "Mockup tampilan Instagram Story lengkap dengan foto, avatar, dan nama pengguna.",
-    "outputType": "image",
-    "params": [
-      {
-        "n": "photo",
-        "t": "string",
-        "r": 1,
-        "d": "URL foto utama story."
-      },
-      {
-        "n": "avatar",
-        "t": "string",
-        "r": 1,
-        "d": "URL foto profil/avatar pengguna."
-      },
-      {
-        "n": "usn",
-        "t": "string",
-        "r": 1,
-        "d": "Username pengguna."
-      },
-      {
-        "n": "name",
-        "t": "string",
-        "r": 1,
-        "d": "Nama tampilan (display name) pengguna."
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "",
-    "example": "https://api.example.com/igstory-img?photo=https://clooud.my.id/uploder/uploads/jaoCqc.jpeg&avatar=https://clooud.my.id/uploder/uploads/Mbasnl.jpeg&usn=API&name=API"
-  },
-  {
-    "id": "cv13",
-    "name": "Fake Call",
-    "method": "GET",
-    "path": "/fakecall",
-    "folder": "Canvas",
-    "subfolder": "",
-    "description": "Mockup tampilan layar panggilan masuk (fake incoming call) dengan foto profil dan durasi kustom.",
-    "outputType": "image",
-    "params": [
-      {
-        "n": "ppurl",
-        "t": "string",
-        "r": 1,
-        "d": "URL foto profil penelepon."
-      },
-      {
-        "n": "name",
-        "t": "string",
-        "r": 1,
-        "d": "Nama penelepon yang ditampilkan."
-      },
-      {
-        "n": "duration",
-        "t": "string",
-        "r": 1,
-        "d": "Durasi panggilan (Format: MM.SS)."
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "",
-    "example": "https://api.example.com/fakecall?ppurl=https://clooud.my.id/uploder/uploads/SggiMA.jpeg&name=API&duration=19.45"
   },
   {
     "id": "cv14",
@@ -1448,7 +1284,7 @@
         "n": "tahun",
         "t": "number",
         "r": 1,
-        "d": "Tahun (contoh: 2026)."
+        "d": "Tahun (2026)."
       }
     ],
     "needsKey": false,
@@ -1600,7 +1436,7 @@
         "n": "hero",
         "t": "string",
         "r": 1,
-        "d": "Nama hero Mobile Legends (contoh: fanny)."
+        "d": "Nama hero Mobile Legends (fanny)."
       }
     ],
     "needsKey": true,
@@ -1817,34 +1653,6 @@
     "keyParam": "key",
     "keyDescription": "API Key api.example.com/home",
     "example": "https://api.example.com/api/rch?url=&reaction=&key="
-  },
-  {
-    "id": "custom_1784291589_6194",
-    "name": "Fake ff duo",
-    "method": "GET",
-    "path": "/fakeffduo",
-    "folder": "Canvas",
-    "subfolder": "Fakeffduo",
-    "description": "buat Fake ff duo mu sekarang",
-    "outputType": "",
-    "params": [
-      {
-        "n": "nickname1",
-        "t": "string",
-        "r": 0,
-        "d": "API"
-      },
-      {
-        "n": "nickname2",
-        "t": "string",
-        "r": 0,
-        "d": "Xy Pemula"
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "API Key API dari dasbor registrasi.",
-    "example": "https://api.example.com/fakeffduo/?nickname1=API&nickname2=APIa"
   },
   {
     "id": "custom_1784539626_3839",
@@ -2380,28 +2188,6 @@
     "keyParam": "key",
     "keyDescription": "API Key API dari dasbor registrasi.",
     "example": "https://api.example.com/api/igstories/?username="
-  },
-  {
-    "id": "custom_1785127663_2096",
-    "name": "mediafire",
-    "method": "GET",
-    "path": "/api/mediafire",
-    "folder": "Downloader",
-    "subfolder": "alok",
-    "description": "API untuk melakukan bypass dan meng-extrak direct download link dari URL Mediafire beserta informasi file nama file, ukuran, tipe MIME",
-    "outputType": "",
-    "params": [
-      {
-        "n": "url",
-        "t": "string",
-        "r": 0,
-        "d": "masukan url nya"
-      }
-    ],
-    "needsKey": false,
-    "keyParam": "key",
-    "keyDescription": "API Key API dari dasbor registrasi.",
-    "example": "https://api.example.com/api/mediafire/?url=https://www.mediafire.com/file/v7rlj8ngxj1621f/API_Bot_v1.0.0.zip/file"
   },
   {
     "id": "custom_1785129748_6180",

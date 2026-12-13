@@ -33,7 +33,7 @@
   const pairBtn = $('[data-wa-pair]');
   const pairNumberEl = $('[data-wa-pair-number]');
   const pairCodeEl = $('[data-wa-pair-code]');
-  const menuEl = $('[data-vmenu-preview]');
+  const menuEl = $('[data-vmenu]');
   const menuNote = $('[data-vmenu-note]');
   const menuCopied = $('[data-vmenu-copied]');
   let waDelay = 3000;
@@ -100,7 +100,7 @@
     if (statusEl) {
       statusEl.textContent = state.label || status;
       statusEl.classList.toggle('is-connected', status === 'connected' || status === 'configured');
-      statusEl.classList.toggle('is-pending', status === 'qr' || status === 'connecting');
+      statusEl.classList.toggle('is-pending', status === 'qr' || status === 'connecting' || status === 'pairing');
       statusEl.classList.toggle('is-offline', !available || status === 'disconnected');
     }
     if (noticeEl) {
@@ -134,7 +134,7 @@
       qrEl.replaceChildren();
       if (isCloud) {
         const wrap = document.createElement('div');
-        wrap.className = 'wa-placeholder';
+        wrap.className = 'wa-empty';
         const icon = document.createElement('i');
         icon.className = 'fa-icon fa-solid fa-cloud';
         icon.setAttribute('aria-hidden', 'true');
@@ -144,7 +144,7 @@
         qrEl.appendChild(wrap);
       } else if (state.connected) {
         const wrap = document.createElement('div');
-        wrap.className = 'wa-placeholder';
+        wrap.className = 'wa-empty';
         const icon = document.createElement('i');
         icon.className = 'fa-icon fa-solid fa-circle-check';
         icon.setAttribute('aria-hidden', 'true');
@@ -154,7 +154,7 @@
         qrEl.appendChild(wrap);
       } else if (state.pairingCode) {
         const wrap = document.createElement('div');
-        wrap.className = 'wa-placeholder';
+        wrap.className = 'wa-empty';
         const icon = document.createElement('i');
         icon.className = 'fa-icon fa-solid fa-key';
         icon.setAttribute('aria-hidden', 'true');
@@ -169,7 +169,7 @@
         qrEl.appendChild(image);
       } else {
         const wrap = document.createElement('div');
-        wrap.className = 'wa-placeholder';
+        wrap.className = 'wa-empty';
         const icon = document.createElement('i');
         icon.className = 'fa-icon fa-brands fa-whatsapp';
         icon.setAttribute('aria-hidden', 'true');
@@ -196,7 +196,7 @@
             ? 1500
             : 3000;
     } catch (error) {
-      setWaError(error.message);
+      setWaError(error instanceof TypeError ? 'Konektor tidak terjangkau. Server mungkin sedang restart.' : error.message);
       waDelay = 15000;
     } finally {
       waTimer = window.setTimeout(refreshWa, waDelay);

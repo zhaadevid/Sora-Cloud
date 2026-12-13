@@ -248,7 +248,7 @@
               ${command.api ? `<span class="command-source">API // ${escapeHtml(command.api.gateway ? 'gateway' : command.api.path)}</span>` : ''}
               <div class="command-usage">
                 <code class="usage-text">${escapeHtml(command.usage)}</code>
-                <button class="copy-btn" type="button" data-copy="${escapeHtml(command.usage)}" aria-label="Salin contoh penggunaan ${escapeHtml(command.name)}">
+                <button class="copy-btn" type="button" data-copy="${escapeHtml(command.usage)}" aria-label="Salin penggunaan ${escapeHtml(command.name)}">
                   ${icon('copy')}
                 </button>
               </div>
@@ -353,7 +353,7 @@
       window.clearTimeout(button._copyTimer);
       button._copyTimer = window.setTimeout(() => {
         button.classList.remove('is-copied');
-        button.setAttribute('aria-label', originalLabel || 'Salin contoh penggunaan');
+        button.setAttribute('aria-label', originalLabel || 'Salin penggunaan');
         if (iconElement) {
           iconElement.classList.remove('fa-check');
           iconElement.classList.add('fa-copy');

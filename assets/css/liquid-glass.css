@@ -479,152 +479,6 @@ h4 {
   pointer-events: none;
 }
 
-/* Bot preview ------------------------------------------------------------- */
-.bot-preview {
-  position: relative;
-  z-index: 1;
-}
-
-.bot-preview::before {
-  border-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.24);
-  box-shadow: none;
-}
-
-.preview-window {
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background-color: rgba(255, 252, 246, 0.62);
-  box-shadow: var(--glass-inset), 0 35px 70px -42px rgba(70, 40, 25, 0.5);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
-}
-
-.preview-bar {
-  background-color: rgba(255, 255, 255, 0.42);
-  border-bottom-color: var(--border);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.14em;
-}
-
-.window-dots span {
-  background: var(--border-strong);
-  box-shadow: none;
-}
-
-.chat-head {
-  background-color: rgba(255, 255, 255, 0.34);
-  border-bottom-color: var(--border);
-}
-
-.chat-avatar {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background-color: var(--accent);
-  color: #fff;
-  box-shadow: none;
-}
-
-.chat-title {
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  letter-spacing: 0;
-}
-
-.chat-sub {
-  color: var(--muted);
-}
-
-.chat-head-icons {
-  color: var(--muted);
-}
-
-.chat-body {
-  background-color: rgba(255, 255, 255, 0.16);
-  background-image: none;
-}
-
-.chat-day {
-  border-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.62);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-}
-
-.bubble-bot,
-.menu-card {
-  border-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.74);
-  color: var(--text-soft);
-}
-
-.bubble-user {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: #fff;
-}
-
-.bubble-meta {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.menu-card-head {
-  border-bottom-color: var(--border);
-  color: var(--text);
-}
-
-.menu-card-head .fa-icon {
-  color: var(--accent-text);
-}
-
-.menu-row {
-  border-bottom-color: var(--border);
-  color: var(--muted);
-}
-
-.menu-row .fa-icon {
-  color: var(--accent-text);
-}
-
-.menu-row span:last-child {
-  color: var(--muted);
-}
-
-.typing {
-  border-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.74);
-}
-
-.typing span {
-  background: var(--muted);
-}
-
-.chat-input {
-  border-top-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.38);
-  color: var(--muted);
-}
-
-.chat-field {
-  border-color: var(--border);
-  background-color: rgba(255, 255, 255, 0.55);
-}
-
-.chat-send {
-  background-color: var(--accent);
-  color: #fff;
-  box-shadow: none;
-}
-
-.preview-caption {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.12em;
-}
-
 /* Sections ---------------------------------------------------------------- */
 .commands-section {
   background-color: rgba(184, 92, 62, 0.045);
@@ -1704,7 +1558,7 @@ h4 {
   background: #fff;
 }
 
-.wa-placeholder {
+.wa-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1714,7 +1568,7 @@ h4 {
   text-align: center;
 }
 
-.wa-placeholder .fa-icon {
+.wa-empty .fa-icon {
   font-size: 28px;
   color: var(--accent-text);
 }
@@ -1743,7 +1597,7 @@ h4 {
   gap: 16px;
 }
 
-.dashboard-menu-preview {
+.dashboard-menu {
   max-height: 320px;
   overflow: auto;
   padding: 14px;

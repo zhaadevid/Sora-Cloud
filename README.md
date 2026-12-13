@@ -25,10 +25,10 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 
 | Halaman | Isi |
 | --- | --- |
-| `index.html` | Landing page, hero, fitur, preview command, CTA. |
+| `index.html` | Landing page, hero, fitur, ringkasan command, CTA. |
 | `docs.html` | Dokumentasi dengan sidebar dan hash routing. |
 | `login.html` | Login Google (Supabase). |
-| `dashboard.html` | Dashboard pengguna: konektor WhatsApp QR, pratinjau `.vmenu`, status. |
+| `dashboard.html` | Dashboard pengguna: konektor WhatsApp QR, menu `.vmenu`, status. |
 | `lirik.html` | Pemutar lirik tersinkron dengan teks karaoke dan tema Liquid Glass. |
 | `privacy-policy.html` | Kebijakan Privasi di `/privacy-policy`. |
 | `terms-of-service.html` | Ketentuan Layanan di `/terms-of-service`. |
@@ -82,7 +82,7 @@ URL publik:
 │   ├── features.json          # 12 kategori dan seluruh subfitur
 │   ├── commands.json          # 100 command
 │   ├── api-map.json           # Pemetaan command ke endpoint API
-│   └── api-endpoints.json     # Katalog 134 endpoint
+│   └── api-endpoints.json     # Katalog endpoint
 ├── supabase/
 │   └── schema.sql             # Tabel profil, preferensi, RLS, trigger
 ├── scripts/
@@ -100,7 +100,7 @@ URL publik:
     │   ├── supabase-config.generated.js
     │   ├── site.js
     │   ├── login.js           # Login Google Supabase
-    │   ├── dashboard.js       # Guard sesi, polling QR, pratinjau vmenu
+    │   ├── dashboard.js       # Guard sesi, polling QR, menu vmenu
     │   ├── home.js
     │   ├── docs.js
     │   └── effects.js
@@ -213,7 +213,7 @@ Login di situs hanya melalui Google. Supabase menangani OAuth, sesi, dan databas
 
 Anon key memang publik di frontend. Jangan pernah memakai service role key di browser. Data dilindungi Row Level Security: pengguna hanya dapat membaca dan mengubah profil serta preferensinya sendiri.
 
-Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi palsu. Route dashboard dan WhatsApp memerlukan bearer token Supabase yang valid; tidak ada jalur bypass autentikasi.
+Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi. Route dashboard dan WhatsApp memerlukan bearer token Supabase yang valid; tidak ada jalur autentikasi alternatif.
 
 ## Deploy ke Vercel
 
@@ -342,8 +342,8 @@ Mencakup reaksi AI, failover gateway multi-provider, dan generator VMenu.
 
 - Tidak ada emoji. Ikon memakai FontAwesome yang divendorkan lokal.
 - Tidak ada gradien; tema memakai warna solid susu dan terracotta dengan efek kaca.
-- Tidak ada statistik, nomor WhatsApp, tautan GitHub, atau status online palsu.
-- Tidak ada simulasi antarmuka, data contoh, atau bypass autentikasi; satu-satunya animasi dekoratif adalah Vanta dan Lottie.
+- Tidak ada statistik, nomor WhatsApp, tautan GitHub, atau status online yang dikarang.
+- Tidak ada antarmuka tiruan, data rekaan, atau jalur autentikasi alternatif; satu-satunya animasi dekoratif adalah Vanta dan Lottie.
 - Jumlah fitur dan command dihitung dari data konfigurasi.
 - Status command dibedakan: Via API, Bot-side, dan Belum dipetakan.
 

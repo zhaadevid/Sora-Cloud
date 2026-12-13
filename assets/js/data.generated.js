@@ -356,16 +356,7 @@ window.ZHAA_DATA = {
       "category": "Downloader",
       "description": "Mengunduh file dari MediaFire.",
       "usage": ".mediafire <url>",
-      "status": "api",
-      "api": {
-        "endpointId": "custom_1785127663_2096",
-        "name": "mediafire",
-        "path": "/api/mediafire",
-        "params": [
-          "url"
-        ],
-        "fixed": []
-      }
+      "status": "planned"
     },
     {
       "name": ".ttsearch",
