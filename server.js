@@ -16,20 +16,29 @@ const { proxyApi, providerCount } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
 const cloud = require('./lib/whatsapp-cloud');
 const { searchSong } = require('./lib/lyrics');
+const { getBotSettings, saveBotSettings, resetBotSettings, getBotStats } = require('./lib/bot-settings');
+const {
+  PACKAGES,
+  PaymentError,
+  isBuatQrisConfigured,
+  createPlanOrder,
+  checkOrderStatus,
+  handleBuatQrisWebhook,
+  getUserPremiumStatus
+} = require('./lib/payments');
 
-// Baileys is the default on a persistent Node server (Pterodactyl/VPS).
+// Baileys is the default on a persistent Node server.
 // Cloud API is only used when explicitly requested with WA_MODE=cloud.
 const useCloud = () => process.env.WA_MODE === 'cloud' && cloud.isConfigured();
-// Lazy-loaded so static/API-only deployments never pull in the Baileys stack.
+// Lazy-loaded so static/API-only checks never pull in Baileys unnecessarily.
 let whatsapp;
 const getWhatsapp = () => (whatsapp ??= require('./lib/whatsapp'));
 
 const root = __dirname;
-// Pterodactyl/panel eggs usually expose the allocated port as SERVER_PORT.
-const port = Number(process.env.PORT || process.env.SERVER_PORT || process.env.MAIN_PORT) || 3000;
-const host = process.env.HOST || '0.0.0.0';
+const port = Number(process.env.PORT) || 3000;
+const host = '0.0.0.0';
 
-// Minimal .env loader so local development matches Vercel environment variables.
+// Minimal .env loader for local development.
 const envFile = path.join(root, '.env');
 if (fs.existsSync(envFile)) {
   for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
@@ -50,13 +59,13 @@ const supabaseUrl = () => process.env.SUPABASE_URL || supabaseConfig.url || '';
 const supabaseAnonKey = () => process.env.SUPABASE_ANON_KEY || supabaseConfig.anonKey || '';
 
 const requireAuth = async (request) => {
+  const header = request.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (!token) return { ok: false, status: 401, error: 'Login diperlukan.' };
+
   const url = supabaseUrl();
   const key = supabaseAnonKey();
-  if (!url || !key) return { ok: false, status: 503, error: 'Login belum dikonfigurasi pada server.' };
-
-  const header = request.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
-  if (!token) return { ok: false, status: 401, error: 'Login diperlukan.' };
+  if (!url || !key) return { ok: false, status: 503, error: 'Konfigurasi Supabase belum tersedia.' };
 
   try {
     const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
@@ -124,7 +133,7 @@ const sendNotFound = (response) => {
     body = fs.readFileSync(path.join(root, '404.html'));
   } catch {
     body = Buffer.from(
-      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Clint XD</title></head><body style="font-family:system-ui;background:#070709;color:#f4f4f5;padding:48px"><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a style="color:#9183ff" href="/">Kembali ke beranda</a></p></body></html>'
+      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Clint XD</title></head><body style="font-family:system-ui;background:#eef2f8;color:#0f172a;padding:48px"><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a style="color:#2563eb" href="/">Kembali ke beranda</a></p></body></html>'
     );
   }
   response.writeHead(404, {
@@ -154,24 +163,72 @@ const isPublicPath = (pathname) =>
 const handler = (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
-  const waAction =
+  const postAction =
     url.pathname === '/api/wa/connect' ||
     url.pathname === '/api/wa/pair' ||
     url.pathname === '/api/wa/logout' ||
-    url.pathname === '/api/wa/webhook';
-  if (request.method !== 'GET' && request.method !== 'HEAD' && !(waAction && request.method === 'POST')) {
-    response.writeHead(405, { ...baseHeaders, Allow: waAction ? 'GET, HEAD, POST' : 'GET, HEAD' });
+    url.pathname === '/api/wa/webhook' ||
+    url.pathname === '/api/bot/settings' ||
+    url.pathname === '/api/bot/settings/reset' ||
+    url.pathname === '/api/payments/create' ||
+    url.pathname === '/api/payments/webhook';
+  if (request.method !== 'GET' && request.method !== 'HEAD' && !(postAction && request.method === 'POST')) {
+    response.writeHead(405, { ...baseHeaders, Allow: postAction ? 'GET, HEAD, POST' : 'GET, HEAD' });
     response.end('Method Not Allowed');
     return;
   }
 
-  if (url.pathname === '/api/status') {
+  if (url.pathname === '/healthz') {
+    if (request.method === 'HEAD') {
+      response.writeHead(200, { ...baseHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      response.end();
+      return;
+    }
     sendJson(response, 200, {
-      online: false,
-      label: 'Offline',
-      detail: 'Koneksi WhatsApp belum dikonfigurasi pada instalasi ini.',
+      ok: true,
+      status: 'healthy',
+      uptime: Math.floor(process.uptime())
+    });
+    return;
+  }
+
+  if (url.pathname === '/api/auth/config') {
+    sendJson(response, 200, {
+      supabaseEnabled: Boolean(supabaseUrl() && supabaseAnonKey())
+    });
+    return;
+  }
+
+  if (url.pathname === '/api/auth/session') {
+    requireAuth(request).then((auth) => {
+      if (!auth.ok) {
+        sendJson(response, auth.status, { ok: false, error: auth.error });
+        return;
+      }
+      sendJson(response, 200, { ok: true, user: auth.user });
+    });
+    return;
+  }
+
+  if (url.pathname === '/api/status') {
+    const cloudActive = useCloud();
+    const waState = whatsapp ? whatsapp.getState() : null;
+    const online = cloudActive || Boolean(waState?.connected);
+    const label = online ? 'Online' : waState?.status === 'qr' || waState?.status === 'pairing' || waState?.status === 'connecting' ? waState.label : 'Offline';
+    const detail = cloudActive
+      ? 'Terhubung melalui WhatsApp Cloud API.'
+      : waState?.connected
+        ? 'Konektor WhatsApp terhubung dan aktif.'
+        : waState
+          ? `Status konektor: ${waState.label}.`
+          : 'Konektor WhatsApp siap dihubungkan melalui dashboard.';
+
+    sendJson(response, 200, {
+      online,
+      label,
+      detail,
       version: config.version,
-      source: 'static-configuration',
+      source: cloudActive ? 'cloud-api' : 'node-server',
       api: {
         configured: Boolean(process.env.SORA_API_KEY || process.env.SORA_API_KEYS),
         providers: providerCount()
@@ -208,7 +265,156 @@ const handler = (request, response) => {
       response.end('Method Not Allowed');
       return;
     }
-    sendJson(response, 200, buildVMenu());
+    sendJson(response, 200, buildVMenu(getBotSettings()));
+    return;
+  }
+
+  if (url.pathname === '/api/packages') {
+    sendJson(response, 200, {
+      ok: true,
+      packages: PACKAGES,
+      paymentGatewayConfigured: isBuatQrisConfigured()
+    });
+    return;
+  }
+
+  if (url.pathname === '/api/premium/status') {
+    requireAuth(request)
+      .then(async (auth) => {
+        if (!auth.ok) {
+          sendJson(response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        const premium = await getUserPremiumStatus(auth.user.id);
+        sendJson(response, 200, {
+          ok: true,
+          ...premium,
+          paymentGatewayConfigured: isBuatQrisConfigured()
+        });
+      })
+      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memeriksa status premium.' }));
+    return;
+  }
+
+  if (url.pathname === '/api/payments/webhook') {
+    if (request.method !== 'POST') {
+      response.writeHead(405, { ...baseHeaders, Allow: 'POST' });
+      response.end('Method Not Allowed');
+      return;
+    }
+    readRawBody(request)
+      .then((raw) =>
+        handleBuatQrisWebhook({
+          rawBody: raw,
+          signature: request.headers['x-buatqris-signature'] || ''
+        })
+      )
+      .then((result) => sendJson(response, 200, { ok: true, ...result }))
+      .catch((error) => {
+        const statusCode = error instanceof PaymentError ? error.statusCode : 500;
+        sendJson(response, statusCode, { ok: false, error: error.message || 'Gagal memproses webhook BuatQris.' });
+      });
+    return;
+  }
+
+  if (url.pathname === '/api/payments/create') {
+    if (request.method !== 'POST') {
+      response.writeHead(405, { ...baseHeaders, Allow: 'POST' });
+      response.end('Method Not Allowed');
+      return;
+    }
+    requireAuth(request)
+      .then(async (auth) => {
+        if (!auth.ok) {
+          sendJson(response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        const proto = String(request.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+        const hostHeader = String(request.headers['x-forwarded-host'] || request.headers.host || '').split(',')[0].trim();
+        const originUrl = hostHeader ? `${proto}://${hostHeader}` : '';
+        const order = await createPlanOrder({ user: auth.user, originUrl });
+        sendJson(response, 200, { ok: true, order });
+      })
+      .catch((error) => {
+        const statusCode = error instanceof PaymentError ? error.statusCode : 500;
+        sendJson(response, statusCode, {
+          ok: false,
+          configured: error?.configured,
+          error: error.message || 'Gagal membuat pembayaran QRIS.'
+        });
+      });
+    return;
+  }
+
+  if (url.pathname === '/api/payments/status') {
+    requireAuth(request)
+      .then(async (auth) => {
+        if (!auth.ok) {
+          sendJson(response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        const orderId = url.searchParams.get('orderId') || '';
+        const result = await checkOrderStatus({ orderId, user: auth.user });
+        sendJson(response, 200, { ok: true, ...result });
+      })
+      .catch((error) => {
+        const statusCode = error instanceof PaymentError ? error.statusCode : 500;
+        sendJson(response, statusCode, {
+          ok: false,
+          retryAfter: error?.retryAfter,
+          error: error.message || 'Gagal memeriksa status pembayaran.'
+        });
+      });
+    return;
+  }
+
+  if (url.pathname === '/api/bot/settings' || url.pathname === '/api/bot/settings/reset') {
+    requireAuth(request)
+      .then(async (auth) => {
+        if (!auth.ok) {
+          sendJson(response, auth.status, { ok: false, error: auth.error });
+          return;
+        }
+        const premium = await getUserPremiumStatus(auth.user.id);
+        if (url.pathname === '/api/bot/settings' && request.method === 'GET') {
+          sendJson(response, 200, { ok: true, settings: getBotSettings(), stats: getBotStats(), premium });
+          return;
+        }
+        if (url.pathname === '/api/bot/settings/reset' && request.method === 'POST') {
+          sendJson(response, 200, { ok: true, settings: resetBotSettings(), stats: getBotStats(), premium });
+          return;
+        }
+        if (url.pathname === '/api/bot/settings' && request.method === 'POST') {
+          const raw = await readRawBody(request);
+          let body = {};
+          try {
+            body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
+          } catch {
+            sendJson(response, 400, { ok: false, error: 'Body JSON tidak valid.' });
+            return;
+          }
+          const wantsWhitelist =
+            Array.isArray(body.whitelistGroups)
+              ? body.whitelistGroups.length > 0
+              : typeof body.whitelistGroups === 'string' && body.whitelistGroups.trim().length > 0;
+          if (wantsWhitelist && !premium.isPremium) {
+            sendJson(response, 403, {
+              ok: false,
+              error: 'Fitur Whitelist Grup hanya tersedia untuk paket Plan (Premium).'
+            });
+            return;
+          }
+          if (!premium.isPremium) {
+            delete body.whitelistGroups;
+          }
+          const settings = saveBotSettings(body);
+          sendJson(response, 200, { ok: true, settings, stats: getBotStats(), premium });
+          return;
+        }
+        response.writeHead(405, { ...baseHeaders, Allow: 'GET, POST' });
+        response.end('Method Not Allowed');
+      })
+      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memproses pengaturan bot.' }));
     return;
   }
 
@@ -388,19 +594,40 @@ const handler = (request, response) => {
 };
 
 const server = http.createServer(handler);
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
 
 if (require.main === module) {
   server.listen(port, host, () => {
     console.log(`Clint XD berjalan di http://${host}:${port}`);
-    console.log('WhatsApp connector tersedia di dashboard (memerlukan login Supabase).');
+    console.log('WhatsApp connector tersedia di /dashboard.');
   });
 
   // Resume the saved WhatsApp session automatically after a restart.
-  if (fs.existsSync(path.join(root, '.wa-auth', 'creds.json'))) {
+  const hasSavedSession = [
+    path.join(root, '.wa-auth', 'creds.json'),
+    '/var/data/wa-auth/creds.json'
+  ].some((file) => fs.existsSync(file));
+
+  if (hasSavedSession) {
     getWhatsapp()
       .start()
       .catch((error) => console.warn('[whatsapp] gagal melanjutkan sesi:', error.message));
   }
+
+  const shutdown = (signal) => {
+    console.log(`Menerima ${signal}, menutup server dengan aman...`);
+    try {
+      whatsapp?.closeSocket?.();
+    } catch {
+      /* ignore */
+    }
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 module.exports = handler;

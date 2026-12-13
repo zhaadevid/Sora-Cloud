@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lyric Player - CLINT XD</title>
-  <meta name="description" content="Pemutar lirik Clint XD: cari lagu, lihat lirik tersinkron dengan teks utama yang terisi seperti karaoke, dan tema Liquid Glass.">
-  <meta name="theme-color" content="#f6f0e5">
+  <title>Lyric Player - Clint XD</title>
+  <meta name="description" content="Pemutar lirik Clint XD: cari lagu dan lihat lirik tersinkron dengan tampilan Liquid Glass.">
+  <meta name="theme-color" content="#eef2f8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clint XD">
+  <meta property="og:title" content="Lyric Player - Clint XD">
+  <meta property="og:description" content="Pemutar lirik Clint XD: cari lagu dan lihat lirik tersinkron dengan tampilan Liquid Glass.">
   <link rel="canonical" href="https://sora-cloud.vercel.app/lirik">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -15,7 +19,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
 </head>
 <body class="lirik-page">
@@ -25,7 +28,7 @@
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
         </svg>
         <span class="brand-word">Clint XD</span>
       </a>
@@ -36,9 +39,9 @@
     </header>
 
     <section class="lirik-search" aria-labelledby="lirik-search-title">
-      <p class="eyebrow">Musik <span class="eyebrow-code">LYRIC PLAYER</span></p>
+      <p class="eyebrow">Lyric Player</p>
       <h1 class="lirik-heading" id="lirik-search-title">Lirik yang mengalir.</h1>
-      <p class="lirik-lead">Cari judul lagu. Teks utama akan terisi mengikuti lagu, dengan bilah progres di dalam teks seperti pemutar musik modern.</p>
+      <p class="lirik-lead">Cari judul lagu. Teks utama akan terisi mengikuti lagu secara sinkron di dalam panel kaca.</p>
       <form class="lirik-form" data-lyric-form role="search">
         <label class="sr-only" for="lirik-input">Judul lagu</label>
         <input class="lirik-input" id="lirik-input" data-lyric-input type="search" placeholder="Judul lagu atau penyanyi..." autocomplete="off">
@@ -84,6 +87,8 @@
   </main>
 
   <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/vendor/rough-notation.iife.js" defer></script>
+  <script src="assets/js/brand-notation.js" defer></script>
   <script src="assets/js/lyrics-core.js" defer></script>
   <script src="assets/js/lirik.js" defer></script>
 </body>

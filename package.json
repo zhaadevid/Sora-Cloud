@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "build:data": "node scripts/build-data.js",
+    "build": "node scripts/build-data.js",
+    "lint": "node --check server.js && node --check scripts/build-data.js && node --check lib/whatsapp.js && node --check lib/gateway.js && node --check lib/whatsapp-cloud.js",
     "dev": "node scripts/build-data.js && node server.js",
     "test": "node --test"
   },
@@ -14,7 +16,9 @@
   },
   "dependencies": {
     "@kyyinfinite/baileys": "file:vendor/baileys",
+    "curve25519-js": "^0.0.4",
     "pino": "^10.4.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "rough-notation": "^0.5.1"
   }
 }

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CLINT XD</title>
-  <meta name="description" content="Clint XD adalah pusat informasi Clint XD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
-  <meta name="theme-color" content="#070709">
+  <title>Clint XD</title>
+  <meta name="description" content="Clint XD adalah pusat informasi dan konektor WhatsApp Jadibot multifungsi dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <meta name="theme-color" content="#eef2f8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clint XD">
   <meta property="og:url" content="https://sora-cloud.vercel.app/">
-  <meta property="og:title" content="CLINT XD">
-  <meta property="og:description" content="Clint XD adalah pusat informasi Clint XD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <meta property="og:title" content="Clint XD">
+  <meta property="og:description" content="Clint XD adalah pusat informasi dan konektor WhatsApp Jadibot multifungsi dengan AI, anime, downloader, games, sticker maker, group management, dan pemutar lirik.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CLINT XD">
-  <meta name="twitter:description" content="Clint XD adalah pusat informasi Clint XD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <meta name="twitter:title" content="Clint XD">
+  <meta name="twitter:description" content="Clint XD adalah pusat informasi dan konektor WhatsApp Jadibot multifungsi dengan AI, anime, downloader, games, sticker maker, group management, dan pemutar lirik.">
   <link rel="canonical" href="https://sora-cloud.vercel.app/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -23,16 +23,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash || location.hash === '#home') window.scrollTo(0, 0);
+  </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Clint XD",
       "url": "https://sora-cloud.vercel.app/",
-      "description": "Pusat informasi Clint XD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
+      "description": "Pusat informasi dan konektor WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
       "inLanguage": "id-ID"
     }
   </script>
@@ -40,35 +43,29 @@
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-  
-
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index#home" aria-label="Clint XD - Home">
+      <a class="brand" href="index" aria-label="Clint XD - Home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
         </svg>
         <span class="brand-word">Clint XD</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Navigasi utama">
-        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#home" aria-current="page">Home</a>
         <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#commands">Commands</a>
         <a class="nav-link" href="docs">Documentation</a>
-        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="lirik">Lyric Player</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline btn-sm auth-trigger" href="login">
-          <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
-          Login
-        </a>
-        <a class="btn btn-outline btn-sm" href="login">
-          Connect Bot
-          <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+        <a class="btn btn-primary btn-sm" href="dashboard">
+          <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Dashboard
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu" data-nav-toggle>
           <i class="fa-icon fa-solid fa-bars" aria-hidden="true" data-nav-icon></i>
@@ -83,13 +80,9 @@
           <a class="nav-link" href="#features">Features <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="nav-link" href="#commands">Commands <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="nav-link" href="docs">Documentation <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="nav-link" href="#about">About <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="lirik">Lyric Player <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <div class="mobile-menu-actions">
-            <a class="btn btn-outline btn-sm" href="login">
-              <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
-              Login
-            </a>
-            <a class="btn btn-primary btn-sm" href="login">Connect Bot</a>
+            <a class="btn btn-primary btn-sm" href="dashboard">Buka Dashboard</a>
             <a class="btn btn-outline btn-sm" href="docs">Read Docs</a>
           </div>
         </nav>
@@ -99,49 +92,54 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-vanta" id="vanta-clouds" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow">
-            <span class="hero-lottie" id="hero-lottie" aria-hidden="true"></span>
-            WhatsApp Multifunction Bot
-            <span class="eyebrow-code">Y2K // CHROME</span>
-          </p>
-          <h1 class="hero-title" id="hero-title">One Bot. Endless Possibilities<span class="accent">.</span></h1>
-          <p class="hero-lead">Clint XD adalah WhatsApp multifunction bot yang menghadirkan AI, anime, downloader, games, sticker maker, dan berbagai tools dalam satu platform.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#features">
-              Explore Features
-              <i class="fa-icon fa-solid fa-arrow-down" aria-hidden="true"></i>
-            </a>
-            <a class="btn btn-outline" href="login">
-              <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
-              Connect WhatsApp
-            </a>
-          </div>
-          <div class="hero-stats" aria-label="Informasi singkat Clint XD">
-            <div class="stat">
-              <div class="stat-value">
-                <span class="status-dot is-offline" data-bot-status-dot></span>
-                <span data-bot-status>Offline</span>
-              </div>
-              <div class="stat-label">Bot Status</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value" data-total-features>--</div>
-              <div class="stat-label">Total Features</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value" data-total-commands>--</div>
-              <div class="stat-label">Command Reference</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value" data-version>v--</div>
-              <div class="stat-label">Version</div>
-            </div>
+      <div class="hero-clouds-band" id="hero-clouds-bg">
+        <div class="wrap hero-clouds-inner">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">WhatsApp Multifunction Bot</p>
+            <h1 class="hero-title" id="hero-title">Clint XD Platform Jadibot Terbaik<span class="accent">.</span></h1>
+            <p class="hero-lead">Clint XD menghadirkan AI, anime, media downloader, games, sticker maker, manajemen grup, dan pemutar lirik dalam satu konektor WhatsApp.</p>
           </div>
         </div>
+      </div>
 
+      <div class="wrap hero-lower">
+        <div class="hero-actions">
+          <div class="hero-actions-primary">
+            <a class="btn btn-primary" href="dashboard">
+              <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Jadibot
+            </a>
+            <button class="btn btn-outline hero-pkg-btn" type="button" data-open-paket>
+              <i class="fa-icon fa-solid fa-crown" aria-hidden="true"></i>
+              Lihat Paket
+            </button>
+          </div>
+          <a class="btn btn-outline hero-explore-btn" href="#features">
+            Explore Features
+            <i class="fa-icon fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="hero-stats" aria-label="Ringkasan Clint XD">
+          <div class="stat">
+            <div class="stat-value">
+              <span class="status-dot is-offline" data-bot-status-dot></span>
+              <span data-bot-status>Offline</span>
+            </div>
+            <div class="stat-label">Bot Status</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-total-features>--</div>
+            <div class="stat-label">Total Features</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-total-commands>--</div>
+            <div class="stat-label">Commands</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-version>v--</div>
+            <div class="stat-label">Version</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,9 +154,9 @@
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">01 - Kemampuan <span class="eyebrow-code">CORE</span></p>
+          <p class="eyebrow">01 — Kemampuan</p>
           <h2 class="section-title" id="features-title">Everything in one chat.</h2>
-          <p class="section-lead">Sepuluh kategori fitur, dari mengunduh media dan mengobrol dengan AI sampai mengelola grup dan membangun koleksi. Cari, filter, lalu buka referensi command tiap kategori. Ketersediaan tiap fitur mengikuti status command pada backend.</p>
+          <p class="section-lead">Sepuluh kategori fitur, mulai dari mengunduh media dan mengobrol dengan AI sampai mengelola grup dan utilitas harian. Cari, filter, lalu buka referensi command tiap kategori.</p>
         </div>
 
         <div class="features-toolbar reveal">
@@ -186,9 +184,9 @@
     <section class="section commands-section" id="commands" aria-labelledby="commands-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">02 - Referensi <span class="eyebrow-code">API</span></p>
+          <p class="eyebrow">02 — Referensi</p>
           <h2 class="section-title" id="commands-title">Command directory.</h2>
-          <p class="section-lead">Setiap command dilengkapi kategori, deskripsi, dan status. <strong>Via API</strong> berarti command dipetakan ke endpoint API, <strong>Bot-side</strong> berarti dijalankan oleh bot WhatsApp, dan <strong>Belum dipetakan</strong> berarti endpoint pendukungnya belum tersedia.</p>
+          <p class="section-lead">Setiap command dilengkapi kategori, deskripsi, dan status. <strong>Via API</strong> dipetakan ke gateway API, <strong>Bot-side</strong> berjalan langsung di konektor WhatsApp, dan <strong>Belum dipetakan</strong> menunggu endpoint pendukung.</p>
         </div>
 
         <div class="commands-toolbar reveal">
@@ -219,7 +217,7 @@
 
         <div class="commands-footer">
           <button class="btn btn-outline btn-sm" type="button" id="command-more" hidden>Muat lebih banyak</button>
-          <p class="results-note" id="command-legend">Status ketersediaan mengikuti konfigurasi data. Periksa badge pada setiap command.</p>
+          <p class="results-note" id="command-legend">Status ketersediaan mengikuti konfigurasi data.</p>
         </div>
       </div>
     </section>
@@ -228,15 +226,14 @@
       <div class="wrap docs-grid">
         <div class="docs-intro reveal">
           <div class="section-head">
-            <p class="eyebrow">03 - Panduan <span class="eyebrow-code">DOCS</span></p>
+            <p class="eyebrow">03 — Panduan</p>
             <h2 class="section-title" id="documentation-title">Read before you type.</h2>
-            <p class="section-lead">Dokumentasi tersusun dari langkah koneksi, referensi command, panduan AI, downloader, dan manajemen grup, sampai troubleshooting dan FAQ.</p>
+            <p class="section-lead">Dokumentasi tersusun rapi dari cara menghubungkan WhatsApp, referensi command, panduan AI dan downloader, manajemen grup, hingga troubleshooting.</p>
           </div>
           <a class="btn btn-outline" href="docs">
             Buka Dokumentasi
             <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
-          <div class="docs-chrome-mark" aria-hidden="true">API</div>
         </div>
 
         <div class="doc-index reveal reveal-delay-1">
@@ -292,10 +289,10 @@
     <section class="section about-section" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-copy reveal">
-          <p class="eyebrow">04 - Tentang <span class="eyebrow-code">PROFILE</span></p>
+          <p class="eyebrow">04 — Tentang</p>
           <h2 class="about-title" id="about-title">Built for Your WhatsApp Experience.</h2>
-          <p class="about-desc">Clint XD menghadirkan berbagai tools dan hiburan dalam satu bot WhatsApp. Dirancang untuk memberikan pengalaman yang praktis, fleksibel, dan mudah digunakan.</p>
-          <div class="about-signature">Zhaa - WhatsApp Bot</div>
+          <p class="about-desc">Clint XD menghadirkan berbagai tools dan hiburan dalam satu bot WhatsApp. Dirancang agar praktis dihubungkan melalui QR maupun kode pairing langsung dari dashboard.</p>
+          <div class="about-signature">Zhaa · WhatsApp Bot</div>
         </div>
 
         <dl class="about-meta reveal reveal-delay-1">
@@ -331,10 +328,10 @@
       <div class="wrap faq-grid">
         <div class="faq-side reveal">
           <div class="section-head">
-            <p class="eyebrow">05 - Bantuan <span class="eyebrow-code">SUPPORT</span></p>
+            <p class="eyebrow">05 — Bantuan</p>
             <h2 class="section-title" id="faq-title">Questions, answered.</h2>
           </div>
-          <p class="faq-side-note">Belum menemukan jawaban? Buka <a href="docs#troubleshooting">Troubleshooting</a> atau halaman <a href="docs">dokumentasi</a> untuk panduan yang lebih lengkap.</p>
+          <p class="faq-side-note">Belum menemukan jawaban? Buka <a href="docs#troubleshooting">Troubleshooting</a> atau halaman <a href="docs">dokumentasi</a> untuk panduan lengkap.</p>
         </div>
 
         <div class="accordion reveal reveal-delay-1" data-accordion>
@@ -352,78 +349,45 @@
           <div class="accordion-item">
             <h3>
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
-                Bagaimana cara menggunakan Clint XD?
+                Bagaimana cara menghubungkan bot ke WhatsApp?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
             </h3>
             <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" hidden>
-              <p>Simpan nomor bot resmi, buka chat WhatsApp, lalu kirim command dengan prefix titik, misalnya <code>.anime</code>. Nomor bot belum dicantumkan di situs ini; lihat <a href="docs#how-to-connect">How to Connect</a> untuk status terbaru.</p>
+              <p>Buka halaman <a href="dashboard">Dashboard</a>, klik Hubungkan untuk memindai QR, atau masukkan nomor WhatsApp untuk mendapatkan kode pairing. Setelah tersambung, kirim <code>.vmenu</code> di chat.</p>
             </div>
           </div>
           <div class="accordion-item">
             <h3>
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
-                Apakah Clint XD gratis?
+                Bagaimana cara melihat daftar command?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
             </h3>
             <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" hidden>
-              <p>Belum ada informasi resmi mengenai harga atau paket akses. Status biaya akan diumumkan oleh developer melalui kanal resmi.</p>
+              <p>Gunakan bagian <a href="#commands">Commands</a> di situs ini, buka <a href="docs#command-guide">Command Guide</a>, atau salin menu ASCII langsung dari dashboard.</p>
             </div>
           </div>
           <div class="accordion-item">
             <h3>
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
-                Bagaimana cara melihat daftar command?
+                Apakah Clint XD mendukung grup?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
             </h3>
             <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" hidden>
-              <p>Gunakan halaman <a href="#commands">Commands</a> di situs ini atau buka <a href="docs#command-guide">Command Guide</a> di dokumentasi. Setiap command dilengkapi kategori dan status ketersediaan.</p>
+              <p>Ya, tersedia kategori Group Management seperti welcome, anti-link, anti-spam, tag all, dan sistem peringatan.</p>
             </div>
           </div>
           <div class="accordion-item">
             <h3>
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-5" id="faq-trigger-5">
-                Apakah Clint XD mendukung grup?
+                Apakah Clint XD memiliki fitur AI dan lirik?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
             </h3>
             <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" hidden>
-              <p>Ya, ada kategori Group Management seperti welcome, anti-link, anti-spam, tag all, dan sistem peringatan. Ketersediaan tiap command tetap mengikuti status pada backend.</p>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3>
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-6" id="faq-trigger-6">
-                Apakah Clint XD memiliki fitur AI?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-panel-6" role="region" aria-labelledby="faq-trigger-6" hidden>
-              <p>Ada. Kategori Artificial Intelligence mencakup AI chat, pemahaman gambar, generator gambar, text to speech, speech to text, translator, summarizer, roleplay, dan memori per chat. Fitur AI memerlukan konfigurasi API key pada sisi bot.</p>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3>
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-7" id="faq-trigger-7">
-                Bagaimana cara melaporkan bug?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-panel-7" role="region" aria-labelledby="faq-trigger-7" hidden>
-              <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah tautan GitHub atau WhatsApp resmi tersedia, gunakan kanal tersebut dan sertakan command, langkah reproduksi, serta pesan error.</p>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3>
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-8" id="faq-trigger-8">
-                Bagaimana cara menghubungi developer?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-            </h3>
-            <div class="accordion-panel" id="faq-panel-8" role="region" aria-labelledby="faq-trigger-8" hidden>
-              <p>Informasi kontak developer belum dipublikasikan di situs ini. Tautan WhatsApp dan GitHub akan muncul di footer setelah dikonfigurasi oleh pemilik bot.</p>
+              <p>Ada. Tersedia fitur AI melalui API gateway dan pemutar lirik tersinkron di halaman <a href="lirik">Lyric Player</a>.</p>
             </div>
           </div>
         </div>
@@ -435,16 +399,15 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="index#home" aria-label="Clint XD - Home">
+          <a class="brand" href="index" aria-label="Clint XD - Home">
             <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
               <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
             </svg>
             <span class="brand-word">Clint XD</span>
           </a>
-          <p class="footer-desc">Clint XD - pusat informasi dan antarmuka untuk Clint XD, WhatsApp multifunction bot.</p>
-          <p class="footer-chrome">Y2K // CHROME // API CLOUD</p>
+          <p class="footer-desc">Antarmuka web dan konektor untuk Clint XD, WhatsApp multifunction bot.</p>
         </div>
 
         <div class="footer-col">
@@ -453,8 +416,8 @@
           <a href="#features">Features</a>
           <a href="#commands">Commands</a>
           <a href="docs">Documentation</a>
-          <a href="#about">About</a>
-          <a href="#faq">FAQ</a>
+          <a href="lirik">Lyric Player</a>
+          <a href="dashboard">Dashboard</a>
         </div>
 
         <div class="footer-col">
@@ -470,10 +433,10 @@
         <div class="footer-col">
           <h2 class="footer-heading">Documentation</h2>
           <a href="docs#getting-started">Getting Started</a>
+          <a href="docs#how-to-connect">How to Connect</a>
           <a href="docs#command-guide">Command Guide</a>
-          <a href="docs#ai-guide">AI Guide</a>
           <a href="docs#troubleshooting">Troubleshooting</a>
-          <a href="docs#faq-docs">FAQ</a>
+          <a href="docs#api-guide">API Guide</a>
         </div>
 
         <div class="footer-col">
@@ -481,17 +444,17 @@
           <span class="footer-muted" data-contact-whatsapp>
             <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
             WhatsApp
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
           <span class="footer-muted" data-contact-github>
             <i class="fa-icon fa-brands fa-github" aria-hidden="true"></i>
             GitHub
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
           <span class="footer-muted" data-contact-email>
             <i class="fa-icon fa-solid fa-envelope" aria-hidden="true"></i>
             Email
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
         </div>
       </div>
@@ -500,7 +463,6 @@
         <span>&copy; <span data-year>2026</span> Clint XD. All rights reserved.</span>
         <div class="footer-bottom-meta">
           <span>Dibuat oleh Zhaa</span>
-          <a href="docs#getting-started">Getting Started</a>
           <a href="privacy-policy">Privasi</a>
           <a href="terms-of-service">Ketentuan</a>
           <a href="#home">Kembali ke atas</a>
@@ -509,13 +471,107 @@
     </div>
   </footer>
 
-  
+  <div class="paket-modal-backdrop" id="paket-modal" data-paket-modal hidden>
+    <div class="paket-modal" role="dialog" aria-modal="true" aria-labelledby="paket-modal-title">
+      <div class="paket-modal-head">
+        <div class="paket-modal-nav">
+          <button class="paket-icon-btn" type="button" data-paket-back hidden aria-label="Kembali ke pilihan paket">
+            <i class="fa-icon fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div>
+            <p class="eyebrow" data-paket-eyebrow>Pilihan Paket</p>
+            <h2 class="paket-modal-title" id="paket-modal-title" data-paket-title>Pilih Paket Clint XD</h2>
+          </div>
+        </div>
+        <button class="paket-icon-btn" type="button" data-paket-close aria-label="Tutup jendela paket">
+          <i class="fa-icon fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
 
-  
+      <div class="paket-view" data-paket-view="plans">
+        <p class="paket-modal-sub">Pilih paket sesuai kebutuhan bot WhatsApp Anda. Verifikasi Plan dilakukan langsung oleh server.</p>
+        <div class="paket-grid">
+          <article class="paket-card">
+            <div class="paket-card-head">
+              <div>
+                <span class="paket-tier">Free</span>
+                <div class="paket-price"><strong>0</strong><span>/Selamanya</span></div>
+              </div>
+              <span class="paket-tag">Gratis</span>
+            </div>
+            <p class="paket-card-sub">Bot Menggunakan Nomor Sendiri</p>
+            <ul class="paket-list">
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>Akses Berbagai Fitur Bot Tanpa Limit</span></li>
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>Sistem Anti-Spam (Abaikan Spammer)</span></li>
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>Anti-Link, Anti-Tag Status, Anti-Voice, Anti-Bot Lain</span></li>
+              <li class="is-note"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i><span>Pesan Bot akan terdapat Iklan</span></li>
+              <li class="is-note"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i><span>Bot Anda bisa kami gunakan untuk Broadcast promosi ke grup-grup</span></li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="dashboard">
+              <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Gunakan Free (Jadibot)
+            </a>
+          </article>
 
+          <article class="paket-card is-featured">
+            <div class="paket-card-head">
+              <div>
+                <span class="paket-tier">Plan</span>
+                <div class="paket-price"><strong>5.000</strong><span>/Bulan</span></div>
+              </div>
+              <span class="paket-tag is-accent">Rekomendasi</span>
+            </div>
+            <p class="paket-card-sub">Bebas iklan &amp; kontrol penuh grup</p>
+            <ul class="paket-list">
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>Semua Fitur Member Free</span></li>
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>100% BERSIH dari Iklan</span></li>
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>BEBAS dari penggunaan Broadcast promosi</span></li>
+              <li><i class="fa-icon fa-solid fa-check" aria-hidden="true"></i><span>Fitur Whitelist Grup: Bebas atur di grup mana saja bot Anda diizinkan untuk merespons</span></li>
+            </ul>
+            <button class="btn btn-primary btn-block" type="button" data-select-plan>
+              <i class="fa-icon fa-solid fa-crown" aria-hidden="true"></i>
+              Pilih Paket Plan
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <div class="paket-view" data-paket-view="payment" hidden>
+        <div class="payment-confirm-card">
+          <div class="payment-confirm-head">
+            <h3>Confirm Payment</h3>
+            <span class="payment-status-pill" data-pay-badge>Menunggu</span>
+          </div>
+          <dl class="payment-summary">
+            <div>
+              <dt>Harga</dt>
+              <dd data-pay-price>-</dd>
+            </div>
+            <div>
+              <dt>Order ID</dt>
+              <dd class="payment-order-id" data-pay-order-id>-</dd>
+            </div>
+            <div>
+              <dt>Metode Pembayaran</dt>
+              <dd>Qris</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="payment-qris-box" data-pay-stage></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/vendor/vanta.clouds.min.js" defer></script>
+  <script src="assets/vendor/rough-notation.iife.js" defer></script>
+  <script src="assets/js/brand-notation.js" defer></script>
+  <script src="assets/js/supabase-config.generated.js?v=2" defer></script>
+  <script src="assets/vendor/supabase.min.js" defer></script>
   <script src="assets/js/data.generated.js?v=2" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/home.js" defer></script>
-  <script src="assets/js/effects.js" defer></script>
+  <script src="assets/js/paket.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /*
  * File ini dibuat otomatis oleh scripts/build-data.js.
- * Isi config/supabase.json atau environment SUPABASE_URL / SUPABASE_ANON_KEY.
+ * Konfigurasi diambil dari environment SUPABASE_URL / SUPABASE_ANON_KEY atau config/supabase.json.
  * Anon key memang publik; jangan pernah menaruh service role key di sini.
  */
 window.SORA_SUPABASE = {

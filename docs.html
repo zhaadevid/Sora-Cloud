@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation - CLINT XD</title>
-  <meta name="description" content="Dokumentasi Clint XD untuk Clint XD: getting started, cara koneksi, referensi command, panduan AI, downloader, manajemen grup, troubleshooting, dan FAQ.">
-  <meta name="theme-color" content="#070709">
+  <title>Documentation - Clint XD</title>
+  <meta name="description" content="Dokumentasi Clint XD: getting started, cara koneksi WhatsApp, referensi command, panduan AI, downloader, manajemen grup, troubleshooting, dan FAQ.">
+  <meta name="theme-color" content="#eef2f8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clint XD">
   <meta property="og:url" content="https://sora-cloud.vercel.app/docs">
-  <meta property="og:title" content="Documentation - CLINT XD">
-  <meta property="og:description" content="Panduan lengkap Clint XD dan Clint XD, WhatsApp multifunction bot.">
+  <meta property="og:title" content="Documentation - Clint XD">
+  <meta property="og:description" content="Panduan lengkap Clint XD, WhatsApp multifunction bot.">
   <link rel="canonical" href="https://sora-cloud.vercel.app/docs">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -20,14 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
-
-  
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
@@ -35,7 +32,7 @@
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
         </svg>
         <span class="brand-word">Clint XD</span>
       </a>
@@ -45,17 +42,13 @@
         <a class="nav-link" href="index#features">Features</a>
         <a class="nav-link" href="index#commands">Commands</a>
         <a class="nav-link" href="docs" aria-current="page">Documentation</a>
-        <a class="nav-link" href="index#about">About</a>
+        <a class="nav-link" href="lirik">Lyric Player</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline btn-sm auth-trigger" href="login">
-          <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
-          Login
-        </a>
-        <a class="btn btn-outline btn-sm" href="login">
-          Connect Bot
-          <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+        <a class="btn btn-primary btn-sm" href="dashboard">
+          <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Dashboard
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu" data-nav-toggle>
           <i class="fa-icon fa-solid fa-bars" aria-hidden="true" data-nav-icon></i>
@@ -70,13 +63,9 @@
           <a class="nav-link" href="index#features">Features <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="nav-link" href="index#commands">Commands <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="nav-link" href="docs">Documentation <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="nav-link" href="index#about">About <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="lirik">Lyric Player <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <div class="mobile-menu-actions">
-            <a class="btn btn-outline btn-sm" href="login">
-              <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
-              Login
-            </a>
-            <a class="btn btn-primary btn-sm" href="login">Connect Bot</a>
+            <a class="btn btn-primary btn-sm" href="dashboard">Buka Dashboard</a>
             <a class="btn btn-outline btn-sm" href="index#commands">Commands</a>
           </div>
         </nav>
@@ -93,7 +82,7 @@
           <span>Documentation</span>
         </nav>
         <h1 id="docs-title">Documentation</h1>
-        <p>Dokumentasi Clint XD untuk Clint XD, dari koneksi pertama sampai referensi command, AI, downloader, manajemen grup, dan troubleshooting.</p>
+        <p>Panduan lengkap Clint XD, mulai dari koneksi WhatsApp lewat QR atau kode pairing sampai referensi command, AI, downloader, dan API gateway.</p>
       </div>
     </section>
 
@@ -115,35 +104,33 @@
           <a class="docs-nav-link" href="#api-guide" data-doc-link><span class="docs-nav-num">09</span> API Guide</a>
           <a class="docs-nav-link" href="#legal" data-doc-link><span class="docs-nav-num">10</span> Legal</a>
         </nav>
-        <p class="docs-nav-foot">Clint XD<br>Clint XD <span data-version>v--</span></p>
+        <p class="docs-nav-foot">Clint XD<br>Versi <span data-version>v--</span></p>
       </aside>
 
       <div class="docs-content">
         <article class="doc-article" id="getting-started" data-doc-page>
           <h2 class="doc-title">Getting Started</h2>
-          <p class="doc-lead">Panduan singkat untuk mengenal Clint XD dan memulai percakapan pertama di WhatsApp.</p>
-          <p>Clint XD adalah bot multifungsi untuk WhatsApp. Ia menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities ke dalam satu antarmuka chat.</p>
+          <p class="doc-lead">Panduan singkat untuk mengenal Clint XD dan memulai koneksi WhatsApp pertama.</p>
+          <p>Clint XD adalah bot multifungsi untuk WhatsApp yang menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities ke dalam satu antarmuka chat.</p>
 
           <div class="callout">
             <span class="callout-title"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i> Status command</span>
-            <p>Badge status di situs ini diambil dari konfigurasi data. Command yang tercantum belum tentu aktif di backend. Baca status pada setiap command sebelum menggunakannya.</p>
+            <p>Badge status di situs ini diambil dari konfigurasi data. Command berstatus Via API dipetakan ke gateway API, sementara command Bot-side dijalankan langsung di konektor.</p>
           </div>
 
           <h3>Yang perlu disiapkan</h3>
           <ul>
-            <li>Akun WhatsApp yang aktif.</li>
-            <li>Nomor bot resmi. Nomor belum dipublikasikan di situs ini sampai pemilik bot mengonfigurasinya.</li>
+            <li>Akun WhatsApp yang aktif di ponsel.</li>
+            <li>Server Node.js berjalan (`npm start`) agar konektor Baileys tetap aktif.</li>
             <li>Koneksi internet yang stabil.</li>
-            <li>Pemahaman dasar tentang prefix command.</li>
           </ul>
 
           <h3>Langkah pertama</h3>
           <ol>
-            <li>Pastikan nomor bot resmi sudah tersedia. Jangan menggunakan nomor yang tidak jelas asalnya.</li>
-            <li>Simpan nomor bot ke kontak WhatsApp.</li>
-            <li>Buka chat dan kirim pesan sapaan.</li>
-            <li>Gunakan prefix titik untuk memanggil command, misalnya <code>.anime</code>.</li>
-            <li>Buka halaman Commands untuk melihat status ketersediaan tiap command.</li>
+            <li>Buka halaman <a href="dashboard">Dashboard</a> dan masuk menggunakan akun Google atau email Supabase.</li>
+            <li>Klik <strong>Hubungkan</strong> untuk menampilkan QR WhatsApp, atau masukkan nomor telepon untuk meminta kode pairing.</li>
+            <li>Tautkan perangkat dari WhatsApp &rarr; Perangkat tertaut.</li>
+            <li>Kirim <code>.vmenu</code> di chat untuk menguji bot dan melihat daftar command.</li>
           </ol>
 
           <h3>Format command</h3>
@@ -153,17 +140,11 @@
                 <tr><th>Elemen</th><th>Keterangan</th></tr>
               </thead>
               <tbody>
-                <tr><td>Prefix</td><td><code>.</code> (titik)</td></tr>
-                <tr><td>Format</td><td><code>.command &lt;argumen&gt;</code></td></tr>
-                <tr><td>Status</td><td>Badge pada halaman Commands atau Command Guide</td></tr>
+                <tr><td>Prefix</td><td><code>.</code> (titik) atau <code>.v</code> untuk command gateway</td></tr>
+                <tr><td>Format</td><td><code>.v&lt;command&gt; &lt;argumen&gt;</code></td></tr>
+                <tr><td>Menu Bot</td><td><code>.vmenu</code></td></tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="callout is-neutral">
-            <span class="callout-title"><i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i> Koneksi WhatsApp</span>
-            <p>Tombol Connect Bot membuka halaman login. Setelah login Google, dashboard menampilkan QR WhatsApp untuk dipindai dari menu Perangkat tertaut, atau kode pairing jika kamu memasukkan nomor dan menekan Minta kode.</p>
-            <p>Sesi disimpan di server. Setelah server restart atau down, koneksi dilanjutkan otomatis selama folder sesi tidak dihapus.</p>
           </div>
 
           <div class="doc-next">
@@ -174,54 +155,44 @@
 
         <article class="doc-article" id="how-to-connect" data-doc-page>
           <h2 class="doc-title">How to Connect</h2>
-          <p class="doc-lead">Cara menghubungkan WhatsApp ke Clint XD melalui dashboard Clint XD.</p>
+          <p class="doc-lead">Cara menghubungkan WhatsApp ke Clint XD melalui dashboard.</p>
 
           <div class="callout">
-            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Penting</span>
-            <p>Koneksi WhatsApp dilakukan dengan memindai QR di dashboard. Jangan pernah membagikan QR, kode sesi, atau folder sesi kepada orang lain.</p>
+            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Keamanan sesi</span>
+            <p>Konektor menyimpan kredensial sesi di folder <code>.wa-auth</code> pada server. Jangan pernah membagikan QR, kode pairing, atau folder sesi kepada orang lain.</p>
           </div>
 
-          <h3>Untuk pengguna</h3>
+          <h3>Menghubungkan via QR atau Kode Pairing</h3>
           <ol>
-            <li>Klik Connect Bot, lalu masuk dengan akun Google.</li>
-            <li>Buka dashboard dan klik Hubungkan pada panel WhatsApp.</li>
-            <li>Di WhatsApp, buka Pengaturan &gt; Perangkat tertaut &gt; Tautkan perangkat.</li>
-            <li>Pindai QR yang tampil. Tunggu sampai status berubah menjadi Terhubung.</li>
-            <li>Kirim pesan pembuka, lalu gunakan command dengan prefix titik.</li>
-            <li>Jika bot tidak merespons, lihat bagian Troubleshooting.</li>
+            <li>Buka <a href="dashboard">Dashboard</a> dan masuk melalui autentikasi Supabase.</li>
+            <li>Untuk QR: klik <strong>Hubungkan</strong> lalu pindai kode QR dari WhatsApp &rarr; Perangkat tertaut &rarr; Tautkan perangkat.</li>
+            <li>Untuk Pairing Code: masukkan nomor WhatsApp dengan kode negara, klik <strong>Minta kode</strong>, lalu masukkan kode ke WhatsApp &rarr; Tautkan dengan nomor telepon.</li>
+            <li>Setelah status menjadi <strong>Terhubung</strong>, bot otomatis memproses command yang masuk.</li>
           </ol>
 
-          <h3>Untuk pemilik bot</h3>
-          <p>Konektor memakai Baileys dan menyimpan sesi di folder <code>.wa-auth</code> pada server. Folder itu tidak boleh dibagikan atau dimasukkan ke repositori.</p>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi koneksi">
+          <h3>Variabel Environment</h3>
+          <p>Konfigurasi environment untuk menjalankan server, Supabase Auth/Database, dan API gateway:</p>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi environment">
             <table class="doc-table">
               <thead>
-                <tr><th>Kunci</th><th>Lokasi</th><th>Keterangan</th></tr>
+                <tr><th>Variabel</th><th>Keterangan</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>SUPABASE_URL</code></td><td>Environment</td><td>URL proyek Supabase untuk login Google.</td></tr>
-                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Environment</td><td>Anon key Supabase. Publik, dilindungi Row Level Security.</td></tr>
-                <tr><td><code>SORA_WA_URL</code></td><td>Environment</td><td>Opsional. Alamat server Node konektor WhatsApp jika dashboard di-host terpisah (mis. Vercel).</td></tr>
-                <tr><td><code>WA_ACCESS_TOKEN</code></td><td>Environment</td><td>Opsional. Access token Meta Cloud API (mode langsung).</td></tr>
-                <tr><td><code>WA_API_KEY</code></td><td>Environment</td><td>Opsional. API key penyedia proxy Cloud API.</td></tr>
-                <tr><td><code>WA_PHONE_NUMBER_ID</code></td><td>Environment</td><td>ID nomor WhatsApp Business untuk Cloud API.</td></tr>
-                <tr><td><code>WA_VERIFY_TOKEN</code></td><td>Environment</td><td>Token verifikasi webhook Cloud API.</td></tr>
-                <tr><td><code>WA_WEBHOOK_SECRET</code></td><td>Environment</td><td>Secret untuk memvalidasi signature webhook (atau <code>WA_APP_SECRET</code> dari Meta).</td></tr>
-                <tr><td><code>WA_MODE</code></td><td>Environment</td><td>Set <code>cloud</code> di server Node untuk memakai Cloud API; default Baileys (QR).</td></tr>
-                <tr><td><code>XKIRO_API_KEY</code></td><td>Environment</td><td>Opsional. Mengaktifkan AI untuk tema video lirik terminal.</td></tr>
-                <tr><td><code>XKIRO_MODEL</code></td><td>Environment</td><td>Model AI, default <code>meta/muse-ember-1.1:free</code>.</td></tr>
-                <tr><td><code>whatsappNumber</code></td><td><code>config/bot.json</code></td><td>Nomor kontak bot. Opsional.</td></tr>
+                <tr><td><code>PORT</code></td><td>Port HTTP server (otomatis diisi oleh Render, default lokal <code>3000</code>).</td></tr>
+                <tr><td><code>SUPABASE_URL</code></td><td>URL proyek Supabase untuk Auth dan Database.</td></tr>
+                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Anon key publik proyek Supabase.</td></tr>
+                <tr><td><code>SORA_API_KEY</code></td><td>Opsional. API key untuk endpoint gateway yang membutuhkan kunci.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Konektor mendukung dua mode: <strong>Baileys</strong> dengan QR (default di server Node yang berjalan terus), atau <strong>WhatsApp Cloud API</strong> resmi (Meta). Untuk mode Cloud API, isi <code>WA_PHONE_NUMBER_ID</code> dan <code>WA_ACCESS_TOKEN</code> (langsung ke Meta) atau <code>WA_API_KEY</code> (lewat penyedia proxy), lalu set <code>WA_MODE=cloud</code> di server Node. Daftarkan webhook <code>https://domain-anda/api/wa/webhook</code> di dashboard Meta atau penyedia, lalu isi <code>WA_VERIFY_TOKEN</code> dan <code>WA_WEBHOOK_SECRET</code> (atau <code>WA_APP_SECRET</code>).</p>
-          <p>Di panel Pterodactyl, jalankan proyek sebagai server Node (egg Node.js, Node 20+), upload isi proyek ke <code>/home/container</code>, jalankan <code>npm install --omit=dev</code>, lalu start dengan <code>node server.js</code>. Port dari panel dibaca dari <code>PORT</code>/<code>SERVER_PORT</code>. Tambahkan alamat panel ke Redirect URLs Supabase agar login Google kembali ke dashboard dengan benar.</p>
-          <p>Akses default adalah <code>http://IP-node:port-alokasi</code>. Pterodactyl tidak menyediakan domain; gunakan reverse proxy (misalnya Caddy) atau Cloudflare Tunnel untuk mengarahkan domain ke port tersebut, lalu perbarui Site URL dan Redirect URLs Supabase ke domain HTTPS itu.</p>
-          <p>Jalankan <code>npm run build:data</code> setelah mengubah konfigurasi Supabase, lalu mulai ulang server dengan <code>npm start</code>.</p>
-          <p>Untuk integrasi API dan deployment Vercel, lihat <a href="#api-guide">API Guide</a>.</p>
 
-          <h3>QR tidak muncul?</h3>
-          <p>Pastikan login Supabase sudah dikonfigurasi dan konektor WhatsApp berjalan di server Node yang persisten. Vercel hanya menghosting situs dan gateway API, bukan sesi Baileys yang berjalan lama.</p>
+          <h3>Deploy di Render.com</h3>
+          <ol>
+            <li>Hubungkan repositori ke Render sebagai <strong>Web Service</strong> (atau pakai file <code>render.yaml</code>).</li>
+            <li>Build Command: <code>npm install &amp;&amp; npm run build</code> &middot; Start Command: <code>npm start</code>.</li>
+            <li>Health Check Path: <code>/healthz</code>.</li>
+            <li>Opsional: pasang Persistent Disk di <code>/var/data</code> agar sesi WhatsApp tetap tersimpan saat redeploy.</li>
+          </ol>
 
           <div class="doc-next">
             <span>Selanjutnya</span>
@@ -235,26 +206,11 @@
 
           <div class="callout">
             <span class="callout-title"><i class="fa-icon fa-solid fa-terminal" aria-hidden="true"></i> Cara membaca status</span>
-            <p><strong>Via API</strong> berarti command dipetakan ke endpoint API. <strong>Bot-side</strong> berarti dijalankan oleh bot WhatsApp karena membutuhkan sesi, state grup, database, atau penjadwal. <strong>Belum dipetakan</strong> berarti endpoint pendukungnya belum tersedia.</p>
-          </div>
-
-          <h3>Anatomi command</h3>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel anatomi command">
-            <table class="doc-table">
-              <thead>
-                <tr><th>Bagian</th><th>Arti</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Nama</td><td>Command yang dipanggil.</td></tr>
-                <tr><td>Argumen</td><td>Nilai yang wajib dikirim pengguna.</td></tr>
-                <tr><td>Opsi</td><td>Nilai opsional atau pilihan.</td></tr>
-                <tr><td>Media</td><td>Command membutuhkan lampiran media.</td></tr>
-              </tbody>
-            </table>
+            <p><strong>Via API</strong> berarti command dipetakan ke endpoint API. <strong>Bot-side</strong> berarti dijalankan oleh konektor WhatsApp. <strong>Belum dipetakan</strong> berarti endpoint pendukungnya belum tersedia.</p>
           </div>
 
           <h3>Daftar command</h3>
-          <p>Dikelompokkan berdasarkan kategori. Urutan mengikuti konfigurasi data.</p>
+          <p>Dikelompokkan berdasarkan kategori.</p>
           <div id="doc-command-list"></div>
           <noscript><p>Aktifkan JavaScript untuk menampilkan daftar command dari konfigurasi.</p></noscript>
 
@@ -289,18 +245,9 @@
             </table>
           </div>
 
-          <h3>Privasi dan batasan</h3>
-          <ul>
-            <li>Teks, gambar, atau audio yang diproses AI dapat dikirim ke penyedia model. Hindari mengirim data sensitif.</li>
-            <li>Hasil AI bisa tidak akurat. Periksa kembali informasi penting.</li>
-            <li>Fitur AI memerlukan API key dan kuota pada sisi bot, bukan di halaman frontend.</li>
-            <li>Memori AI berlaku per chat dan dapat diatur dengan command terkait.</li>
-            <li>Status ketersediaan tiap command mengikuti badge pada referensi command.</li>
-          </ul>
-
           <div class="callout is-neutral">
             <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Keamanan</span>
-            <p>Jangan pernah menempelkan API key atau kredensial ke chat, situs ini, atau repositori publik.</p>
+            <p>Jangan pernah menempelkan API key atau kredensial pribadi ke chat maupun repositori publik.</p>
           </div>
 
           <div class="doc-next">
@@ -311,37 +258,15 @@
 
         <article class="doc-article" id="downloader-guide" data-doc-page>
           <h2 class="doc-title">Downloader Guide</h2>
-          <p class="doc-lead">Cara memakai fitur downloader dan hal yang perlu diperhatikan sebelum mengunduh media.</p>
+          <p class="doc-lead">Cara memakai fitur downloader dan pemutar lirik lagu.</p>
 
           <h3>Fitur downloader</h3>
           <ul data-doc-feature-list="Downloader">
             <li>Daftar fitur dimuat dari konfigurasi data.</li>
           </ul>
 
-          <h3>Cara memakai</h3>
-          <ol>
-            <li>Salin tautan media yang bersifat publik.</li>
-            <li>Kirim command yang sesuai dengan platform, misalnya <code>.tiktok &lt;url&gt;</code>.</li>
-            <li>Tunggu proses selesai. Ukuran file dan waktu proses bergantung pada media.</li>
-            <li>Jika gagal, pastikan tautan masih aktif dan dapat diakses tanpa login.</li>
-          </ol>
-
-          <h3>Lirik lagu (<code>.lirikvid</code>)</h3>
-          <p>Kirim <code>.lirikvid judul lagu</code> (atau <code>.vlirikvid</code>). Bot mencari lirik tersinkron lalu membalas cuplikan lirik beserta tautan pemutar lirik. Halaman <a href="lirik">pemutar lirik</a> menampilkan teks utama yang terisi mengikuti lagu, dengan bilah progres di dalam teks.</p>
-          <p><code>.vcodelyrics judul lagu</code> merender video lirik bergaya terminal (MP4 vertikal) dengan animasi per kata. Fitur ini membutuhkan ffmpeg dengan libass/libx264 di server, dan hanya dikirim melalui konektor Baileys. Tema video dapat dibuat AI bila <code>XKIRO_API_KEY</code> diisi (model default <code>meta/muse-ember-1.1:free</code>).</p>
-
-          <div class="callout">
-            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Hak cipta</span>
-            <p>Unduh hanya konten yang kamu berhak akses atau gunakan. Hormati hak cipta, ketentuan platform, dan privasi pemilik konten.</p>
-          </div>
-
-          <h3>Jika unduhan gagal</h3>
-          <ul>
-            <li>Periksa apakah tautan memerlukan login atau bersifat privat.</li>
-            <li>Coba kirim ulang tautan tanpa spasi tambahan.</li>
-            <li>Periksa apakah command berstatus tersedia pada backend.</li>
-            <li>Lihat Troubleshooting untuk langkah lanjutan.</li>
-          </ul>
+          <h3>Lirik lagu (<code>.lirikvid</code> &amp; <code>.vcodelyrics</code>)</h3>
+          <p>Kirim <code>.lirikvid judul lagu</code> untuk mendapatkan lirik serta tautan ke halaman <a href="lirik">Lyric Player</a>. Gunakan <code>.vcodelyrics judul lagu</code> jika server memiliki <code>ffmpeg</code> terpasang untuk merender video lirik terminal.</p>
 
           <div class="doc-next">
             <span>Selanjutnya</span>
@@ -358,26 +283,12 @@
             <li>Daftar fitur dimuat dari konfigurasi data.</li>
           </ul>
 
-          <h3>Siapa yang bisa memakai</h3>
-          <ul>
-            <li>Admin grup dan owner bot biasanya memiliki akses ke command pengaturan.</li>
-            <li>Beberapa tindakan seperti promote, demote, atau kick memerlukan bot sebagai admin grup.</li>
-            <li>Hak akses dapat berbeda tergantung konfigurasi backend.</li>
-          </ul>
-
           <h3>Praktik aman</h3>
           <ol>
             <li>Aktifkan satu fitur moderasi terlebih dahulu, lalu evaluasi hasilnya.</li>
-            <li>Tulis aturan grup yang jelas dengan fitur rules.</li>
-            <li>Gunakan sistem peringatan sebelum tindakan yang lebih berat.</li>
-            <li>Beri tahu anggota jika fitur anti-delete menyimpan pesan yang dihapus.</li>
-            <li>Matikan anti-tagall saat pengumuman penting benar-benar diperlukan.</li>
+            <li>Pastikan bot menjadi admin grup untuk command moderasi seperti promote, demote, atau kick.</li>
+            <li>Gunakan sistem peringatan sebelum tindakan lebih berat.</li>
           </ol>
-
-          <div class="callout is-neutral">
-            <span class="callout-title"><i class="fa-icon fa-solid fa-users" aria-hidden="true"></i> Etika komunitas</span>
-            <p>Moderasi sebaiknya transparan. Jelaskan aturan, beri kesempatan, dan jangan memakai fitur otomatis untuk membungkam anggota tanpa alasan.</p>
-          </div>
 
           <div class="doc-next">
             <span>Selanjutnya</span>
@@ -387,73 +298,37 @@
 
         <article class="doc-article" id="troubleshooting" data-doc-page>
           <h2 class="doc-title">Troubleshooting</h2>
-          <p class="doc-lead">Masalah umum dan langkah pemeriksaan awal sebelum melaporkan bug.</p>
+          <p class="doc-lead">Langkah pemeriksaan awal bila konektor atau command bermasalah.</p>
 
           <div class="accordion" data-accordion>
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-1" id="ts-trigger-1">
-                Bot tidak merespons
+                QR tidak muncul atau koneksi terputus
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="ts-panel-1" role="region" aria-labelledby="ts-trigger-1" hidden>
-                <p>Pastikan nomor bot benar, bot tidak dalam mode maintenance, dan status koneksi tersedia. Jika baru menambah nomor, konfigurasi harus di-build ulang dan server dijalankan kembali.</p>
+                <p>Klik Putuskan di dashboard untuk membersihkan sesi lama, lalu klik Hubungkan kembali. Jika memakai nomor WhatsApp Business dan muncul error 516, gunakan nomor WhatsApp biasa untuk Baileys atau aktifkan mode Cloud API.</p>
               </div>
             </div>
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-2" id="ts-trigger-2">
-                Command tidak dikenali
+                Bot tidak merespons pesan
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="ts-panel-2" role="region" aria-labelledby="ts-trigger-2" hidden>
-                <p>Periksa prefix titik, ejaan command, dan jumlah argumen. Bandingkan dengan Command Guide. Command yang berstatus dalam pengembangan mungkin belum diimplementasikan di backend.</p>
+                <p>Pastikan status di dashboard adalah Terhubung dan command memakai prefix <code>.v</code> (misal <code>.vmenu</code> atau <code>.vping</code>). Pesan yang dikirim dari akun bot sendiri diabaikan agar tidak memicu loop.</p>
               </div>
             </div>
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-3" id="ts-trigger-3">
-                Media gagal diunduh
+                Endpoint meminta API key
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="ts-panel-3" role="region" aria-labelledby="ts-trigger-3" hidden>
-                <p>Gunakan tautan publik yang bisa dibuka tanpa login. Pastikan file tidak terlalu besar dan platform masih didukung. Coba satu tautan per command.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-4" id="ts-trigger-4">
-                Fitur AI error
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="ts-panel-4" role="region" aria-labelledby="ts-trigger-4" hidden>
-                <p>Kemungkinan penyebab: API key belum diatur, kuota habis, model tidak tersedia, atau input terlalu panjang. Hubungi pemilik bot untuk konfigurasi AI.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-5" id="ts-trigger-5">
-                Stiker tidak muncul
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="ts-panel-5" role="region" aria-labelledby="ts-trigger-5" hidden>
-                <p>Gunakan gambar atau video pendek dengan format yang didukung. Periksa batas ukuran dan pastikan media dikirim bersama command yang tepat.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-6" id="ts-trigger-6">
-                Bot tidak beraksi di grup
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="ts-panel-6" role="region" aria-labelledby="ts-trigger-6" hidden>
-                <p>Pastikan bot ada di grup, fitur diaktifkan, dan bot memiliki izin admin jika tindakan memerlukannya. Beberapa command hanya bisa dipakai admin.</p>
+                <p>Atur <code>SORA_API_KEY</code> di environment server dan restart server.</p>
               </div>
             </div>
           </div>
-
-          <h3>Saat melaporkan bug</h3>
-          <ul>
-            <li>Sertakan command yang dipakai dan argumennya.</li>
-            <li>Jelaskan langkah reproduksi dan hasil yang diharapkan.</li>
-            <li>Salin pesan error jika ada.</li>
-            <li>Tambahkan screenshot tanpa data pribadi.</li>
-          </ul>
-          <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah WhatsApp atau GitHub resmi tersedia, tautan akan muncul di footer.</p>
 
           <div class="doc-next">
             <span>Selanjutnya</span>
@@ -463,79 +338,25 @@
 
         <article class="doc-article" id="faq-docs" data-doc-page>
           <h2 class="doc-title">FAQ</h2>
-          <p class="doc-lead">Pertanyaan yang paling sering muncul tentang Clint XD.</p>
+          <p class="doc-lead">Pertanyaan umum seputar Clint XD.</p>
 
           <div class="accordion" data-accordion>
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-1" id="faq-doc-trigger-1">
-                Apa itu Clint XD?
+                Bagaimana cara kerja autentikasi dan database di dashboard?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="faq-doc-1" role="region" aria-labelledby="faq-doc-trigger-1" hidden>
-                <p>Clint XD adalah bot multifungsi untuk WhatsApp yang menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities dalam satu tempat.</p>
+                <p>Dashboard memakai Supabase untuk autentikasi (Google &amp; Email) serta menyimpan profil dan status koneksi pada tabel dengan Row Level Security.</p>
               </div>
             </div>
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-2" id="faq-doc-trigger-2">
-                Bagaimana cara menggunakan Clint XD?
+                Apakah sesi tetap tersimpan setelah restart?
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="faq-doc-2" role="region" aria-labelledby="faq-doc-trigger-2" hidden>
-                <p>Simpan nomor bot resmi, buka chat WhatsApp, lalu kirim command dengan prefix titik. Nomor bot belum dicantumkan di situs ini; lihat <a href="#how-to-connect">How to Connect</a>.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-3" id="faq-doc-trigger-3">
-                Apakah Clint XD gratis?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-3" role="region" aria-labelledby="faq-doc-trigger-3" hidden>
-                <p>Belum ada informasi resmi mengenai harga atau paket akses. Status biaya akan diumumkan oleh developer melalui kanal resmi.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-4" id="faq-doc-trigger-4">
-                Bagaimana cara melihat daftar command?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-4" role="region" aria-labelledby="faq-doc-trigger-4" hidden>
-                <p>Buka <a href="#command-guide">Command Guide</a> di halaman ini atau halaman Commands di situs utama. Setiap command dilengkapi kategori dan status.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-5" id="faq-doc-trigger-5">
-                Apakah Clint XD mendukung grup?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-5" role="region" aria-labelledby="faq-doc-trigger-5" hidden>
-                <p>Ya, ada kategori Group Management seperti welcome, anti-link, anti-spam, tag all, dan sistem peringatan. Ketersediaan tiap command tetap mengikuti status pada backend.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-6" id="faq-doc-trigger-6">
-                Apakah Clint XD memiliki fitur AI?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-6" role="region" aria-labelledby="faq-doc-trigger-6" hidden>
-                <p>Ada. Kategori Artificial Intelligence mencakup AI chat, pemahaman gambar, generator gambar, text to speech, speech to text, translator, summarizer, roleplay, dan memori per chat. Fitur AI memerlukan konfigurasi API key pada sisi bot.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-7" id="faq-doc-trigger-7">
-                Bagaimana cara melaporkan bug?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-7" role="region" aria-labelledby="faq-doc-trigger-7" hidden>
-                <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah tautan GitHub atau WhatsApp resmi tersedia, gunakan kanal tersebut dan sertakan command, langkah reproduksi, serta pesan error.</p>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-8" id="faq-doc-trigger-8">
-                Bagaimana cara menghubungi developer?
-                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              <div class="accordion-panel" id="faq-doc-8" role="region" aria-labelledby="faq-doc-trigger-8" hidden>
-                <p>Informasi kontak developer belum dipublikasikan di situs ini. Tautan WhatsApp dan GitHub akan muncul di footer setelah dikonfigurasi oleh pemilik bot.</p>
+                <p>Ya, selama folder <code>.wa-auth</code> tidak dihapus, server otomatis melanjutkan sesi WhatsApp saat restart.</p>
               </div>
             </div>
           </div>
@@ -550,29 +371,8 @@
           <h2 class="doc-title">API Guide</h2>
           <p class="doc-lead">Integrasi REST untuk media, AI, canvas, Islami, dan tools di Clint XD.</p>
 
-          <div class="callout">
-            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> API key hanya di server</span>
-            <p>Jangan pernah menaruh API key di HTML, JavaScript frontend, atau repositori publik. Proxy serverless membaca <code>SORA_API_KEY</code> dari environment.</p>
-          </div>
-
-          <h3>Konfigurasi</h3>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi API">
-            <table class="doc-table">
-              <thead>
-                <tr><th>Variabel</th><th>Keterangan</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>SORA_API_URL</code></td><td>Base URL gateway API. Opsional; server memiliki default.</td></tr>
-                <tr><td><code>SORA_API_KEY</code></td><td>Kunci API. Wajib hanya untuk endpoint yang meminta key.</td></tr>
-                <tr><td><code>SUPABASE_URL</code></td><td>URL proyek Supabase untuk login Google.</td></tr>
-                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Anon key Supabase. Bersifat publik dan dilindungi Row Level Security.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Sebagian endpoint dapat dipanggil tanpa key. Endpoint AI, hosting manager, atau layanan tertentu membutuhkan key dari pengelola API.</p>
-
           <h3>Gateway API</h3>
-          <p>Website menyediakan <code>GET /api/gateway</code>. Ada tiga cara memakai:</p>
+          <p>Server menyediakan <code>GET /api/gateway</code> dengan tiga mode:</p>
           <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel parameter gateway API">
             <table class="doc-table">
               <thead>
@@ -586,37 +386,13 @@
             </table>
           </div>
 
-          <h3>Arti status command</h3>
+          <h3>Endpoint Konektor &amp; Status</h3>
           <ul>
-            <li><strong>Via API</strong> - command dipetakan ke endpoint API dan dipanggil lewat gateway.</li>
-            <li><strong>Bot-side</strong> - command membutuhkan sesi WhatsApp, state grup, database, atau penjadwal; tidak bisa berdiri sendiri sebagai HTTP API.</li>
-            <li><strong>Belum dipetakan</strong> - belum ada endpoint API yang cocok untuk command tersebut.</li>
+            <li><code>GET /api/status</code> — Status online bot dan jumlah provider API.</li>
+            <li><code>POST /api/auth/login</code> &amp; <code>GET /api/auth/session</code> — Autentikasi operator dashboard.</li>
+            <li><code>GET /api/wa/status</code>, <code>POST /api/wa/connect</code>, <code>POST /api/wa/pair</code>, <code>POST /api/wa/logout</code> — Kontrol konektor Baileys.</li>
+            <li><code>GET /api/lyrics?song=...</code> — Pencarian metadata dan lirik tersinkron.</li>
           </ul>
-          <p>Pengingat waktu sholat berjalan bot-side: jadwal diambil dari endpoint Islami, lalu bot menyimpan preferensi pengguna dan menjalankan penjadwal. Gateway API menyediakan data jadwal, bukan pengingat berulang tanpa state.</p>
-
-          <h3>Login Google dan Supabase</h3>
-          <p>Situs menyediakan login hanya melalui Google. Supabase menangani OAuth dan menyimpan profil pengguna.</p>
-          <ol>
-            <li>Buat proyek Supabase.</li>
-            <li>Aktifkan provider Google di Authentication &gt; Providers, lalu isi Client ID dan Client Secret dari Google Cloud.</li>
-            <li>Tambahkan URL situs dan redirect URL di Auth &gt; URL Configuration.</li>
-            <li>Jalankan <code>supabase/schema.sql</code> di SQL Editor.</li>
-            <li>Isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code>, lalu jalankan <code>npm run build:data</code>.</li>
-          </ol>
-          <p>Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi.</p>
-
-          <h3>Deploy di Vercel</h3>
-          <ol>
-            <li>Impor folder proyek ke Vercel.</li>
-            <li>Tambahkan <code>SORA_API_KEY</code>, <code>SUPABASE_URL</code>, dan <code>SUPABASE_ANON_KEY</code> di Project Settings &gt; Environment Variables.</li>
-            <li>Deploy. Fungsi di folder <code>api/</code> menjadi serverless endpoint, sementara HTML dan aset disajikan statis.</li>
-            <li>Jalankan <code>npm run build:data</code> setiap kali JSON atau konfigurasi berubah.</li>
-          </ol>
-
-          <div class="callout is-neutral">
-            <span class="callout-title"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i> Batasan</span>
-            <p>Ketersediaan upstream dapat berubah, rate limit dapat diterapkan, dan gateway hanya mengizinkan endpoint dari katalog. Gateway tidak menerima URL arbitrer dari pengguna. Endpoint spam dan manipulasi engagement diblokir secara default.</p>
-          </div>
 
           <div class="doc-next">
             <span>Selanjutnya</span>
@@ -626,14 +402,14 @@
 
         <article class="doc-article" id="legal" data-doc-page>
           <h2 class="doc-title">Legal</h2>
-          <p class="doc-lead">Kebijakan privasi dan ketentuan layanan untuk situs Clint XD, gateway API, dan konektor WhatsApp Clint XD.</p>
+          <p class="doc-lead">Kebijakan privasi dan ketentuan layanan untuk situs, gateway API, dan konektor WhatsApp Clint XD.</p>
 
           <h3>Kebijakan Privasi</h3>
-          <p>Menjelaskan data yang diproses saat login Google, menghubungkan WhatsApp, atau memakai command: data akun dari Google, sesi WhatsApp di server, isi pesan yang diproses, preferensi, dan log teknis. Data tidak dijual dan tidak dipakai untuk iklan.</p>
+          <p>Menjelaskan data yang diproses saat menghubungkan WhatsApp atau memakai command. Data tidak dijual dan tidak dipakai untuk iklan.</p>
           <p><a class="btn btn-outline btn-sm" href="privacy-policy">Buka Kebijakan Privasi <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
           <h3>Ketentuan Layanan</h3>
-          <p>Mengatur penggunaan yang diizinkan, termasuk larangan spam, manipulasi engagement, penyalahgunaan endpoint, dan pelanggaran ketentuan WhatsApp. API disediakan sebagaimana adanya tanpa jaminan ketersediaan.</p>
+          <p>Mengatur penggunaan yang diizinkan, termasuk larangan spam, manipulasi engagement, dan pelanggaran ketentuan WhatsApp.</p>
           <p><a class="btn btn-outline btn-sm" href="terms-of-service">Buka Ketentuan Layanan <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
           <div class="doc-next">
@@ -653,12 +429,11 @@
             <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
               <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
             </svg>
             <span class="brand-word">Clint XD</span>
           </a>
-          <p class="footer-desc">Clint XD - pusat informasi dan antarmuka untuk Clint XD, WhatsApp multifunction bot.</p>
-          <p class="footer-chrome">Y2K // CHROME // API CLOUD</p>
+          <p class="footer-desc">Antarmuka web dan konektor untuk Clint XD, WhatsApp multifunction bot.</p>
         </div>
 
         <div class="footer-col">
@@ -667,8 +442,8 @@
           <a href="index#features">Features</a>
           <a href="index#commands">Commands</a>
           <a href="docs">Documentation</a>
-          <a href="index#about">About</a>
-          <a href="index#faq">FAQ</a>
+          <a href="lirik">Lyric Player</a>
+          <a href="dashboard">Dashboard</a>
         </div>
 
         <div class="footer-col">
@@ -684,10 +459,10 @@
         <div class="footer-col">
           <h2 class="footer-heading">Documentation</h2>
           <a href="#getting-started">Getting Started</a>
+          <a href="#how-to-connect">How to Connect</a>
           <a href="#command-guide">Command Guide</a>
-          <a href="#ai-guide">AI Guide</a>
           <a href="#troubleshooting">Troubleshooting</a>
-          <a href="#faq-docs">FAQ</a>
+          <a href="#api-guide">API Guide</a>
         </div>
 
         <div class="footer-col">
@@ -695,17 +470,17 @@
           <span class="footer-muted" data-contact-whatsapp>
             <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
             WhatsApp
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
           <span class="footer-muted" data-contact-github>
             <i class="fa-icon fa-brands fa-github" aria-hidden="true"></i>
             GitHub
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
           <span class="footer-muted" data-contact-email>
             <i class="fa-icon fa-solid fa-envelope" aria-hidden="true"></i>
             Email
-            <span class="mini-label">Belum tersedia</span>
+            <span class="mini-label">Belum diatur</span>
           </span>
         </div>
       </div>
@@ -713,7 +488,6 @@
       <div class="footer-bottom">
         <span>&copy; <span data-year>2026</span> Clint XD. All rights reserved.</span>
         <div class="footer-bottom-meta">
-          <span>Dibuat oleh Zhaa</span>
           <a href="index#home">Beranda</a>
           <a href="privacy-policy">Privasi</a>
           <a href="terms-of-service">Ketentuan</a>
@@ -723,10 +497,8 @@
     </div>
   </footer>
 
-  
-
-  
-
+  <script src="assets/vendor/rough-notation.iife.js" defer></script>
+  <script src="assets/js/brand-notation.js" defer></script>
   <script src="assets/js/data.generated.js?v=2" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/docs.js" defer></script>

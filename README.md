@@ -36,7 +36,7 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 
 URL bersih (tanpa `.html`) dipakai di seluruh situs: Vercel memakai `cleanUrls`, dan server lokal memetakan `/docs` ke `docs.html`.
 
-Tombol **Connect WhatsApp** di landing page menuju `login.html`; setelah login pengguna diarahkan ke `dashboard.html`.
+Tombol **Jadibot** di landing page menuju `dashboard.html`; pengguna yang belum masuk otomatis diarahkan ke `login.html` untuk autentikasi Google.
 
 URL publik:
 
@@ -216,15 +216,16 @@ Anon key memang publik di frontend. Jangan pernah memakai service role key di br
 
 Jika konfigurasi kosong, halaman login menampilkan status konfigurasi dan tidak membuat sesi. Route dashboard dan WhatsApp memerlukan bearer token Supabase yang valid; tidak ada jalur autentikasi alternatif.
 
-## Deploy ke Vercel
+## Deploy ke Render.com
 
-1. Impor folder proyek ke Vercel.
-2. Tambahkan `SORA_API_KEY`, `SUPABASE_URL`, dan `SUPABASE_ANON_KEY` di Project Settings > Environment Variables.
-3. Deploy. Folder `api/` menjadi serverless endpoint; HTML dan aset disajikan statis.
-4. `404.html` dipakai otomatis untuk rute yang salah.
-5. Jalankan `npm run build:data` sebelum deploy jika JSON atau konfigurasi berubah.
+Proyek sudah menyertakan `render.yaml` dan endpoint `/healthz` agar siap di-deploy sebagai Web Service di Render:
 
-Vercel cocok untuk situs, gateway, dan login. Konektor WhatsApp Baileys sebaiknya dijalankan di server Node persisten.
+1. Buat **New Web Service** atau **Blueprint** di Render dari repositori ini.
+2. Build Command: `npm install && npm run build`
+3. Start Command: `npm start`
+4. Health Check Path: `/healthz`
+5. Environment Variables: isi `SUPABASE_URL` dan `SUPABASE_ANON_KEY` (atau gunakan `config/supabase.json`), serta `SORA_API_KEY` bila memakai endpoint berbayar. `PORT` diisi otomatis oleh Render.
+6. Opsional: pasang Persistent Disk di `/var/data` agar sesi WhatsApp (`.wa-auth`) tetap tersimpan saat redeploy.
 
 ## Hosting di panel Pterodactyl
 
@@ -236,11 +237,10 @@ Pterodactyl menjalankan proyek ini sebagai server Node di dalam container, bukan
    ```bash
    npm install --omit=dev
    ```
-4. **Konfigurasi**: buat `.env` dari `.env.example`, lalu isi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan (opsional) `WA_*` atau `SORA_API_KEY`.
+4. **Konfigurasi**: buat `.env` dari `.env.example`, lalu isi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan (opsional) `SORA_API_KEY`.
 5. **Startup command**: `node server.js` (atau `npm start`).
-6. **Port**: cukup satu alokasi port. `server.js` membaca `PORT`, `SERVER_PORT`, atau `MAIN_PORT` dari panel, dan listen di `0.0.0.0`. Jika egg tidak menyediakan variabel itu, tambahkan `PORT=<port alokasi>` ke `.env`.
-7. **Domain/OAuth**: Supabase Site URL dan Redirect URLs harus memuat alamat panel yang dibuka pengguna, misalnya `http://IP:PORT` atau `https://wa.domain-anda/dashboard.html` jika memakai reverse proxy.
-8. **Sesi WhatsApp**: `.wa-auth/` berada di `/home/container` dan bertahan selama volume server tidak dihapus. Jangan hapus folder itu kecuali ingin logout.
+6. **Port**: cukup satu alokasi port. `server.js` membaca `PORT` dan listen di `0.0.0.0`.
+7. **Sesi WhatsApp**: `.wa-auth/` berada di `/home/container` dan bertahan selama volume server tidak dihapus. Jangan hapus folder itu kecuali ingin logout.
 
 Console panel adalah pengganti terminal lokal: `npm run build:data` juga bisa dijalankan di sana setelah mengubah konfigurasi Supabase. Backup server dari panel sudah mencakup file proyek dan sesi WhatsApp.
 

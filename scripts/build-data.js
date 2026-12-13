@@ -121,26 +121,13 @@ const target = path.join(root, 'assets/js/data.generated.js');
 fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, output, 'utf8');
 
-const envFirst = (...names) => names.map((name) => process.env[name]).find(Boolean) || '';
-const supabaseUrl =
-  envFirst('SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL', 'VITE_SUPABASE_URL', 'PUBLIC_SUPABASE_URL') ||
-  supabaseConfig.url ||
-  '';
-const supabaseAnonKey =
-  envFirst(
-    'SUPABASE_ANON_KEY',
-    'NEXT_PUBLIC_SUPABASE_ANON_KEY',
-    'VITE_SUPABASE_ANON_KEY',
-    'PUBLIC_SUPABASE_ANON_KEY',
-    'SUPABASE_KEY'
-  ) ||
-  supabaseConfig.anonKey ||
-  '';
+const supabaseUrl = process.env.SUPABASE_URL || supabaseConfig.url || '';
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || supabaseConfig.anonKey || '';
 const supabaseTarget = path.join(root, 'assets/js/supabase-config.generated.js');
 const supabaseOutput = [
   '/*',
   ' * File ini dibuat otomatis oleh scripts/build-data.js.',
-  ' * Isi config/supabase.json atau environment SUPABASE_URL / SUPABASE_ANON_KEY.',
+  ' * Konfigurasi diambil dari environment SUPABASE_URL / SUPABASE_ANON_KEY atau config/supabase.json.',
   ' * Anon key memang publik; jangan pernah menaruh service role key di sini.',
   ' */',
   `window.SORA_SUPABASE = ${JSON.stringify({ url: supabaseUrl, anonKey: supabaseAnonKey }, null, 2)};`,
@@ -151,4 +138,4 @@ fs.writeFileSync(supabaseTarget, supabaseOutput, 'utf8');
 const totalFeatures = features.reduce((total, category) => total + category.features.length, 0);
 console.log(`Data ditulis ke ${path.relative(root, target)}`);
 console.log(`${features.length} kategori, ${totalFeatures} fitur, ${commands.length} command.`);
-console.log(supabaseUrl && supabaseAnonKey ? 'Konfigurasi Supabase tersedia.' : 'Supabase belum dikonfigurasi; login akan menampilkan status konfigurasi.');
+console.log(supabaseUrl && supabaseAnonKey ? 'Konfigurasi Supabase Auth & Database siap.' : 'Supabase belum dikonfigurasi.');

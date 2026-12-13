@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kebijakan Privasi - CLINT XD</title>
-  <meta name="description" content="Kebijakan privasi Clint XD: data apa yang dikumpulkan, cara dipakai, disimpan, dan hak pengguna atas data akun Google serta sesi WhatsApp.">
-  <meta name="theme-color" content="#f6f0e5">
+  <title>Kebijakan Privasi - Clint XD</title>
+  <meta name="description" content="Kebijakan privasi Clint XD: data apa yang diproses, disimpan, dan hak pengguna atas sesi WhatsApp serta akun.">
+  <meta name="theme-color" content="#eef2f8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clint XD">
+  <meta property="og:title" content="Kebijakan Privasi - Clint XD">
+  <meta property="og:description" content="Kebijakan privasi Clint XD: data apa yang diproses, disimpan, dan hak pengguna atas sesi WhatsApp serta akun.">
   <link rel="canonical" href="https://sora-cloud.vercel.app/privacy-policy">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -15,7 +19,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
 </head>
 <body class="legal-page">
@@ -25,7 +28,7 @@
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
         </svg>
         <span class="brand-word">Clint XD</span>
       </a>
@@ -36,100 +39,74 @@
     </header>
 
     <article class="legal-card">
-      <p class="eyebrow">Legal <span class="eyebrow-code">PRIVACY</span></p>
+      <p class="eyebrow">Legal</p>
       <h1 class="legal-title">Kebijakan Privasi</h1>
       <p class="legal-meta">Berlaku sejak 13 Desember 2026</p>
       <p class="legal-lead">
-        Clint XD adalah situs informasi, gateway API, dan dashboard untuk Clint XD, bot multifungsi
-        WhatsApp. Kebijakan ini menjelaskan data apa yang diproses saat kamu memakai situs, login
-        Google, atau menghubungkan WhatsApp, serta pilihan yang kamu punya.
+        Clint XD adalah situs informasi, gateway API, dan dashboard untuk bot multifungsi WhatsApp.
+        Kebijakan ini menjelaskan data apa yang diproses saat kamu memakai situs, masuk ke dashboard,
+        atau menghubungkan WhatsApp, serta pilihan yang kamu punya.
       </p>
 
       <h2>1. Data yang dikumpulkan</h2>
       <ul>
-        <li><strong>Data akun Google.</strong> Saat login, Supabase menerima ID pengguna, nama, alamat email, dan URL foto profil dari akun Google kamu.</li>
+        <li><strong>Sesi dashboard.</strong> Saat masuk sebagai operator atau melalui Google (jika diaktifkan), token sesi digunakan untuk mengautentikasi akses dashboard.</li>
         <li><strong>Sesi WhatsApp.</strong> Jika kamu menghubungkan WhatsApp, kredensial sesi dan nomor yang tertaut disimpan di server konektor, bukan di browser.</li>
         <li><strong>Isi pesan.</strong> Pesan yang dikirim ke bot diproses untuk menjalankan command yang diminta. Media diproses seperlunya untuk menyelesaikan permintaan itu.</li>
-        <li><strong>Preferensi.</strong> Pengaturan yang kamu simpan, misalnya pilihan tema atau bahasa, tersimpan di database profil.</li>
         <li><strong>Data teknis.</strong> Log akses, kode status, dan informasi perangkat dasar dipakai untuk keamanan dan troubleshooting.</li>
       </ul>
 
       <h2>2. Cara data digunakan</h2>
       <ul>
-        <li>Mengautentikasi kamu dan menjaga sesi login.</li>
+        <li>Mengautentikasi operator dan menjaga sesi login.</li>
         <li>Menjalankan konektor WhatsApp, command, dan gateway API.</li>
-        <li>Menyimpan preferensi agar dashboard konsisten.</li>
         <li>Mendeteksi penyalahgunaan, membatasi spam, dan memperbaiki kesalahan.</li>
       </ul>
 
       <h2>3. Dasar pemrosesan</h2>
       <p>
         Data diproses karena diperlukan untuk menyediakan layanan yang kamu minta, karena kamu memberi
-        persetujuan (misalnya saat login Google atau memindai QR), dan karena kepentingan sah untuk
+        persetujuan (misalnya saat memindai QR atau meminta kode pairing), dan karena kepentingan sah untuk
         menjaga keamanan layanan.
       </p>
 
       <h2>4. Penyimpanan dan lokasi</h2>
       <p>
-        Profil dan preferensi disimpan di Supabase. Sesi WhatsApp disimpan di server konektor yang
-        menjalankan Baileys. Infrastruktur hosting dapat berada di luar Indonesia; dengan memakai
-        layanan ini, kamu memahami pemrosesan data lintas negara seperlunya.
+        Sesi WhatsApp disimpan di server konektor yang menjalankan Baileys. Infrastruktur hosting dapat
+        berada di luar Indonesia; dengan memakai layanan ini, kamu memahami pemrosesan data lintas
+        negara seperlunya.
       </p>
 
       <h2>5. Pembagian data</h2>
       <ul>
         <li>Penyedia API upstream dipakai untuk memproses command tertentu; hanya parameter yang dibutuhkan yang dikirim.</li>
-        <li>Supabase dan penyedia hosting memproses data sebagai penyedia infrastruktur.</li>
+        <li>Penyedia infrastruktur memproses data seperlunya untuk menjalankan layanan.</li>
         <li>Kami tidak menjual data pribadi dan tidak membagikannya untuk iklan.</li>
         <li>Data dapat diungkapkan jika diwajibkan hukum yang berlaku.</li>
       </ul>
 
       <h2>6. Retensi</h2>
       <p>
-        Sesi WhatsApp disimpan sampai kamu menekan Putuskan atau menghapus folder sesi. Profil
-        tersimpan sampai kamu meminta penghapusan. Log teknis disimpan terbatas sesuai kebutuhan
-        operasional dan keamanan.
+        Sesi WhatsApp disimpan sampai kamu menekan Putuskan atau menghapus folder sesi. Log teknis
+        disimpan terbatas sesuai kebutuhan operasional dan keamanan.
       </p>
 
       <h2>7. Hak kamu</h2>
       <p>
-        Kamu dapat meminta akses, koreksi, atau penghapusan data akun, serta menarik persetujuan
-        dengan berhenti memakai layanan. Untuk permintaan penghapusan, hubungi pemilik bot melalui
-        kanal kontak resmi yang tercantum di situs. Beberapa data dapat tetap disimpan bila hukum
-        mewajibkannya.
+        Kamu dapat meminta akses, koreksi, atau penghapusan data sesi, serta menghentikan pemakaian layanan
+        kapan saja dengan memutuskan konektor WhatsApp di dashboard.
       </p>
 
       <h2>8. Keamanan</h2>
       <p>
-        Akses database dilindungi Row Level Security: pengguna hanya dapat membaca dan mengubah
-        profil serta preferensinya sendiri. Komunikasi memakai HTTPS, dan token tidak dibagikan ke
-        browser pengguna lain. Tidak ada sistem yang sepenuhnya aman, jadi jangan mengirim data
-        rahasia yang tidak perlu ke bot.
+        Token sesi ditandatangani di server dan komunikasi memakai HTTPS di lingkungan produksi. Jangan
+        mengirim data rahasia yang tidak perlu ke bot.
       </p>
 
-      <h2>9. Cookie dan penyimpanan browser</h2>
+      <h2>9. Perubahan kebijakan</h2>
       <p>
-        Situs memakai penyimpanan lokal browser untuk sesi Supabase. Tidak ada cookie iklan atau
-        pelacak pihak ketiga untuk pemasaran.
-      </p>
-
-      <h2>10. Anak-anak</h2>
-      <p>
-        Layanan tidak ditujukan untuk anak di bawah usia yang diizinkan oleh ketentuan WhatsApp dan
-        hukum setempat. Jika kamu mengetahui seorang anak memberikan data, hubungi pemilik bot agar
-        data itu dihapus.
-      </p>
-
-      <h2>11. Perubahan kebijakan</h2>
-      <p>
-        Kebijakan ini dapat diperbarui ketika layanan atau hukum berubah. Versi terbaru selalu
-        tersedia di halaman ini dengan tanggal berlaku di atas.
-      </p>
-
-      <h2>12. Kontak</h2>
-      <p>
-        Pertanyaan tentang privasi dapat disampaikan melalui kanal kontak resmi yang tercantum di
-        footer situs atau melalui repositori proyek di GitHub.
+        Kebijakan ini dapat diperbarui ketika layanan atau hukum berubah. Versi terbaru selalu tersedia di
+        halaman ini.
       </p>
     </article>
 
@@ -141,5 +118,7 @@
     </footer>
   </main>
   <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/vendor/rough-notation.iife.js" defer></script>
+  <script src="assets/js/brand-notation.js" defer></script>
 </body>
 </html>

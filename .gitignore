@@ -1,5 +1,7 @@
 node_modules/
 .wa-auth/
 .env
+config/bot-settings.json
+config/premium-orders.json
 *.log
 .DS_Store

@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard - CLINT XD</title>
-  <meta name="description" content="Dashboard Clint XD untuk menghubungkan WhatsApp dan melihat menu command.">
+  <title>Dashboard - Clint XD</title>
+  <meta name="description" content="Dashboard Clint XD untuk menghubungkan WhatsApp Jadibot dan mengatur konfigurasi bot secara terstruktur.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f6f0e5">
+  <meta name="theme-color" content="#eef2f8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clint XD">
+  <meta property="og:title" content="Dashboard - Clint XD">
+  <meta property="og:description" content="Dashboard Clint XD untuk menghubungkan WhatsApp Jadibot dan mengatur konfigurasi bot secara terstruktur.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
@@ -15,8 +19,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash || location.hash === '#home') window.scrollTo(0, 0);
+  </script>
 </head>
 <body class="dashboard-page">
   <main class="dashboard-shell">
@@ -25,100 +32,267 @@
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#2563eb"/>
         </svg>
         <span class="brand-word">Clint XD</span>
       </a>
-      <div class="dashboard-user">
-        <span class="auth-avatar" data-user-avatar aria-hidden="true"></span>
-        <span class="dashboard-user-name" data-user-name>Memuat...</span>
-        <button class="btn btn-outline btn-sm" type="button" data-logout>
-          <i class="fa-icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-          Keluar
-        </button>
+      <div class="dashboard-actions">
+        <a class="btn btn-outline btn-sm" href="index">Beranda</a>
+        <div class="profile-menu" data-profile-menu>
+          <button class="profile-trigger" type="button" data-profile-toggle aria-expanded="false" aria-haspopup="menu" aria-controls="profile-dropdown">
+            <span class="auth-avatar" data-user-avatar aria-hidden="true"></span>
+            <span class="profile-trigger-label">Profile</span>
+            <i class="fa-icon fa-solid fa-chevron-down profile-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown" role="menu" data-profile-dropdown hidden>
+            <div class="profile-dropdown-head">
+              <span class="profile-badge">Profile</span>
+              <span class="profile-field-label">Nama</span>
+              <strong class="profile-field-value" data-user-name>Memuat...</strong>
+            </div>
+            <div class="profile-dropdown-row">
+              <span class="profile-field-label">Email</span>
+              <span class="profile-field-value" data-user-email>-</span>
+            </div>
+            <div class="profile-dropdown-divider"></div>
+            <button class="profile-logout-btn" type="button" role="menuitem" data-logout>
+              <i class="fa-icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+              Keluar
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <div class="dashboard-grid">
-      <section class="dashboard-card dashboard-card-wa" aria-labelledby="wa-title">
-        <div class="dashboard-card-head">
-          <div>
-            <p class="eyebrow">WhatsApp <span class="eyebrow-code">CONNECTOR</span></p>
-            <h2 id="wa-title">Hubungkan WhatsApp</h2>
+    <section class="tab-panel is-active" id="tab-home" data-tab-panel="home" role="tabpanel" aria-labelledby="tab-btn-home">
+      <div class="dashboard-grid">
+        <section class="dashboard-card dashboard-card-wa" aria-labelledby="wa-title">
+          <div class="dashboard-card-head">
+            <div>
+              <h2 id="wa-title">Hubungkan WhatsApp</h2>
+            </div>
+            <span class="wa-status" data-wa-status aria-live="polite">Memuat</span>
           </div>
-          <span class="wa-status" data-wa-status aria-live="polite">Memuat</span>
-        </div>
-        <p>Pindai QR dengan WhatsApp di ponsel. Sesi disimpan di server, bukan di browser.</p>
+          <p>Pindai QR dengan WhatsApp di ponsel atau tautkan memakai nomor telepon. Sesi disimpan di server.</p>
 
-        <div class="wa-notice" data-wa-notice hidden>
-          <i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i>
-          <div>
-            <strong data-wa-notice-title>Konektor belum tersedia</strong>
-            <span data-wa-notice-text></span>
+          <div class="wa-notice" data-wa-notice hidden>
+            <i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i>
+            <div>
+              <strong data-wa-notice-title>Konektor belum tersedia</strong>
+              <span data-wa-notice-text></span>
+            </div>
           </div>
-        </div>
 
-        <div class="wa-qr-wrap" data-wa-qr>
-          <div class="wa-empty">
-            <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
-            <span>Klik Hubungkan untuk membuat QR.</span>
+          <div class="wa-qr-wrap" data-wa-qr>
+            <div class="wa-empty">
+              <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>Klik Hubungkan untuk membuat QR.</span>
+            </div>
           </div>
-        </div>
 
-        <div class="wa-actions">
-          <button class="btn btn-primary btn-sm" type="button" data-wa-connect>
-            <i class="fa-icon fa-solid fa-qrcode" aria-hidden="true"></i>
-            Hubungkan
-          </button>
-          <button class="btn btn-outline btn-sm" type="button" data-wa-logout>
-            <i class="fa-icon fa-solid fa-power-off" aria-hidden="true"></i>
-            Putuskan
-          </button>
-        </div>
-
-        <div class="wa-pair">
-          <label class="wa-pair-label" for="wa-pair-number">Atau tautkan dengan kode pairing</label>
-          <div class="wa-pair-row">
-            <input class="wa-pair-input" id="wa-pair-number" data-wa-pair-number type="tel" inputmode="numeric" autocomplete="tel" placeholder="6281234567890" aria-describedby="wa-pair-help">
-            <button class="btn btn-outline btn-sm" type="button" data-wa-pair>
-              <i class="fa-icon fa-solid fa-key" aria-hidden="true"></i>
-              Minta kode
+          <div class="wa-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-wa-connect>
+              <i class="fa-icon fa-solid fa-qrcode" aria-hidden="true"></i>
+              Hubungkan
+            </button>
+            <button class="btn btn-outline btn-sm" type="button" data-wa-logout>
+              <i class="fa-icon fa-solid fa-power-off" aria-hidden="true"></i>
+              Putuskan
             </button>
           </div>
-          <p class="wa-pair-help" id="wa-pair-help">Masukkan nomor WhatsApp (kode negara wajib, mis. 62812..., awalan 08 otomatis diubah). Lalu buka WhatsApp &rarr; Perangkat tertaut &rarr; Tautkan dengan nomor telepon, dan masukkan kode segera setelah muncul.</p>
-          <p class="wa-pair-code" data-wa-pair-code hidden></p>
-        </div>
 
-        <dl class="wa-meta">
-          <div><dt>Nomor</dt><dd data-wa-user>Belum terhubung</dd></div>
-          <div><dt>Mode</dt><dd data-wa-mode>-</dd></div>
-          <div><dt>Pembaruan</dt><dd data-wa-updated>-</dd></div>
-        </dl>
-        <p class="dashboard-error" data-wa-error role="alert"></p>
-      </section>
-
-      <section class="dashboard-card" aria-labelledby="vmenu-title">
-        <div class="dashboard-card-head">
-          <div>
-            <p class="eyebrow">Command <span class="eyebrow-code">VMENU</span></p>
-            <h2 id="vmenu-title">Menu ASCII</h2>
+          <div class="wa-pair">
+            <label class="wa-pair-label" for="wa-pair-number">Atau tautkan dengan kode pairing</label>
+            <div class="wa-pair-row">
+              <input class="wa-pair-input" id="wa-pair-number" data-wa-pair-number type="tel" inputmode="numeric" autocomplete="tel" placeholder="6281234567890" aria-describedby="wa-pair-help">
+              <button class="btn btn-outline btn-sm" type="button" data-wa-pair>
+                <i class="fa-icon fa-solid fa-key" aria-hidden="true"></i>
+                Minta kode
+              </button>
+            </div>
+            <p class="wa-pair-help" id="wa-pair-help">Buka WhatsApp &rarr; Perangkat tertaut &rarr; Tautkan dengan nomor telepon.</p>
+            <p class="wa-pair-code" data-wa-pair-code hidden></p>
           </div>
-          <button class="btn btn-outline btn-sm" type="button" data-vmenu-copy>
-            <i class="fa-icon fa-solid fa-copy" aria-hidden="true"></i>
-            Salin
-          </button>
+
+          <dl class="wa-meta">
+            <div><dt>Nomor</dt><dd data-wa-user>Belum terhubung</dd></div>
+            <div><dt>Mode</dt><dd data-wa-mode>-</dd></div>
+            <div><dt>Pembaruan</dt><dd data-wa-updated>-</dd></div>
+          </dl>
+          <p class="dashboard-error" data-wa-error role="alert"></p>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="vmenu-title">
+          <div class="dashboard-card-head">
+            <div>
+              <p class="eyebrow">Command Menu</p>
+              <h2 id="vmenu-title">Menu Bot</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" data-vmenu-copy>
+              <i class="fa-icon fa-solid fa-copy" aria-hidden="true"></i>
+              Salin
+            </button>
+          </div>
+          <p>Kirim <code>.vmenu</code> di WhatsApp untuk mendapatkan daftar ini. Semua command memakai awalan <code>.v</code>.</p>
+          <pre class="dashboard-menu" data-vmenu>Memuat menu...</pre>
+          <p class="dashboard-note" data-vmenu-note></p>
+          <p class="dashboard-note dashboard-copied" data-vmenu-copied role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-settings" data-tab-panel="settings" role="tabpanel" aria-labelledby="tab-btn-settings" hidden>
+      <div class="settings-plan-bar" aria-label="Status paket akun">
+        <div class="settings-plan-info">
+          <div class="settings-plan-row">
+            <span class="settings-plan-badge" data-plan-badge>Paket Free</span>
+            <strong data-plan-title>0/Selamanya</strong>
+          </div>
+          <p class="settings-hint" data-plan-detail>Memeriksa status paket dari server...</p>
         </div>
-        <p>Kirim <code>.vmenu</code> di WhatsApp untuk mendapatkan daftar ini. Semua command memakai awalan <code>.v</code>.</p>
-        <pre class="dashboard-menu" data-vmenu>Memuat menu...</pre>
-        <p class="dashboard-note" data-vmenu-note></p>
-        <p class="dashboard-note dashboard-copied" data-vmenu-copied role="status" aria-live="polite"></p>
-      </section>
-    </div>
+        <a class="btn btn-outline btn-sm" href="index?paket=plans" data-plan-upgrade>
+          <i class="fa-icon fa-solid fa-crown" aria-hidden="true"></i>
+          Lihat Paket
+        </a>
+      </div>
+
+      <div class="settings-stats" aria-label="Ringkasan konfigurasi bot">
+        <div class="stat">
+          <div class="stat-value" data-stat-bot-name>Clint XD</div>
+          <div class="stat-label">Nama Bot</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat-active-commands>--</div>
+          <div class="stat-label">Command Aktif</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat-breakdown>--</div>
+          <div class="stat-label">API / Bot-side</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat-total-features>--</div>
+          <div class="stat-label">Total Fitur</div>
+        </div>
+      </div>
+
+      <form class="dashboard-grid" data-bot-settings-form>
+        <section class="dashboard-card" aria-labelledby="settings-identity-title">
+          <div class="dashboard-card-head">
+            <div>
+              <p class="eyebrow">Identitas &amp; Owner</p>
+              <h2 id="settings-identity-title">Profil Bot</h2>
+            </div>
+          </div>
+
+          <div class="settings-fields">
+            <div class="settings-field">
+              <label class="settings-label" for="setting-bot-name">Nama Bot</label>
+              <input class="settings-input" id="setting-bot-name" data-setting-bot-name type="text" maxlength="40" placeholder="Clint XD" required>
+            </div>
+
+            <div class="settings-field">
+              <label class="settings-label" for="setting-owner-name">Nama Owner</label>
+              <input class="settings-input" id="setting-owner-name" data-setting-owner-name type="text" maxlength="40" placeholder="Zhaa" required>
+            </div>
+
+            <div class="settings-field">
+              <label class="settings-label" for="setting-owner-number">Nomor Owner (WhatsApp)</label>
+              <input class="settings-input settings-mono" id="setting-owner-number" data-setting-owner-number type="tel" inputmode="numeric" maxlength="16" placeholder="6281234567890">
+            </div>
+
+            <div class="settings-field">
+              <label class="settings-label" for="setting-tagline">Tagline / Bio Bot</label>
+              <input class="settings-input" id="setting-tagline" data-setting-tagline type="text" maxlength="120" placeholder="Clint XD Platform Jadibot Terbaik.">
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="settings-behavior-title">
+          <div class="dashboard-card-head">
+            <div>
+              <p class="eyebrow">Command &amp; Kontrol</p>
+              <h2 id="settings-behavior-title">Perilaku Bot</h2>
+            </div>
+          </div>
+
+          <div class="settings-fields">
+            <div class="settings-row-split">
+              <div class="settings-field">
+                <label class="settings-label" for="setting-max-commands">Jumlah Command Menu</label>
+                <input class="settings-input settings-mono" id="setting-max-commands" data-setting-max-commands type="number" min="1" max="500" required>
+                <span class="settings-hint">Maksimal <span data-setting-max-total>103</span> command tersedia.</span>
+              </div>
+
+              <div class="settings-field">
+                <label class="settings-label" for="setting-prefix">Prefix Command</label>
+                <select class="settings-input" id="setting-prefix" data-setting-prefix>
+                  <option value=".v">.v (Default)</option>
+                  <option value=".">. (Titik)</option>
+                  <option value="!">! (Seru)</option>
+                  <option value="#"># (Pagar)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-field">
+              <label class="settings-label" for="setting-bot-mode">Mode Akses Bot</label>
+              <select class="settings-input" id="setting-bot-mode" data-setting-mode>
+                <option value="public">Publik (Semua chat &amp; grup)</option>
+                <option value="owner">Khusus Owner (Hanya nomor owner)</option>
+              </select>
+            </div>
+
+            <label class="settings-switch-row" for="setting-autoreply">
+              <div>
+                <span class="settings-switch-title">Auto Reply Command</span>
+                <span class="settings-switch-sub">Aktifkan balasan otomatis saat menerima command WhatsApp.</span>
+              </div>
+              <input class="settings-switch" id="setting-autoreply" data-setting-autoreply type="checkbox" checked>
+            </label>
+
+            <div class="settings-field">
+              <label class="settings-label" for="setting-whitelist">
+                Whitelist Grup <span data-whitelist-lock-badge>(Khusus Paket Plan)</span>
+              </label>
+              <textarea class="settings-input settings-textarea settings-mono" id="setting-whitelist" data-setting-whitelist rows="3" placeholder="120363012345678901@g.us" disabled></textarea>
+              <span class="settings-hint" data-whitelist-hint>Upgrade ke Paket Plan (Rp 5.000/Bulan) untuk mengatur grup mana saja yang diizinkan merespons bot.</span>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-primary btn-sm" type="submit" data-settings-save>
+                <i class="fa-icon fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                Simpan Pengaturan
+              </button>
+              <button class="btn btn-outline btn-sm" type="button" data-settings-reset>
+                <i class="fa-icon fa-solid fa-rotate-left" aria-hidden="true"></i>
+                Reset Default
+              </button>
+            </div>
+
+            <p class="settings-status" data-settings-status role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </form>
+    </section>
 
     <p class="error-footer" style="margin-top: 40px;">&copy; <span data-year>2026</span> Clint XD. <a href="privacy-policy">Privasi</a> <a href="terms-of-service">Ketentuan</a></p>
   </main>
 
+  <nav class="bottom-tab-dock" aria-label="Navigasi dashboard" role="tablist" data-bottom-tabs>
+    <span class="bottom-tab-pill" aria-hidden="true" data-tab-pill></span>
+    <button class="bottom-tab-btn is-active" id="tab-btn-home" type="button" role="tab" aria-selected="true" aria-controls="tab-home" data-tab-target="home">
+      <i class="fa-icon fa-solid fa-house" aria-hidden="true"></i>
+      <span>Home</span>
+    </button>
+    <button class="bottom-tab-btn" id="tab-btn-settings" type="button" role="tab" aria-selected="false" aria-controls="tab-settings" data-tab-target="settings">
+      <i class="fa-icon fa-solid fa-sliders" aria-hidden="true"></i>
+      <span>Settings</span>
+    </button>
+  </nav>
+
   <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/vendor/rough-notation.iife.js" defer></script>
+  <script src="assets/js/brand-notation.js" defer></script>
   <script src="assets/js/supabase-config.generated.js?v=2" defer></script>
   <script src="assets/vendor/supabase.min.js" defer></script>
   <script src="assets/js/dashboard.js" defer></script>

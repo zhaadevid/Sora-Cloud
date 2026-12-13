@@ -243,9 +243,10 @@
                 <h3 class="command-name">${escapeHtml(command.name)}</h3>
                 <span class="status-badge ${meta.className}">${meta.label}</span>
               </div>
-              <span class="command-category">${escapeHtml(command.category)}</span>
+              <div class="command-meta-line">
+                <span class="command-category">${escapeHtml(command.category)}</span>${command.api ? ` · <span class="command-source">${escapeHtml(command.api.gateway ? 'gateway' : command.api.path)}</span>` : ''}
+              </div>
               <p class="command-desc">${escapeHtml(command.description)}</p>
-              ${command.api ? `<span class="command-source">API // ${escapeHtml(command.api.gateway ? 'gateway' : command.api.path)}</span>` : ''}
               <div class="command-usage">
                 <code class="usage-text">${escapeHtml(command.usage)}</code>
                 <button class="copy-btn" type="button" data-copy="${escapeHtml(command.usage)}" aria-label="Salin penggunaan ${escapeHtml(command.name)}">
@@ -395,4 +396,32 @@
   renderFeatures();
   renderCommandChips();
   renderCommands();
+
+  const heroCloudsEl = byId('hero-clouds-bg');
+  let heroCloudsEffect = null;
+  if (heroCloudsEl && window.VANTA?.CLOUDS && window.THREE && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      heroCloudsEffect = window.VANTA.CLOUDS({
+        el: heroCloudsEl,
+        THREE: window.THREE,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.0,
+        minWidth: 200.0,
+        skyColor: 0x68b8d7,
+        cloudColor: 0xadc1de,
+        cloudShadowColor: 0x183550,
+        sunColor: 0xff9919,
+        sunGlareColor: 0xff6633,
+        sunlightColor: 0xff9933,
+        speed: 1.0
+      });
+    } catch {
+      /* fallback gradient remains active */
+    }
+  }
+  window.addEventListener('load', () => heroCloudsEffect?.resize?.());
+  window.addEventListener('resize', () => heroCloudsEffect?.resize?.());
+  window.addEventListener('beforeunload', () => heroCloudsEffect?.destroy?.());
 })();
