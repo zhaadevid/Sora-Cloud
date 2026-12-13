@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#eef2f8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Clint XD">
-  <meta property="og:url" content="https://sora-cloud.vercel.app/docs">
+  <meta property="og:url" content="https://clintxd.soracloud.my.id/docs">
   <meta property="og:title" content="Documentation - Clint XD">
   <meta property="og:description" content="Panduan lengkap Clint XD, WhatsApp multifunction bot.">
-  <link rel="canonical" href="https://sora-cloud.vercel.app/docs">
+  <link rel="canonical" href="https://clintxd.soracloud.my.id/docs">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="assets/css/liquid-glass.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/boot.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
@@ -170,18 +170,17 @@
             <li>Setelah status menjadi <strong>Terhubung</strong>, bot otomatis memproses command yang masuk.</li>
           </ol>
 
-          <h3>Variabel Environment</h3>
-          <p>Konfigurasi environment untuk menjalankan server, Supabase Auth/Database, dan API gateway:</p>
-          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi environment">
+          <h3>Konfigurasi Server</h3>
+          <p>Operator server menyiapkan pengaturan runtime sebelum menjalankan layanan:</p>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi server">
             <table class="doc-table">
               <thead>
-                <tr><th>Variabel</th><th>Keterangan</th></tr>
+                <tr><th>Komponen</th><th>Keterangan</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>PORT</code></td><td>Port HTTP server (otomatis diisi oleh Render, default lokal <code>3000</code>).</td></tr>
-                <tr><td><code>SUPABASE_URL</code></td><td>URL proyek Supabase untuk Auth dan Database.</td></tr>
-                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Anon key publik proyek Supabase.</td></tr>
-                <tr><td><code>SORA_API_KEY</code></td><td>Opsional. API key untuk endpoint gateway yang membutuhkan kunci.</td></tr>
+                <tr><td>Port Server</td><td>Port HTTP layanan (default lokal <code>3000</code>).</td></tr>
+                <tr><td>Autentikasi &amp; Database</td><td>Integrasi proyek autentikasi Google OAuth dan penyimpanan data terisolasi.</td></tr>
+                <tr><td>Kunci Layanan API</td><td>Opsional, dikelola di sisi server untuk endpoint berbayar dan gateway terproteksi.</td></tr>
               </tbody>
             </table>
           </div>
@@ -325,7 +324,7 @@
                 <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
               </button>
               <div class="accordion-panel" id="ts-panel-3" role="region" aria-labelledby="ts-trigger-3" hidden>
-                <p>Atur <code>SORA_API_KEY</code> di environment server dan restart server.</p>
+                <p>Hubungi operator server untuk menambahkan kunci API layanan di pengaturan environment server lalu restart layanan.</p>
               </div>
             </div>
           </div>
@@ -388,10 +387,11 @@
 
           <h3>Endpoint Konektor &amp; Status</h3>
           <ul>
-            <li><code>GET /api/status</code> — Status online bot dan jumlah provider API.</li>
-            <li><code>POST /api/auth/login</code> &amp; <code>GET /api/auth/session</code> — Autentikasi operator dashboard.</li>
-            <li><code>GET /api/wa/status</code>, <code>POST /api/wa/connect</code>, <code>POST /api/wa/pair</code>, <code>POST /api/wa/logout</code> — Kontrol konektor Baileys.</li>
-            <li><code>GET /api/lyrics?song=...</code> — Pencarian metadata dan lirik tersinkron.</li>
+            <li><code>GET /api/status</code> — Status ketersediaan konektor bot.</li>
+            <li><code>GET /api/auth/session</code> — Verifikasi sesi pengguna yang masuk melalui Google OAuth (memerlukan token Bearer).</li>
+            <li><code>GET /api/gateway</code> — Eksekusi endpoint/command memerlukan sesi terautentikasi atau kunci gateway.</li>
+            <li><code>GET /api/wa/status</code>, <code>POST /api/wa/connect</code>, <code>POST /api/wa/pair</code>, <code>POST /api/wa/logout</code> — Kontrol konektor Baileys (memerlukan login pemilik sesi).</li>
+            <li><code>GET /api/lyrics?song=...</code> — Pencarian metadata dan lirik tersinkron dengan pembatasan laju permintaan.</li>
           </ul>
 
           <div class="doc-next">

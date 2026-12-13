@@ -10,13 +10,22 @@
  * dashboard.
  */
 const http = require('node:http');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { proxyApi, providerCount } = require('./lib/gateway');
+const { proxyApi } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
 const cloud = require('./lib/whatsapp-cloud');
 const { searchSong } = require('./lib/lyrics');
-const { getBotSettings, saveBotSettings, resetBotSettings, getBotStats } = require('./lib/bot-settings');
+const {
+  getBotSettings,
+  saveBotSettings,
+  resetBotSettings,
+  getBotStats,
+  getActiveWaOwnerId,
+  setActiveWaOwnerId,
+  clearActiveWaOwnerId
+} = require('./lib/bot-settings');
 const {
   PACKAGES,
   PaymentError,
@@ -26,6 +35,14 @@ const {
   handleBuatQrisWebhook,
   getUserPremiumStatus
 } = require('./lib/payments');
+const {
+  supabaseUrl,
+  supabaseAnonKey,
+  requireAuth,
+  getClientIp,
+  checkRateLimit,
+  securityHeaders
+} = require('./lib/auth');
 
 // Baileys is the default on a persistent Node server.
 // Cloud API is only used when explicitly requested with WA_MODE=cloud.
@@ -49,40 +66,9 @@ if (fs.existsSync(envFile)) {
 }
 
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
-const config = readJson('config/bot.json');
 const features = readJson('data/features.json');
 const commands = readJson('data/commands.json');
 const apiMap = readJson('data/api-map.json');
-const supabaseConfig = readJson('config/supabase.json');
-
-const supabaseUrl = () => process.env.SUPABASE_URL || supabaseConfig.url || '';
-const supabaseAnonKey = () => process.env.SUPABASE_ANON_KEY || supabaseConfig.anonKey || '';
-
-const requireAuth = async (request) => {
-  const header = request.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if (!token) return { ok: false, status: 401, error: 'Login diperlukan.' };
-
-  const url = supabaseUrl();
-  const key = supabaseAnonKey();
-  if (!url || !key) return { ok: false, status: 503, error: 'Konfigurasi Supabase belum tersedia.' };
-
-  try {
-    const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
-      headers: { apikey: key, Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(8000)
-    });
-    if (response.status === 401 || response.status === 403) {
-      return { ok: false, status: 401, error: 'Sesi tidak valid.' };
-    }
-    if (!response.ok) {
-      return { ok: false, status: 503, error: 'Layanan autentikasi sedang sibuk. Coba lagi sebentar.' };
-    }
-    return { ok: true, user: await response.json() };
-  } catch {
-    return { ok: false, status: 502, error: 'Gagal memverifikasi sesi.' };
-  }
-};
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -102,48 +88,99 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
-const baseHeaders = {
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin'
+const LYRICS_CACHE = new Map();
+const LYRICS_CACHE_TTL_MS = 5 * 60 * 1000;
+const LYRICS_CACHE_MAX = 100;
+
+const getCachedLyrics = (key) => {
+  const entry = LYRICS_CACHE.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    LYRICS_CACHE.delete(key);
+    return null;
+  }
+  return entry.value;
 };
 
-const sendJson = (response, statusCode, payload) => {
+const setCachedLyrics = (key, value) => {
+  if (LYRICS_CACHE.size >= LYRICS_CACHE_MAX) {
+    const oldest = LYRICS_CACHE.keys().next().value;
+    if (oldest) LYRICS_CACHE.delete(oldest);
+  }
+  LYRICS_CACHE.set(key, { value, expiresAt: Date.now() + LYRICS_CACHE_TTL_MS });
+};
+
+const hasGatewayKey = (request) => {
+  const configured = String(process.env.SORA_GATEWAY_KEY || '').trim();
+  const supplied = String(request.headers['x-gateway-key'] || '').trim();
+  if (!configured || !supplied) return false;
+  const a = Buffer.from(configured, 'utf8');
+  const b = Buffer.from(supplied, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+const sendJson = (request, response, statusCode, payload, extraHeaders = {}) => {
   response.writeHead(statusCode, {
-    ...baseHeaders,
+    ...securityHeaders(request),
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    ...extraHeaders
   });
   response.end(JSON.stringify(payload, null, 2));
 };
 
-const sendText = (response, statusCode, text) => {
+const sendText = (request, response, statusCode, text, extraHeaders = {}) => {
   response.writeHead(statusCode, {
-    ...baseHeaders,
+    ...securityHeaders(request),
     'Content-Type': 'text/plain; charset=utf-8',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    ...extraHeaders
   });
   response.end(text);
 };
 
-const readRawBody = (request) =>
+const enforceRateLimit = (request, response, scope, limit, windowMs) => {
+  const ip = getClientIp(request);
+  const verdict = checkRateLimit(scope, ip, limit, windowMs);
+  if (verdict.allowed) return true;
+  sendJson(
+    request,
+    response,
+    429,
+    { ok: false, error: 'Terlalu banyak permintaan. Coba lagi sebentar.', retryAfter: verdict.retryAfter },
+    { 'Retry-After': String(verdict.retryAfter) }
+  );
+  return false;
+};
+
+const readRawBody = (request, maxBytes = 1024 * 1024) =>
   new Promise((resolve, reject) => {
     const chunks = [];
-    request.on('data', (chunk) => chunks.push(chunk));
+    let size = 0;
+    request.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(new Error('Body terlalu besar.'));
+        request.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
     request.on('end', () => resolve(Buffer.concat(chunks)));
     request.on('error', reject);
   });
 
-const sendNotFound = (response) => {
+const sendNotFound = (request, response) => {
   let body;
   try {
     body = fs.readFileSync(path.join(root, '404.html'));
   } catch {
     body = Buffer.from(
-      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Clint XD</title></head><body style="font-family:system-ui;background:#eef2f8;color:#0f172a;padding:48px"><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a style="color:#2563eb" href="/">Kembali ke beranda</a></p></body></html>'
+      '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>404 - Clint XD</title></head><body><h1>404</h1><p>Halaman tidak ditemukan.</p><p><a href="/">Kembali ke beranda</a></p></body></html>'
     );
   }
   response.writeHead(404, {
-    ...baseHeaders,
+    ...securityHeaders(request),
     'Content-Type': 'text/html; charset=utf-8',
     'Content-Length': body.length,
     'Cache-Control': 'no-store'
@@ -179,39 +216,39 @@ const handler = (request, response) => {
     url.pathname === '/api/payments/create' ||
     url.pathname === '/api/payments/webhook';
   if (request.method !== 'GET' && request.method !== 'HEAD' && !(postAction && request.method === 'POST')) {
-    response.writeHead(405, { ...baseHeaders, Allow: postAction ? 'GET, HEAD, POST' : 'GET, HEAD' });
+    response.writeHead(405, { ...securityHeaders(request), Allow: postAction ? 'GET, HEAD, POST' : 'GET, HEAD' });
     response.end('Method Not Allowed');
     return;
   }
 
   if (url.pathname === '/healthz') {
     if (request.method === 'HEAD') {
-      response.writeHead(200, { ...baseHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      response.writeHead(200, { ...securityHeaders(request), 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       response.end();
       return;
     }
-    sendJson(response, 200, {
+    sendJson(request, response, 200, {
       ok: true,
-      status: 'healthy',
-      uptime: Math.floor(process.uptime())
+      status: 'healthy'
     });
     return;
   }
 
   if (url.pathname === '/api/auth/config') {
-    sendJson(response, 200, {
+    sendJson(request, response, 200, {
       supabaseEnabled: Boolean(supabaseUrl() && supabaseAnonKey())
     });
     return;
   }
 
   if (url.pathname === '/api/auth/session') {
+    if (!enforceRateLimit(request, response, 'auth-session', 40, 60_000)) return;
     requireAuth(request).then((auth) => {
       if (!auth.ok) {
-        sendJson(response, auth.status, { ok: false, error: auth.error });
+        sendJson(request, response, auth.status, { ok: false, error: auth.error });
         return;
       }
-      sendJson(response, 200, { ok: true, user: auth.user });
+      sendJson(request, response, 200, { ok: true, user: auth.user });
     });
     return;
   }
@@ -229,16 +266,10 @@ const handler = (request, response) => {
           ? `Status konektor: ${waState.label}.`
           : 'Konektor WhatsApp siap dihubungkan melalui dashboard.';
 
-    sendJson(response, 200, {
+    sendJson(request, response, 200, {
       online,
       label,
       detail,
-      version: config.version,
-      source: cloudActive ? 'cloud-api' : 'node-server',
-      api: {
-        configured: Boolean(process.env.SORA_API_KEY || process.env.SORA_API_KEYS),
-        providers: providerCount()
-      },
       checkedAt: new Date().toISOString()
     });
     return;
@@ -246,37 +277,60 @@ const handler = (request, response) => {
 
   if (url.pathname === '/api/gateway') {
     if (request.method !== 'GET') {
-      response.writeHead(405, { ...baseHeaders, Allow: 'GET' });
+      response.writeHead(405, { ...securityHeaders(request), Allow: 'GET' });
       response.end('Method Not Allowed');
       return;
     }
+    if (!enforceRateLimit(request, response, 'gateway', 30, 60_000)) return;
     const query = Object.fromEntries(url.searchParams.entries());
-    proxyApi(query)
-      .then((result) => {
-        response.writeHead(result.status, {
-          ...baseHeaders,
-          'Content-Type': result.contentType,
-          'Cache-Control': result.cacheControl || 'no-store',
-          ...(result.endpointId ? { 'X-API-Endpoint': result.endpointId } : {})
-        });
-        response.end(result.body);
-      })
-      .catch(() => sendJson(response, 500, { ok: false, error: 'Terjadi kesalahan pada proxy API.' }));
+    const isCatalogOnly = query.catalog === '1' && !query.endpoint && !query.cmd;
+
+    const runProxy = () =>
+      proxyApi(query)
+        .then((result) => {
+          response.writeHead(result.status, {
+            ...securityHeaders(request),
+            'Content-Type': result.contentType,
+            'Cache-Control': result.cacheControl || 'no-store',
+            ...(result.endpointId ? { 'X-API-Endpoint': result.endpointId } : {})
+          });
+          response.end(result.body);
+        })
+        .catch(() => sendJson(request, response, 500, { ok: false, error: 'Terjadi kesalahan pada proxy API.' }));
+
+    if (isCatalogOnly || hasGatewayKey(request)) {
+      runProxy();
+      return;
+    }
+
+    requireAuth(request).then((auth) => {
+      if (!auth.ok) {
+        sendJson(request, response, auth.status, { ok: false, error: auth.error });
+        return;
+      }
+      runProxy();
+    });
     return;
   }
 
   if (url.pathname === '/api/vmenu') {
     if (request.method !== 'GET') {
-      response.writeHead(405, { ...baseHeaders, Allow: 'GET' });
+      response.writeHead(405, { ...securityHeaders(request), Allow: 'GET' });
       response.end('Method Not Allowed');
       return;
     }
-    sendJson(response, 200, buildVMenu(getBotSettings()));
+    requireAuth(request).then((auth) => {
+      if (!auth.ok) {
+        sendJson(request, response, auth.status, { ok: false, error: auth.error });
+        return;
+      }
+      sendJson(request, response, 200, buildVMenu(getBotSettings(auth.user.id)));
+    });
     return;
   }
 
   if (url.pathname === '/api/packages') {
-    sendJson(response, 200, {
+    sendJson(request, response, 200, {
       ok: true,
       packages: PACKAGES,
       paymentGatewayConfigured: isBuatQrisConfigured()
@@ -285,26 +339,27 @@ const handler = (request, response) => {
   }
 
   if (url.pathname === '/api/premium/status') {
+    if (!enforceRateLimit(request, response, 'premium-status', 40, 60_000)) return;
     requireAuth(request)
       .then(async (auth) => {
         if (!auth.ok) {
-          sendJson(response, auth.status, { ok: false, error: auth.error });
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
           return;
         }
         const premium = await getUserPremiumStatus(auth.user.id);
-        sendJson(response, 200, {
+        sendJson(request, response, 200, {
           ok: true,
           ...premium,
           paymentGatewayConfigured: isBuatQrisConfigured()
         });
       })
-      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memeriksa status premium.' }));
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memeriksa status premium.' }));
     return;
   }
 
   if (url.pathname === '/api/payments/webhook') {
     if (request.method !== 'POST') {
-      response.writeHead(405, { ...baseHeaders, Allow: 'POST' });
+      response.writeHead(405, { ...securityHeaders(request), Allow: 'POST' });
       response.end('Method Not Allowed');
       return;
     }
@@ -315,35 +370,36 @@ const handler = (request, response) => {
           signature: request.headers['x-buatqris-signature'] || ''
         })
       )
-      .then((result) => sendJson(response, 200, { ok: true, ...result }))
+      .then((result) => sendJson(request, response, 200, { ok: true, ...result }))
       .catch((error) => {
         const statusCode = error instanceof PaymentError ? error.statusCode : 500;
-        sendJson(response, statusCode, { ok: false, error: error.message || 'Gagal memproses webhook BuatQris.' });
+        sendJson(request, response, statusCode, { ok: false, error: error.message || 'Gagal memproses webhook BuatQris.' });
       });
     return;
   }
 
   if (url.pathname === '/api/payments/create') {
     if (request.method !== 'POST') {
-      response.writeHead(405, { ...baseHeaders, Allow: 'POST' });
+      response.writeHead(405, { ...securityHeaders(request), Allow: 'POST' });
       response.end('Method Not Allowed');
       return;
     }
+    if (!enforceRateLimit(request, response, 'payments-create', 20, 60_000)) return;
     requireAuth(request)
       .then(async (auth) => {
         if (!auth.ok) {
-          sendJson(response, auth.status, { ok: false, error: auth.error });
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
           return;
         }
         const proto = String(request.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
         const hostHeader = String(request.headers['x-forwarded-host'] || request.headers.host || '').split(',')[0].trim();
         const originUrl = hostHeader ? `${proto}://${hostHeader}` : '';
         const order = await createPlanOrder({ user: auth.user, originUrl });
-        sendJson(response, 200, { ok: true, order });
+        sendJson(request, response, 200, { ok: true, order });
       })
       .catch((error) => {
         const statusCode = error instanceof PaymentError ? error.statusCode : 500;
-        sendJson(response, statusCode, {
+        sendJson(request, response, statusCode, {
           ok: false,
           configured: error?.configured,
           error: error.message || 'Gagal membuat pembayaran QRIS.'
@@ -353,19 +409,20 @@ const handler = (request, response) => {
   }
 
   if (url.pathname === '/api/payments/status') {
+    if (!enforceRateLimit(request, response, 'payments-status', 40, 60_000)) return;
     requireAuth(request)
       .then(async (auth) => {
         if (!auth.ok) {
-          sendJson(response, auth.status, { ok: false, error: auth.error });
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
           return;
         }
         const orderId = url.searchParams.get('orderId') || '';
         const result = await checkOrderStatus({ orderId, user: auth.user });
-        sendJson(response, 200, { ok: true, ...result });
+        sendJson(request, response, 200, { ok: true, ...result });
       })
       .catch((error) => {
         const statusCode = error instanceof PaymentError ? error.statusCode : 500;
-        sendJson(response, statusCode, {
+        sendJson(request, response, statusCode, {
           ok: false,
           retryAfter: error?.retryAfter,
           error: error.message || 'Gagal memeriksa status pembayaran.'
@@ -375,19 +432,20 @@ const handler = (request, response) => {
   }
 
   if (url.pathname === '/api/bot/settings' || url.pathname === '/api/bot/settings/reset') {
+    if (!enforceRateLimit(request, response, 'bot-settings', 40, 60_000)) return;
     requireAuth(request)
       .then(async (auth) => {
         if (!auth.ok) {
-          sendJson(response, auth.status, { ok: false, error: auth.error });
+          sendJson(request, response, auth.status, { ok: false, error: auth.error });
           return;
         }
         const premium = await getUserPremiumStatus(auth.user.id);
         if (url.pathname === '/api/bot/settings' && request.method === 'GET') {
-          sendJson(response, 200, { ok: true, settings: getBotSettings(), stats: getBotStats(), premium });
+          sendJson(request, response, 200, { ok: true, settings: getBotSettings(auth.user.id), stats: getBotStats(), premium });
           return;
         }
         if (url.pathname === '/api/bot/settings/reset' && request.method === 'POST') {
-          sendJson(response, 200, { ok: true, settings: resetBotSettings(), stats: getBotStats(), premium });
+          sendJson(request, response, 200, { ok: true, settings: resetBotSettings(auth.user.id), stats: getBotStats(), premium });
           return;
         }
         if (url.pathname === '/api/bot/settings' && request.method === 'POST') {
@@ -396,7 +454,7 @@ const handler = (request, response) => {
           try {
             body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
           } catch {
-            sendJson(response, 400, { ok: false, error: 'Body JSON tidak valid.' });
+            sendJson(request, response, 400, { ok: false, error: 'Body JSON tidak valid.' });
             return;
           }
           const wantsWhitelist =
@@ -404,7 +462,7 @@ const handler = (request, response) => {
               ? body.whitelistGroups.length > 0
               : typeof body.whitelistGroups === 'string' && body.whitelistGroups.trim().length > 0;
           if (wantsWhitelist && !premium.isPremium) {
-            sendJson(response, 403, {
+            sendJson(request, response, 403, {
               ok: false,
               error: 'Fitur Whitelist Grup hanya tersedia untuk paket Plan (Premium).'
             });
@@ -413,14 +471,14 @@ const handler = (request, response) => {
           if (!premium.isPremium) {
             delete body.whitelistGroups;
           }
-          const settings = saveBotSettings(body);
-          sendJson(response, 200, { ok: true, settings, stats: getBotStats(), premium });
+          const settings = saveBotSettings(body, auth.user.id);
+          sendJson(request, response, 200, { ok: true, settings, stats: getBotStats(), premium });
           return;
         }
-        response.writeHead(405, { ...baseHeaders, Allow: 'GET, POST' });
+        response.writeHead(405, { ...securityHeaders(request), Allow: 'GET, POST' });
         response.end('Method Not Allowed');
       })
-      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memproses pengaturan bot.' }));
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memproses pengaturan bot.' }));
     return;
   }
 
@@ -428,58 +486,68 @@ const handler = (request, response) => {
     if (request.method === 'GET') {
       const result = cloud.verifyChallenge(Object.fromEntries(url.searchParams));
       if (!result.ok) {
-        sendText(response, 403, 'Verifikasi webhook gagal.');
+        sendText(request, response, 403, 'Verifikasi webhook gagal.');
         return;
       }
-      sendText(response, 200, result.challenge);
+      sendText(request, response, 200, result.challenge);
       return;
     }
 
     readRawBody(request)
       .then(async (raw) => {
         if (!cloud.verifySignature(raw, request.headers['x-hub-signature-256'])) {
-          sendJson(response, 401, { ok: false, error: 'Signature webhook tidak valid.' });
+          sendJson(request, response, 401, { ok: false, error: 'Signature webhook tidak valid.' });
           return;
         }
         let payload;
         try {
           payload = JSON.parse(raw.toString('utf8'));
         } catch {
-          sendJson(response, 400, { ok: false, error: 'Body webhook bukan JSON valid.' });
+          sendJson(request, response, 400, { ok: false, error: 'Body webhook bukan JSON valid.' });
           return;
         }
         const handled = await cloud.processWebhook(payload);
-        sendJson(response, 200, { ok: true, handled: handled.length });
+        sendJson(request, response, 200, { ok: true, handled: handled.length });
       })
-      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memproses webhook.' }));
+      .catch(() => sendJson(request, response, 500, { ok: false, error: 'Gagal memproses webhook.' }));
     return;
   }
 
   if (url.pathname.startsWith('/api/wa/')) {
+    const waLimit = url.pathname === '/api/wa/status' ? 60 : 25;
+    if (!enforceRateLimit(request, response, `wa:${url.pathname}`, waLimit, 60_000)) return;
     requireAuth(request).then(async (auth) => {
       if (!auth.ok) {
-        sendJson(response, auth.status, { ok: false, error: auth.error });
+        sendJson(request, response, auth.status, { ok: false, error: auth.error });
+        return;
+      }
+
+      const activeOwner = getActiveWaOwnerId();
+      if (activeOwner && activeOwner !== auth.user.id) {
+        sendJson(request, response, 403, { ok: false, error: 'Sesi WhatsApp ini sedang dimiliki akun lain.' });
         return;
       }
 
       if (url.pathname === '/api/wa/status') {
         if (request.method !== 'GET') {
-          response.writeHead(405, { ...baseHeaders, Allow: 'GET' });
+          response.writeHead(405, { ...securityHeaders(request), Allow: 'GET' });
           response.end('Method Not Allowed');
           return;
         }
-        sendJson(response, 200, useCloud() ? cloud.getState() : getWhatsapp().getState());
+        sendJson(request, response, 200, useCloud() ? cloud.getState() : getWhatsapp().getState());
         return;
       }
 
       if (request.method !== 'POST') {
-        response.writeHead(405, { ...baseHeaders, Allow: 'POST' });
+        response.writeHead(405, { ...securityHeaders(request), Allow: 'POST' });
         response.end('Method Not Allowed');
         return;
       }
 
       if (url.pathname === '/api/wa/connect') {
+        if (!activeOwner) setActiveWaOwnerId(auth.user.id);
         sendJson(
+          request,
           response,
           200,
           useCloud()
@@ -490,52 +558,66 @@ const handler = (request, response) => {
       }
       if (url.pathname === '/api/wa/pair') {
         if (useCloud()) {
-          sendJson(response, 200, { ...cloud.getState(), detail: 'Cloud API tidak memakai kode pairing.' });
+          sendJson(request, response, 200, { ...cloud.getState(), detail: 'Cloud API tidak memakai kode pairing.' });
           return;
         }
         try {
+          if (!activeOwner) setActiveWaOwnerId(auth.user.id);
           const raw = await readRawBody(request);
           const body = raw.length ? JSON.parse(raw.toString('utf8')) : {};
-          sendJson(response, 200, await getWhatsapp().requestPairing(body.number));
+          sendJson(request, response, 200, await getWhatsapp().requestPairing(body.number));
         } catch {
-          sendJson(response, 400, { ok: false, error: 'Body harus JSON dengan field number.' });
+          sendJson(request, response, 400, { ok: false, error: 'Body harus JSON dengan field number.' });
         }
         return;
       }
       if (url.pathname === '/api/wa/logout') {
-        sendJson(
-          response,
-          200,
-          useCloud()
-            ? { ...cloud.getState(), detail: 'Cloud API tidak menyimpan sesi WhatsApp di server ini, jadi tidak ada yang perlu diputus.' }
-            : await getWhatsapp().logout()
-        );
+        if (useCloud()) {
+          clearActiveWaOwnerId();
+          sendJson(request, response, 200, { ...cloud.getState(), detail: 'Cloud API tidak menyimpan sesi WhatsApp di server ini, jadi tidak ada yang perlu diputus.' });
+          return;
+        }
+        sendJson(request, response, 200, await getWhatsapp().logout());
         return;
       }
-      sendNotFound(response);
-    }).catch(() => sendJson(response, 500, { ok: false, error: 'Terjadi kesalahan pada konektor WhatsApp.' }));
+      sendNotFound(request, response);
+    }).catch(() => sendJson(request, response, 500, { ok: false, error: 'Terjadi kesalahan pada konektor WhatsApp.' }));
     return;
   }
 
   if (url.pathname === '/api/lyrics') {
+    if (!enforceRateLimit(request, response, 'lyrics', 20, 60_000)) return;
     const song = (url.searchParams.get('song') || '').trim();
     if (!song) {
-      sendJson(response, 400, { ok: false, error: 'Parameter song wajib diisi.' });
+      sendJson(request, response, 400, { ok: false, error: 'Parameter song wajib diisi.' });
+      return;
+    }
+    if (song.length > 150) {
+      sendJson(request, response, 400, { ok: false, error: 'Parameter song terlalu panjang (maksimal 150 karakter).' });
+      return;
+    }
+    const cacheKey = song.toLowerCase().replace(/\s+/g, ' ');
+    const cached = getCachedLyrics(cacheKey);
+    if (cached) {
+      sendJson(request, response, 200, cached, { 'Cache-Control': 'public, max-age=300' });
       return;
     }
     searchSong(song)
-      .then((track) => sendJson(response, 200, track))
-      .catch((error) => sendJson(response, 404, { ok: false, error: error.message }));
+      .then((track) => {
+        setCachedLyrics(cacheKey, track);
+        sendJson(request, response, 200, track, { 'Cache-Control': 'public, max-age=300' });
+      })
+      .catch((error) => sendJson(request, response, 404, { ok: false, error: error.message }));
     return;
   }
 
   if (url.pathname === '/api/features') {
-    sendJson(response, 200, { count: features.length, categories: features });
+    sendJson(request, response, 200, { count: features.length, categories: features });
     return;
   }
 
   if (url.pathname === '/api/commands') {
-    sendJson(response, 200, {
+    sendJson(request, response, 200, {
       count: commands.length,
       commands,
       api: {
@@ -550,7 +632,7 @@ const handler = (request, response) => {
   try {
     pathname = decodeURIComponent(url.pathname);
   } catch {
-    sendText(response, 400, 'Permintaan tidak valid.');
+    sendText(request, response, 400, 'Permintaan tidak valid.');
     return;
   }
 
@@ -561,24 +643,24 @@ const handler = (request, response) => {
     if (isPublicPath(candidate)) pathname = candidate;
   }
   if (!isPublicPath(pathname)) {
-    sendNotFound(response);
+    sendNotFound(request, response);
     return;
   }
 
   const filePath = path.resolve(root, `.${pathname}`);
   if (!filePath.startsWith(`${root}${path.sep}`)) {
-    sendText(response, 403, 'Akses ditolak.');
+    sendText(request, response, 403, 'Akses ditolak.');
     return;
   }
 
   fs.stat(filePath, (statError, stat) => {
     if (statError || !stat.isFile()) {
-      sendNotFound(response);
+      sendNotFound(request, response);
       return;
     }
 
     const headers = {
-      ...baseHeaders,
+      ...securityHeaders(request),
       'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
       'Content-Length': stat.size,
       'Cache-Control': 'no-cache'
@@ -592,7 +674,7 @@ const handler = (request, response) => {
 
     const stream = fs.createReadStream(filePath);
     stream.on('error', () => {
-      if (!response.headersSent) sendText(response, 500, 'Gagal membaca berkas.');
+      if (!response.headersSent) sendText(request, response, 500, 'Gagal membaca berkas.');
       else response.destroy();
     });
     stream.pipe(response);

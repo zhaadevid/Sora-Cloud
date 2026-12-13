@@ -1,4 +1,7 @@
 User-agent: *
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
 Allow: /
 
-Sitemap: https://sora-cloud.vercel.app/sitemap.xml
+Sitemap: https://clintxd.soracloud.my.id/sitemap.xml
