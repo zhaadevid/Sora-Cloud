@@ -1257,6 +1257,13 @@ window.ZHAA_DATA = {
       "api": {
         "gateway": true
       }
+    },
+    {
+      "name": ".lirikvid",
+      "category": "Downloader",
+      "description": "Mencari lirik lagu dan membuka pemutar lirik Sora Cloud.",
+      "usage": ".lirikvid <judul lagu>",
+      "status": "local"
     }
   ]
 };

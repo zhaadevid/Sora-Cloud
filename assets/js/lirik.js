@@ -1,0 +1,232 @@
+(() => {
+  'use strict';
+
+  const core = window.SoraLyrics || {};
+  const $ = (selector) => document.querySelector(selector);
+
+  const form = $('[data-lyric-form]');
+  const input = $('[data-lyric-input]');
+  const statusEl = $('[data-lyric-status]');
+  const playerEl = $('[data-lyric-player]');
+  const artEl = $('[data-lyric-art]');
+  const artFallback = $('[data-lyric-art-fallback]');
+  const titleEl = $('[data-lyric-title]');
+  const subEl = $('[data-lyric-sub]');
+  const linesEl = $('[data-lyric-lines]');
+  const playBtn = $('[data-lyric-play]');
+  const barEl = $('[data-lyric-bar]');
+  const progressEl = $('[data-lyric-progress]');
+  const timeEl = $('[data-lyric-time]');
+  const noteEl = $('[data-lyric-note]');
+  const audio = $('[data-lyric-audio]');
+
+  let track = null;
+  let lineEls = [];
+  let active = -1;
+  let raf = 0;
+
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+    const total = Math.floor(seconds);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+  };
+
+  const setStatus = (message, isError = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.classList.toggle('is-error', isError);
+  };
+
+  const setIcon = (name) => {
+    const icon = playBtn?.querySelector('i');
+    if (icon) icon.className = `fa-icon fa-solid fa-${name}`;
+  };
+
+  const scrollToLine = (index) => {
+    const row = lineEls[index]?.row;
+    if (!row || !linesEl) return;
+    const top = row.offsetTop - linesEl.clientHeight / 2 + row.offsetHeight / 2;
+    linesEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
+
+  const updateActive = (time) => {
+    if (!track?.lines?.length) return;
+    const index = core.activeLine(track.lines, time);
+
+    if (index !== active) {
+      if (active >= 0) {
+        lineEls[active]?.row.classList.remove('is-active');
+        if (lineEls[active]) lineEls[active].fill.hidden = true;
+      }
+      active = index;
+      lineEls.forEach((entry, i) => {
+        entry.row.classList.toggle('is-active', i === index);
+        entry.row.classList.toggle('is-past', i < index);
+        if (i !== index) entry.fill.hidden = true;
+      });
+      if (index >= 0) {
+        lineEls[index].fill.hidden = false;
+        scrollToLine(index);
+      }
+    }
+
+    if (index >= 0) {
+      const progress = core.lineProgress(track.lines, index, time);
+      lineEls[index].fill.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
+    }
+  };
+
+  const tick = () => {
+    if (!audio || audio.paused) return;
+    updateActive(audio.currentTime);
+    const duration = Number.isFinite(audio.duration) ? audio.duration : track?.duration || 0;
+    if (progressEl) progressEl.style.width = `${duration ? Math.min(100, (audio.currentTime / duration) * 100) : 0}%`;
+    if (timeEl) timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(duration)}`;
+    raf = window.requestAnimationFrame(tick);
+  };
+
+  const renderLines = (lines) => {
+    linesEl.replaceChildren();
+    lineEls = lines.map((line) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'lyric-line';
+
+      const base = document.createElement('span');
+      base.className = 'lyric-line-base';
+      base.textContent = line.text;
+
+      const fill = document.createElement('span');
+      fill.className = 'lyric-line-fill';
+      fill.setAttribute('aria-hidden', 'true');
+      fill.hidden = true;
+      fill.textContent = line.text;
+
+      row.append(base, fill);
+      row.addEventListener('click', () => {
+        if (!audio?.src) return;
+        audio.currentTime = line.time;
+        updateActive(line.time);
+      });
+
+      linesEl.appendChild(row);
+      return { row, fill };
+    });
+  };
+
+  const renderPlain = (text) => {
+    const lines = String(text || '')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    linesEl.replaceChildren();
+    lineEls = [];
+    for (const line of lines) {
+      const row = document.createElement('p');
+      row.className = 'lyric-line is-plain';
+      row.textContent = line;
+      linesEl.appendChild(row);
+    }
+  };
+
+  const render = (data) => {
+    track = data;
+    playerEl.hidden = false;
+    titleEl.textContent = data.title || 'Tanpa judul';
+    subEl.textContent = [data.artist, data.album].filter(Boolean).join(' · ');
+    document.title = `${data.title} - Lyric Player | SORA CLOUD`;
+
+    if (data.artwork) {
+      artEl.src = data.artwork;
+      artEl.hidden = false;
+      artFallback.hidden = true;
+    } else {
+      artEl.hidden = true;
+      artFallback.hidden = false;
+    }
+
+    active = -1;
+    if (data.lines?.length) renderLines(data.lines);
+    else renderPlain(data.plain || '');
+
+    if (data.audioUrl) {
+      audio.src = data.audioUrl;
+      playBtn.disabled = false;
+      noteEl.textContent = '';
+    } else {
+      audio.removeAttribute('src');
+      playBtn.disabled = true;
+      noteEl.textContent = 'Audio lagu tidak tersedia. Lirik tetap ditampilkan, tanpa sinkronisasi.';
+    }
+
+    if (!data.lines?.length && !data.plain) {
+      noteEl.textContent = data.instrumental ? 'Lagu instrumental, tanpa lirik.' : 'Lirik tidak ditemukan untuk lagu ini.';
+    }
+
+    if (timeEl) timeEl.textContent = `0:00 / ${formatTime(data.duration || 0)}`;
+    if (progressEl) progressEl.style.width = '0%';
+  };
+
+  const search = async (song, updateUrl = false) => {
+    const query = String(song || '').trim();
+    if (!query) return;
+    setStatus('Mencari lagu dan lirik...');
+    playerEl.hidden = true;
+    try {
+      const response = await fetch(`/api/lyrics?song=${encodeURIComponent(query)}`, { headers: { Accept: 'application/json' } });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload?.error || `Permintaan gagal (${response.status}).`);
+      if (updateUrl) history.replaceState(null, '', `?song=${encodeURIComponent(query)}`);
+      setStatus('');
+      render(payload);
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  };
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    search(input.value, true);
+  });
+
+  playBtn?.addEventListener('click', () => {
+    if (!audio?.src) return;
+    if (audio.paused) audio.play().catch(() => setStatus('Audio tidak dapat diputar.', true));
+    else audio.pause();
+  });
+
+  audio?.addEventListener('play', () => {
+    setIcon('pause');
+    playBtn.setAttribute('aria-label', 'Jeda lagu');
+    window.cancelAnimationFrame(raf);
+    tick();
+  });
+
+  audio?.addEventListener('pause', () => {
+    setIcon('play');
+    playBtn.setAttribute('aria-label', 'Putar lagu');
+    window.cancelAnimationFrame(raf);
+  });
+
+  audio?.addEventListener('ended', () => {
+    setIcon('play');
+    window.cancelAnimationFrame(raf);
+  });
+
+  audio?.addEventListener('loadedmetadata', () => {
+    if (timeEl) timeEl.textContent = `0:00 / ${formatTime(audio.duration)}`;
+  });
+
+  barEl?.addEventListener('click', (event) => {
+    if (!audio?.duration) return;
+    const rect = barEl.getBoundingClientRect();
+    audio.currentTime = Math.min(audio.duration, Math.max(0, ((event.clientX - rect.left) / rect.width) * audio.duration));
+    updateActive(audio.currentTime);
+  });
+
+  const initial = new URLSearchParams(window.location.search).get('song');
+  if (initial) {
+    input.value = initial;
+    search(initial);
+  }
+})();

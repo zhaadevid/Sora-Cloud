@@ -29,6 +29,7 @@ Node.js **20 atau lebih baru** dibutuhkan oleh Baileys.
 | `docs.html` | Dokumentasi dengan sidebar dan hash routing. |
 | `login.html` | Login Google (Supabase). |
 | `dashboard.html` | Dashboard pengguna: konektor WhatsApp QR, pratinjau `.vmenu`, status. |
+| `lirik.html` | Pemutar lirik tersinkron dengan teks karaoke dan tema Liquid Glass. |
 | `privacy-policy.html` | Kebijakan Privasi di `/privacy-policy`. |
 | `terms-of-service.html` | Ketentuan Layanan di `/terms-of-service`. |
 | `404.html` | Halaman salah masuk untuk rute yang tidak ada. |
@@ -67,6 +68,7 @@ URL publik:
 │   ├── gateway.js             # Validasi parameter, allowlist, failover multi-provider
 │   ├── whatsapp.js            # Konektor Baileys: QR, sesi, `.vmenu`, `.v<command>`
 │   ├── whatsapp-cloud.js      # Konektor WhatsApp Cloud API: kirim pesan, webhook, signature
+│   ├── lyrics.js              # Pencarian lagu, lirik LRCLIB, audio YT Music, pesan .lirikvid
 │   ├── wa-proxy.js            # Jembatan ke SORA_WA_URL atau status offline yang jelas
 │   ├── command-args.js        # Parser argumen command bersama
 │   ├── vmenu.js               # Generator menu ASCII `.vmenu`
@@ -171,6 +173,12 @@ Webhook menerima pesan teks, memvalidasi signature, lalu menjalankan `.vmenu` at
 ## Command dan VMenu
 
 Semua command memakai prefiks `.v`, misalnya `.vmenu`, `.vbrat`, `.vsticker`. `.vmenu` menampilkan seluruh command dalam kotak box-drawing yang dikelompokkan per kategori. Generator ada di `lib/vmenu.js` dan diuji di `tests/vmenu.test.js`.
+
+## Lyric player (`.lirikvid`)
+
+Command `.lirikvid <judul lagu>` (juga `.vlirikvid`) mencari lagu, mengambil lirik tersinkron dari LRCLIB, dan membalas cuplikan lirik plus tautan ke `lirik.html`.
+
+Halaman `lirik.html` menampilkan artwork, judul, dan daftar lirik. Baris aktif diperbesar dan teksnya terisi mengikuti waktu lagu (efek karaoke) memakai `clip-path`, bukan gradien. Audio diambil dari endpoint YouTube Music gateway bila tersedia; jika tidak, lirik tetap tampil tanpa sinkronisasi. Bilah progres dapat diklik untuk seek, dan setiap baris lirik dapat diklik untuk melompat ke waktunya.
 
 ## Login Google dengan Supabase
 
@@ -290,6 +298,7 @@ npm run build:data
 | `GET /api/commands` | Jumlah command dan ringkasan pemetaan API. |
 | `GET /api/gateway` | Gateway API, katalog, atau pemanggilan command/endpoint. |
 | `GET /api/vmenu` | Teks menu ASCII dan jumlah command. |
+| `GET /api/lyrics?song=` | Metadata lagu, lirik tersinkron, artwork, dan audio bila tersedia. |
 | `GET /api/wa/status` | Status konektor WhatsApp, QR, dan pengguna. |
 | `POST /api/wa/connect` | Memulai koneksi dan pembuatan QR. |
 | `POST /api/wa/pair` | Minta kode pairing untuk nomor WhatsApp. |

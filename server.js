@@ -15,6 +15,7 @@ const path = require('node:path');
 const { proxyApi, providerCount } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
 const cloud = require('./lib/whatsapp-cloud');
+const { searchSong } = require('./lib/lyrics');
 
 // Baileys is the default on a persistent Node server (Pterodactyl/VPS).
 // Cloud API is only used when explicitly requested with WA_MODE=cloud.
@@ -143,6 +144,7 @@ const isPublicPath = (pathname) =>
   pathname === '/404.html' ||
   pathname === '/privacy-policy.html' ||
   pathname === '/terms-of-service.html' ||
+  pathname === '/lirik.html' ||
   pathname === '/robots.txt' ||
   pathname === '/sitemap.xml' ||
   pathname === '/favicon.ico' ||
@@ -300,6 +302,18 @@ const handler = (request, response) => {
       }
       sendNotFound(response);
     }).catch(() => sendJson(response, 500, { ok: false, error: 'Terjadi kesalahan pada konektor WhatsApp.' }));
+    return;
+  }
+
+  if (url.pathname === '/api/lyrics') {
+    const song = (url.searchParams.get('song') || '').trim();
+    if (!song) {
+      sendJson(response, 400, { ok: false, error: 'Parameter song wajib diisi.' });
+      return;
+    }
+    searchSong(song)
+      .then((track) => sendJson(response, 200, track))
+      .catch((error) => sendJson(response, 404, { ok: false, error: error.message }));
     return;
   }
 

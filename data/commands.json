@@ -698,5 +698,12 @@
     "description": "Memanggil endpoint API secara langsung dengan parameter.",
     "usage": ".api <endpoint-id> [param=nilai...]",
     "status": "planned"
+  },
+  {
+    "name": ".lirikvid",
+    "category": "Downloader",
+    "description": "Mencari lirik lagu dan membuka pemutar lirik Sora Cloud.",
+    "usage": ".lirikvid <judul lagu>",
+    "status": "planned"
   }
 ]

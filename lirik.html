@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyric Player - SORA CLOUD</title>
+  <meta name="description" content="Pemutar lirik Sora Cloud: cari lagu, lihat lirik tersinkron dengan teks utama yang terisi seperti karaoke, dan tema Liquid Glass.">
+  <meta name="theme-color" content="#f6f0e5">
+  <link rel="canonical" href="https://sora-cloud.vercel.app/lirik.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+</head>
+<body class="lirik-page">
+  <main class="lirik-shell">
+    <header class="lirik-topbar">
+      <a class="brand" href="index.html" aria-label="Sora Cloud - Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+        </svg>
+        <span class="brand-word">Sora Cloud</span>
+      </a>
+      <a class="btn btn-outline btn-sm" href="index.html">
+        <i class="fa-icon fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Beranda
+      </a>
+    </header>
+
+    <section class="lirik-search" aria-labelledby="lirik-search-title">
+      <p class="eyebrow">Musik <span class="eyebrow-code">LYRIC PLAYER</span></p>
+      <h1 class="lirik-heading" id="lirik-search-title">Lirik yang mengalir.</h1>
+      <p class="lirik-lead">Cari judul lagu. Teks utama akan terisi mengikuti lagu, dengan bilah progres di dalam teks seperti pemutar musik modern.</p>
+      <form class="lirik-form" data-lyric-form role="search">
+        <label class="sr-only" for="lirik-input">Judul lagu</label>
+        <input class="lirik-input" id="lirik-input" data-lyric-input type="search" placeholder="Judul lagu atau penyanyi..." autocomplete="off">
+        <button class="btn btn-primary" type="submit">
+          <i class="fa-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          Cari
+        </button>
+      </form>
+      <p class="lirik-status" data-lyric-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lirik-card" data-lyric-player aria-labelledby="lirik-title" hidden>
+      <div class="lirik-head">
+        <img class="lirik-art" data-lyric-art alt="" width="72" height="72" hidden>
+        <div class="lirik-art-fallback" data-lyric-art-fallback aria-hidden="true"><i class="fa-icon fa-solid fa-music"></i></div>
+        <div class="lirik-meta">
+          <h2 class="lirik-title" id="lirik-title" data-lyric-title></h2>
+          <p class="lirik-sub" data-lyric-sub></p>
+        </div>
+      </div>
+
+      <div class="lirik-lines" data-lyric-lines aria-label="Lirik lagu"></div>
+
+      <div class="lirik-controls">
+        <button class="lirik-play" type="button" data-lyric-play aria-label="Putar lagu" disabled>
+          <i class="fa-icon fa-solid fa-play" aria-hidden="true"></i>
+        </button>
+        <div class="lirik-bar" data-lyric-bar role="presentation">
+          <span data-lyric-progress></span>
+        </div>
+        <span class="lirik-time" data-lyric-time>0:00 / 0:00</span>
+      </div>
+      <p class="lirik-note" data-lyric-note></p>
+      <audio data-lyric-audio preload="metadata"></audio>
+    </section>
+
+    <footer class="legal-footer">
+      <a href="privacy-policy">Kebijakan Privasi</a>
+      <a href="terms-of-service">Ketentuan Layanan</a>
+      <a href="docs.html">Dokumentasi</a>
+      <span>&copy; <span data-year>2026</span> Sora Cloud</span>
+    </footer>
+  </main>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/lyrics-core.js" defer></script>
+  <script src="assets/js/lirik.js" defer></script>
+</body>
+</html>

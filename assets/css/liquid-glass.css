@@ -1899,6 +1899,272 @@ h4 {
   text-align: center;
 }
 
+/* Lyric player ------------------------------------------------------------ */
+.lirik-page {
+  min-height: 100vh;
+}
+
+.lirik-shell {
+  width: min(calc(100% - 32px), 880px);
+  margin-inline: auto;
+  padding-block: 28px 56px;
+}
+
+.lirik-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.lirik-heading {
+  margin: 8px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.lirik-lead {
+  max-width: 60ch;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lirik-form {
+  display: flex;
+  gap: 8px;
+}
+
+.lirik-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.lirik-input:focus {
+  border-color: var(--accent-line);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lirik-status {
+  min-height: 1.2em;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lirik-status.is-error {
+  color: var(--accent-text);
+}
+
+.lirik-card {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+}
+
+.lirik-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lirik-art,
+.lirik-art-fallback {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 18px;
+}
+
+.lirik-art {
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.lirik-art-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 24px;
+}
+
+.lirik-art-fallback[hidden],
+.lirik-art[hidden] {
+  display: none;
+}
+
+.lirik-meta {
+  min-width: 0;
+}
+
+.lirik-title {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lirik-sub {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lirik-lines {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 20px 0;
+  padding: 6px 2px;
+  scrollbar-width: thin;
+}
+
+.lyric-line {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s, font-size 0.25s, background-color 0.25s;
+}
+
+.lyric-line:hover {
+  background: rgba(184, 92, 62, 0.06);
+}
+
+.lyric-line.is-past {
+  color: var(--muted-strong);
+  font-size: 12px;
+}
+
+.lyric-line.is-active {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.lyric-line:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lyric-line.is-plain {
+  cursor: default;
+}
+
+.lyric-line-fill {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  color: #6f2f1d;
+  clip-path: inset(0 100% 0 0);
+  font: inherit;
+  line-height: inherit;
+  pointer-events: none;
+}
+
+.lirik-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.lirik-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.lirik-play:hover:not(:disabled) {
+  background: var(--accent-bright);
+  transform: scale(1.04);
+}
+
+.lirik-play:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lirik-bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
+}
+
+.lirik-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+.lirik-time {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.lirik-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lirik-note:empty {
+  display: none;
+}
+
 /* Legal pages ------------------------------------------------------------- */
 .legal-page {
   min-height: 100vh;
