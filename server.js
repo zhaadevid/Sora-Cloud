@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { proxyApi, providerCount } = require('./lib/gateway');
 const { buildVMenu } = require('./lib/vmenu');
+const cloud = require('./lib/whatsapp-cloud');
 // Lazy-loaded so static/API-only deployments never pull in the Baileys stack.
 let whatsapp;
 const getWhatsapp = () => (whatsapp ??= require('./lib/whatsapp'));
@@ -102,6 +103,14 @@ const sendText = (response, statusCode, text) => {
   response.end(text);
 };
 
+const readRawBody = (request) =>
+  new Promise((resolve, reject) => {
+    const chunks = [];
+    request.on('data', (chunk) => chunks.push(chunk));
+    request.on('end', () => resolve(Buffer.concat(chunks)));
+    request.on('error', reject);
+  });
+
 const sendNotFound = (response) => {
   let body;
   try {
@@ -137,7 +146,10 @@ const isPublicPath = (pathname) =>
 const handler = (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
-  const waAction = url.pathname === '/api/wa/connect' || url.pathname === '/api/wa/logout';
+  const waAction =
+    url.pathname === '/api/wa/connect' ||
+    url.pathname === '/api/wa/logout' ||
+    url.pathname === '/api/wa/webhook';
   if (request.method !== 'GET' && request.method !== 'HEAD' && !(waAction && request.method === 'POST')) {
     response.writeHead(405, { ...baseHeaders, Allow: waAction ? 'GET, HEAD, POST' : 'GET, HEAD' });
     response.end('Method Not Allowed');
@@ -191,6 +203,37 @@ const handler = (request, response) => {
     return;
   }
 
+  if (url.pathname === '/api/wa/webhook') {
+    if (request.method === 'GET') {
+      const result = cloud.verifyChallenge(Object.fromEntries(url.searchParams));
+      if (!result.ok) {
+        sendText(response, 403, 'Verifikasi webhook gagal.');
+        return;
+      }
+      sendText(response, 200, result.challenge);
+      return;
+    }
+
+    readRawBody(request)
+      .then(async (raw) => {
+        if (!cloud.verifySignature(raw, request.headers['x-hub-signature-256'])) {
+          sendJson(response, 401, { ok: false, error: 'Signature webhook tidak valid.' });
+          return;
+        }
+        let payload;
+        try {
+          payload = JSON.parse(raw.toString('utf8'));
+        } catch {
+          sendJson(response, 400, { ok: false, error: 'Body webhook bukan JSON valid.' });
+          return;
+        }
+        const handled = await cloud.processWebhook(payload);
+        sendJson(response, 200, { ok: true, handled: handled.length });
+      })
+      .catch(() => sendJson(response, 500, { ok: false, error: 'Gagal memproses webhook.' }));
+    return;
+  }
+
   if (url.pathname.startsWith('/api/wa/')) {
     requireAuth(request).then(async (auth) => {
       if (!auth.ok) {
@@ -204,7 +247,7 @@ const handler = (request, response) => {
           response.end('Method Not Allowed');
           return;
         }
-        sendJson(response, 200, getWhatsapp().getState());
+        sendJson(response, 200, cloud.isConfigured() ? cloud.getState() : getWhatsapp().getState());
         return;
       }
 
@@ -215,11 +258,23 @@ const handler = (request, response) => {
       }
 
       if (url.pathname === '/api/wa/connect') {
-        sendJson(response, 200, await getWhatsapp().start());
+        sendJson(
+          response,
+          200,
+          cloud.isConfigured()
+            ? { ...cloud.getState(), detail: 'Cloud API tidak memakai QR. Nomor dikelola di dashboard penyedia dan pesan masuk lewat webhook.' }
+            : await getWhatsapp().start()
+        );
         return;
       }
       if (url.pathname === '/api/wa/logout') {
-        sendJson(response, 200, await getWhatsapp().logout());
+        sendJson(
+          response,
+          200,
+          cloud.isConfigured()
+            ? { ...cloud.getState(), detail: 'Cloud API tidak menyimpan sesi WhatsApp di server ini, jadi tidak ada yang perlu diputus.' }
+            : await getWhatsapp().logout()
+        );
         return;
       }
       sendNotFound(response);

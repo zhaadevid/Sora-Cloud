@@ -1678,7 +1678,7 @@ h4 {
 .wa-status.is-connected {
   border-color: rgba(79, 122, 92, 0.3);
   background-color: rgba(79, 122, 92, 0.08);
-  color: var(--success);
+  color: #3d6249;
 }
 
 .wa-status.is-pending {

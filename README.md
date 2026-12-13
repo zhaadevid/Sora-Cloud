@@ -66,7 +66,9 @@ URL publik:
 ├── lib/
 │   ├── gateway.js             # Validasi parameter, allowlist, failover multi-provider
 │   ├── whatsapp.js            # Konektor Baileys: QR, sesi, `.vmenu`, `.v<command>`
+│   ├── whatsapp-cloud.js      # Konektor WhatsApp Cloud API: kirim pesan, webhook, signature
 │   ├── wa-proxy.js            # Jembatan ke SORA_WA_URL atau status offline yang jelas
+│   ├── command-args.js        # Parser argumen command bersama
 │   ├── vmenu.js               # Generator menu ASCII `.vmenu`
 │   └── ai-reaction.js         # Reaksi jam saat AI memproses, centang setelah selesai
 ├── config/
@@ -142,6 +144,26 @@ Di Vercel, endpoint `/api/wa/*` tetap tersedia tetapi hanya sebagai jembatan:
 
 - Tanpa `SORA_WA_URL`, dashboard menampilkan status "Konektor offline" dengan penjelasan (bukan 404).
 - Dengan `SORA_WA_URL` diisi alamat server Node konektor, permintaan (termasuk bearer token Supabase) diteruskan ke server itu, sehingga QR tetap bisa dipakai dari situs yang di-host Vercel.
+
+## WhatsApp Cloud API (opsional)
+
+Sebagai alternatif Baileys, proyek mendukung WhatsApp Cloud API resmi (Meta). Cocok untuk hosting serverless karena tidak butuh socket persisten.
+
+| Variabel | Keterangan |
+| --- | --- |
+| `WA_API_KEY` | API key penyedia Cloud API. |
+| `WA_PHONE_NUMBER_ID` | ID nomor WhatsApp Business yang terhubung. |
+| `WA_VERIFY_TOKEN` | Token verifikasi webhook (bebas kamu tentukan, harus sama dengan yang diisi di dashboard penyedia). |
+| `WA_WEBHOOK_SECRET` | Secret untuk memvalidasi `X-Hub-Signature-256`. |
+| `WA_API_BASE` | Opsional. Base URL Cloud API. |
+
+Jika `WA_API_KEY` dan `WA_PHONE_NUMBER_ID` terisi, konektor Cloud API otomatis dipakai dan dashboard menampilkan mode Cloud API (tanpa QR). URL webhook yang didaftarkan di penyedia:
+
+```text
+https://domain-anda/api/wa/webhook
+```
+
+Webhook menerima pesan teks, memvalidasi signature, lalu menjalankan `.vmenu` atau `.v<command>` seperti konektor Baileys. Baileys tetap dipakai untuk pengembangan lokal bila variabel Cloud API kosong.
 
 ## Command dan VMenu
 
@@ -235,6 +257,7 @@ npm run build:data
 | `GET /api/wa/status` | Status konektor WhatsApp, QR, dan pengguna. |
 | `POST /api/wa/connect` | Memulai koneksi dan pembuatan QR. |
 | `POST /api/wa/logout` | Logout dan hapus sesi. |
+| `GET|POST /api/wa/webhook` | Verifikasi dan penerimaan webhook WhatsApp Cloud API. |
 
 Route `/api/wa/*` memerlukan bearer token Supabase. Di Vercel route ini menjadi jembatan ke `SORA_WA_URL`; tanpa variabel itu status konektor dilaporkan offline.
 

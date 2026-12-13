@@ -26,6 +26,7 @@
   const updatedEl = $('[data-wa-updated]');
   const errorEl = $('[data-wa-error]');
   const noticeEl = $('[data-wa-notice]');
+  const noticeTitleEl = $('[data-wa-notice-title]');
   const noticeTextEl = $('[data-wa-notice-text]');
   const connectBtn = $('[data-wa-connect]');
   const logoutBtn = $('[data-wa-logout]');
@@ -89,22 +90,45 @@
 
   const renderWa = (state) => {
     const status = state.status || 'unknown';
+    const mode = state.mode || 'baileys';
+    const isCloud = mode === 'cloud';
     const available = state.available !== false && status !== 'unavailable';
     if (statusEl) {
       statusEl.textContent = state.label || status;
-      statusEl.classList.toggle('is-connected', status === 'connected');
+      statusEl.classList.toggle('is-connected', status === 'connected' || status === 'configured');
       statusEl.classList.toggle('is-pending', status === 'qr' || status === 'connecting');
       statusEl.classList.toggle('is-offline', !available || status === 'disconnected');
     }
     if (noticeEl) {
-      noticeEl.hidden = available;
+      noticeEl.hidden = available && !isCloud;
+      if (noticeTitleEl) {
+        noticeTitleEl.textContent = isCloud
+          ? 'WhatsApp Cloud API'
+          : 'Konektor belum tersedia';
+      }
       if (noticeTextEl) noticeTextEl.textContent = state.detail || 'Konektor WhatsApp tidak tersedia di halaman ini.';
     }
-    if (connectBtn) connectBtn.disabled = !available;
-    if (logoutBtn) logoutBtn.disabled = !available;
+    if (connectBtn) {
+      connectBtn.disabled = !available || isCloud;
+      connectBtn.hidden = isCloud;
+    }
+    if (logoutBtn) {
+      logoutBtn.disabled = !available || isCloud;
+      logoutBtn.hidden = isCloud;
+    }
     if (qrEl) {
       qrEl.replaceChildren();
-      if (state.connected) {
+      if (isCloud) {
+        const wrap = document.createElement('div');
+        wrap.className = 'wa-placeholder';
+        const icon = document.createElement('i');
+        icon.className = 'fa-icon fa-solid fa-cloud';
+        icon.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.textContent = 'Cloud API aktif. Pesan masuk diterima lewat webhook, tanpa QR.';
+        wrap.append(icon, text);
+        qrEl.appendChild(wrap);
+      } else if (state.connected) {
         const wrap = document.createElement('div');
         wrap.className = 'wa-placeholder';
         const icon = document.createElement('i');
@@ -132,7 +156,7 @@
       }
     }
     if (userEl) userEl.textContent = formatUser(state.user);
-    if (modeEl) modeEl.textContent = available ? 'Server Node' : 'Offline';
+    if (modeEl) modeEl.textContent = !available ? 'Offline' : isCloud ? 'Cloud API' : 'Server Node';
     if (updatedEl) updatedEl.textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString('id-ID') : '-';
   };
 
