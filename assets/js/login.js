@@ -9,11 +9,67 @@
   const statusEl = document.querySelector('[data-login-status]');
 
   let supabaseClient = null;
+  let redirecting = false;
 
   const setStatus = (message, isError = false) => {
     if (!statusEl) return;
     statusEl.textContent = message || '';
     statusEl.classList.toggle('is-error', Boolean(isError));
+  };
+
+  const getNextTarget = () => {
+    let nextTarget = '/dashboard';
+    try {
+      if (sessionStorage.getItem('clint_after_login') === 'plan') {
+        sessionStorage.removeItem('clint_after_login');
+        nextTarget = '/?paket=plan';
+      }
+    } catch {
+      /* ignore storage errors */
+    }
+    return nextTarget;
+  };
+
+  const redirectToApp = () => {
+    if (redirecting) return;
+    redirecting = true;
+    window.location.replace(getNextTarget());
+  };
+
+  const readAuthErrorFromUrl = () => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    return (
+      searchParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      searchParams.get('error') ||
+      hashParams.get('error') ||
+      ''
+    );
+  };
+
+  const validateAndRedirect = async (session) => {
+    if (!session?.access_token || !supabaseClient || redirecting) return false;
+    let activeSession = session;
+
+    const expiresAtMs = Number(activeSession.expires_at || 0) * 1000;
+    if (expiresAtMs && expiresAtMs < Date.now() + 60000) {
+      const { data: refreshed, error: refreshError } = await supabaseClient.auth.refreshSession();
+      if (refreshError || !refreshed?.session?.access_token) {
+        await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+        return false;
+      }
+      activeSession = refreshed.session;
+    }
+
+    const { data: userData, error: userError } = await supabaseClient.auth.getUser(activeSession.access_token);
+    if (userError || !userData?.user) {
+      await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+      return false;
+    }
+
+    redirectToApp();
+    return true;
   };
 
   const init = async () => {
@@ -29,23 +85,33 @@
       return;
     }
 
+    const urlError = readAuthErrorFromUrl();
+    if (urlError) {
+      setStatus(`Login gagal: ${urlError}`, true);
+    }
+
     supabaseClient = createClient(config.url, config.anonKey, {
       auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
     });
 
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session) {
+        validateAndRedirect(session).catch(() => {});
+      }
+    });
+
     try {
+      const code = new URLSearchParams(window.location.search).get('code');
       const { data } = await supabaseClient.auth.getSession();
       if (data?.session) {
-        let nextTarget = 'dashboard';
-        try {
-          if (sessionStorage.getItem('clint_after_login') === 'plan') {
-            sessionStorage.removeItem('clint_after_login');
-            nextTarget = 'index?paket=plan';
-          }
-        } catch {
-          /* ignore storage errors */
+        const ok = await validateAndRedirect(data.session);
+        if (ok) return;
+      } else if (code) {
+        const { data: exchanged, error: exchangeError } = await supabaseClient.auth.exchangeCodeForSession(code);
+        if (!exchangeError && exchanged?.session) {
+          await validateAndRedirect(exchanged.session);
+          return;
         }
-        window.location.replace(nextTarget);
       }
     } catch {
       /* wait for user action */
@@ -57,17 +123,39 @@
     googleButton.disabled = true;
     setStatus('Mengalihkan ke Google...');
     try {
-      const redirectTo = new URL('dashboard', window.location.href).href;
-      const { error } = await supabaseClient.auth.signInWithOAuth({
+      const redirectTo = new URL('/dashboard', window.location.origin).href;
+      const inIframe = window.self !== window.top;
+      const { data, error } = await supabaseClient.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo,
+          skipBrowserRedirect: inIframe,
           queryParams: { prompt: 'select_account' }
         }
       });
       if (error) {
         setStatus(`Gagal memulai login Google: ${error.message}`, true);
         googleButton.disabled = false;
+        return;
+      }
+      if (inIframe && data?.url) {
+        try {
+          window.top.location.href = data.url;
+          return;
+        } catch {
+          statusEl.replaceChildren();
+          statusEl.classList.remove('is-error');
+          const msg = document.createTextNode('Klik tautan berikut untuk melanjutkan login Google di tab baru: ');
+          const link = document.createElement('a');
+          link.href = data.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Lanjutkan ke Google';
+          link.style.textDecoration = 'underline';
+          link.style.fontWeight = '600';
+          statusEl.append(msg, link);
+          googleButton.disabled = false;
+        }
       }
     } catch (error) {
       setStatus(error?.message || 'Gagal memulai login Google.', true);

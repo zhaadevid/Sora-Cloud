@@ -73,8 +73,17 @@
   let waDelay = 3000;
   let shownPairing = { code: '', at: 0 };
 
-  const redirectLogin = () => {
-    window.location.replace('login');
+  let isRedirecting = false;
+  let refreshPromise = null;
+
+  const redirectLogin = async (clearLocal = false) => {
+    if (isRedirecting) return;
+    isRedirecting = true;
+    window.clearTimeout(waTimer);
+    if (clearLocal && supabaseClient) {
+      await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+    }
+    window.location.replace('/login');
   };
 
   /* Bottom Tab Liquid Glass ------------------------------------------------- */
@@ -284,12 +293,41 @@
     }
   };
 
+  const refreshSessionOnce = async () => {
+    if (!supabaseClient) return '';
+    if (!refreshPromise) {
+      refreshPromise = (async () => {
+        try {
+          const { data, error } = await supabaseClient.auth.refreshSession();
+          if (error || !data?.session?.access_token) return '';
+          authToken = data.session.access_token;
+          return authToken;
+        } catch {
+          return '';
+        } finally {
+          refreshPromise = null;
+        }
+      })();
+    }
+    return refreshPromise;
+  };
+
   const api = async (path, options = {}) => {
-    const headers = { ...(options.headers || {}) };
-    if (authToken) headers.Authorization = `Bearer ${authToken}`;
-    const response = await fetch(path, { ...options, headers });
+    const makeHeaders = (token) => {
+      const headers = { ...(options.headers || {}) };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return headers;
+    };
+
+    let response = await fetch(path, { ...options, headers: makeHeaders(authToken) });
     if (response.status === 401) {
-      redirectLogin();
+      const nextToken = await refreshSessionOnce();
+      if (nextToken) {
+        response = await fetch(path, { ...options, headers: makeHeaders(nextToken) });
+      }
+    }
+    if (response.status === 401) {
+      await redirectLogin(true);
       throw new Error('Sesi berakhir. Silakan login ulang.');
     }
     const type = response.headers.get('content-type') || '';
@@ -596,21 +634,84 @@
       auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
     });
 
-    let sessionData = null;
-    for (let attempt = 0; attempt < 15; attempt++) {
-      const { data } = await supabaseClient.auth.getSession();
-      if (data?.session) {
-        sessionData = data.session;
-        break;
-      }
-      await new Promise((r) => setTimeout(r, 200));
-    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const hasAuthHash = /access_token=|refresh_token=|error=/.test(window.location.hash || '');
+
+    let sessionData = await new Promise((resolve) => {
+      let settled = false;
+      const done = (session) => {
+        if (settled) return;
+        settled = true;
+        subscription?.unsubscribe();
+        resolve(session || null);
+      };
+
+      const {
+        data: { subscription }
+      } = supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (session && (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) {
+          done(session);
+        }
+      });
+
+      const poll = async () => {
+        const maxAttempts = code || hasAuthHash ? 25 : 10;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          if (settled) return;
+          const { data } = await supabaseClient.auth.getSession();
+          if (data?.session) {
+            done(data.session);
+            return;
+          }
+          if (attempt === 0 && code) {
+            const { data: exchanged } = await supabaseClient.auth.exchangeCodeForSession(code).catch(() => ({ data: null }));
+            if (exchanged?.session) {
+              done(exchanged.session);
+              return;
+            }
+          }
+          await new Promise((r) => setTimeout(r, 150));
+        }
+        done(null);
+      };
+
+      poll().catch(() => done(null));
+    });
 
     if (!sessionData) return null;
 
+    const expiresAtMs = Number(sessionData.expires_at || 0) * 1000;
+    if (expiresAtMs && expiresAtMs < Date.now() + 60000) {
+      const { data: refreshed, error: refreshError } = await supabaseClient.auth.refreshSession();
+      if (refreshError || !refreshed?.session?.access_token) {
+        await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+        return null;
+      }
+      sessionData = refreshed.session;
+    }
+
+    const { data: verifiedUser, error: userError } = await supabaseClient.auth.getUser(sessionData.access_token);
+    if (userError || !verifiedUser?.user) {
+      const { data: refreshed } = await supabaseClient.auth.refreshSession();
+      if (!refreshed?.session?.access_token) {
+        await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+        return null;
+      }
+      sessionData = refreshed.session;
+    }
+
+    if (code || hasAuthHash) {
+      const cleanHash = window.location.hash === '#settings' ? '#settings' : '#home';
+      history.replaceState(null, '', `${window.location.pathname}${cleanHash}`);
+    }
+
     authToken = sessionData.access_token;
     supabaseClient.auth.onAuthStateChange((event, nextSession) => {
-      if (event === 'SIGNED_OUT') redirectLogin();
+      if (event === 'SIGNED_OUT') {
+        redirectLogin(false);
+        return;
+      }
       if (nextSession?.access_token) authToken = nextSession.access_token;
     });
     return sessionData.user;
@@ -618,23 +719,24 @@
 
   const init = async () => {
     if (window.location.protocol === 'file:') {
-      redirectLogin();
+      redirectLogin(false);
       return;
     }
 
-    initBottomTabs();
     initProfileDropdown();
 
     const user = await resolveAuth();
     if (!user) {
-      redirectLogin();
+      await redirectLogin(true);
       return;
     }
+
+    initBottomTabs();
 
     try {
       if (sessionStorage.getItem('clint_after_login') === 'plan') {
         sessionStorage.removeItem('clint_after_login');
-        window.location.replace('index?paket=plan');
+        window.location.replace('/?paket=plan');
         return;
       }
     } catch {
@@ -658,7 +760,7 @@
     if (supabaseClient) {
       await supabaseClient.auth.signOut().catch(() => {});
     }
-    window.location.replace('login');
+    window.location.replace('/login');
   });
 
   connectBtn?.addEventListener('click', async () => {
@@ -737,5 +839,8 @@
 
   window.addEventListener('beforeunload', () => window.clearTimeout(waTimer));
 
-  init().catch(() => redirectLogin());
+  init().catch((error) => {
+    console.error('[Clint XD Dashboard]', error);
+    setWaError('Gagal memuat dashboard. Silakan muat ulang halaman.');
+  });
 })();

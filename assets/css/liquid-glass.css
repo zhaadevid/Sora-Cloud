@@ -71,6 +71,8 @@ html {
 
 body {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
   overflow-x: clip;
   background-color: var(--bg);
@@ -86,6 +88,10 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body > main {
+  flex: 1 0 auto;
 }
 
 img,
@@ -1466,6 +1472,7 @@ code {
 /* 12. Footer --------------------------------------------------------------- */
 .site-footer {
   position: relative;
+  margin-top: auto;
   overflow: clip;
   padding: 58px 0 28px;
   border-top: 1px solid var(--border);
@@ -2011,9 +2018,18 @@ code {
   letter-spacing: 0.1em;
 }
 
+.error-shell .brand {
+  margin-top: auto;
+}
+
 .error-footer {
   color: var(--muted);
   font-size: 12px;
+}
+
+.error-shell .error-footer {
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .error-footer a {
@@ -2027,13 +2043,30 @@ code {
 
 .auth-shell,
 .dashboard-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: min(100% - 32px, 1120px);
+  min-height: 100svh;
   margin-inline: auto;
-  padding-block: 32px 64px;
+  padding-block: 32px 32px;
 }
 
 .dashboard-shell {
-  padding-bottom: 120px;
+  padding-bottom: 112px;
+}
+
+.auth-shell .error-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.dashboard-shell .error-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
 
 .auth-topbar,
@@ -2042,12 +2075,12 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: clamp(28px, 5vw, 48px);
+  margin-bottom: clamp(12px, 3vw, 24px);
 }
 
 .auth-center {
   width: min(100%, 460px);
-  margin-inline: auto;
+  margin: auto;
 }
 
 .auth-card,
@@ -2825,9 +2858,13 @@ code {
 
 /* Lyric player ------------------------------------------------------------ */
 .lirik-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: min(calc(100% - 32px), 880px);
+  min-height: 100svh;
   margin-inline: auto;
-  padding-block: 28px 56px;
+  padding-block: 28px 32px;
 }
 
 .lirik-topbar,
@@ -2837,7 +2874,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 8px;
 }
 
 .lirik-heading {
@@ -2888,13 +2925,14 @@ code {
 }
 
 .lirik-card {
-  margin-top: 18px;
+  position: relative;
+  overflow: hidden;
   padding: clamp(20px, 3vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius);
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(15, 23, 42, 0.86);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 26px 50px -28px rgba(15, 23, 42, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 32px 64px -28px rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
 }
@@ -2951,61 +2989,87 @@ code {
 .lirik-lines {
   position: relative;
   display: grid;
-  gap: 4px;
-  max-height: 360px;
+  gap: 10px;
+  max-height: min(58vh, 480px);
   overflow-y: auto;
-  margin: 20px 0;
-  padding: 6px 2px;
-  scrollbar-width: thin;
+  margin: 22px 0;
+  padding: 28px 4px;
+  scrollbar-width: none;
+}
+
+.lirik-lines::-webkit-scrollbar {
+  display: none;
 }
 
 .lyric-line {
   position: relative;
   width: 100%;
   margin: 0;
-  padding: 6px 10px;
+  padding: 8px 6px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.36);
   font: inherit;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   text-align: left;
-  transition: color 0.22s, font-size 0.22s, background-color 0.22s;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lyric-line:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  opacity: 0.96;
 }
 
 .lyric-line.is-past {
-  color: rgba(255, 255, 255, 0.56);
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.34);
+  opacity: 0.65;
 }
 
 .lyric-line.is-active {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.44);
+  background: transparent;
+  opacity: 1;
 }
 
 .lyric-line.is-plain {
   cursor: default;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+}
+
+.lyric-line-inner {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
 }
 
 .lyric-line-fill {
   position: absolute;
   inset: 0;
-  padding: inherit;
   color: #ffffff;
   clip-path: inset(0 100% 0 0);
   font: inherit;
   line-height: inherit;
+  letter-spacing: inherit;
   pointer-events: none;
+  will-change: clip-path;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.28);
 }
 
 .lyric-word {
   position: relative;
   display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lyric-word.is-word-active {
+  transform: translateY(-1px);
 }
 
 .lyric-word-fill {
@@ -3014,6 +3078,15 @@ code {
   color: #ffffff;
   clip-path: inset(0 100% 0 0);
   pointer-events: none;
+  will-change: clip-path;
+}
+
+.lyric-word.is-word-active .lyric-word-fill {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+}
+
+.lyric-word.is-word-done .lyric-word-fill {
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.18);
 }
 
 .lirik-controls {
@@ -3091,9 +3164,13 @@ code {
 
 /* Legal pages ------------------------------------------------------------- */
 .legal-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: min(calc(100% - 32px), 820px);
+  min-height: 100svh;
   margin-inline: auto;
-  padding-block: 28px 56px;
+  padding-block: 28px 32px;
 }
 
 .legal-card {
@@ -3159,8 +3236,10 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 18px;
-  margin-top: 24px;
+  gap: 10px 18px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 12px;
 }
@@ -3174,7 +3253,7 @@ code {
   text-decoration: underline;
 }
 
-.legal-footer span {
+.legal-footer > span {
   margin-left: auto;
 }
 
@@ -3814,24 +3893,4 @@ body.is-modal-open {
   .paket-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.lirik-effects-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.lirik-effect-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 11.5px;
-  font-weight: 600;
 }

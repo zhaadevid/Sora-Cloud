@@ -1,0 +1,7 @@
+{
+  "name": "Clint XD",
+  "description": "Clint XD adalah pusat informasi dan konektor WhatsApp Jadibot multifungsi dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

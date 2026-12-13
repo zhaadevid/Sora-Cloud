@@ -130,7 +130,7 @@
       } catch {
         /* ignore storage errors */
       }
-      window.location.assign('login');
+      window.location.assign('/login');
     });
 
     box.append(icon, heading, desc, btn);

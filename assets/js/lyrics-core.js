@@ -83,5 +83,22 @@
     return Math.min(1, Math.max(0, (time - start) / (end - start)));
   };
 
-  return { parseLrc, activeLine, lineProgress };
+  // Splits a lyric line into per-word timings across [start, end] when word tags are absent.
+  const distributeWords = (text, start, end, maxSpan = 0) => {
+    const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    const rawSpan = Math.max(0.35, (Number(end) || start + 4) - start);
+    const naturalSpan = Math.max(3.2, tokens.length * 0.7);
+    const activeSpan = maxSpan > 0 && rawSpan > maxSpan ? Math.min(rawSpan, naturalSpan) : rawSpan;
+    const span = maxSpan > 0 ? Math.max(0.35, activeSpan * 0.94) : activeSpan;
+    const total = tokens.reduce((sum, token) => sum + Math.max(1, token.length), 0) || 1;
+    let cursor = start;
+    return tokens.map((token) => {
+      const time = cursor;
+      cursor += (span * Math.max(1, token.length)) / total;
+      return { time, text: token, end: cursor };
+    });
+  };
+
+  return { parseLrc, activeLine, lineProgress, distributeWords };
 });

@@ -69,9 +69,15 @@ const requireAuth = async (request) => {
 
   try {
     const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
-      headers: { apikey: key, Authorization: `Bearer ${token}` }
+      headers: { apikey: key, Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000)
     });
-    if (!response.ok) return { ok: false, status: 401, error: 'Sesi tidak valid.' };
+    if (response.status === 401 || response.status === 403) {
+      return { ok: false, status: 401, error: 'Sesi tidak valid.' };
+    }
+    if (!response.ok) {
+      return { ok: false, status: 503, error: 'Layanan autentikasi sedang sibuk. Coba lagi sebentar.' };
+    }
     return { ok: true, user: await response.json() };
   } catch {
     return { ok: false, status: 502, error: 'Gagal memverifikasi sesi.' };
