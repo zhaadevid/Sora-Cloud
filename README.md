@@ -138,6 +138,7 @@ Nama provider upstream tidak pernah ditampilkan di situs, dokumentasi, maupun re
 
 - QR dibuat sebagai PNG data URL dan ditampilkan di dashboard.
 - Alternatif QR: masukkan nomor WhatsApp di dashboard lalu tekan **Minta kode** untuk mendapatkan kode pairing 8 digit (WhatsApp > Perangkat tertaut > Tautkan dengan nomor telepon).
+- Akun WhatsApp biasa paling andal untuk Baileys. Beberapa akun WhatsApp Business (Android) saat ini ditolak server Meta setelah `pair-success` (`stream:error 516`, bug sisi server yang belum ada fix di Baileys mana pun); untuk nomor Business gunakan mode WhatsApp Cloud API.
 - Sesi disimpan di `.wa-auth/` (jangan di-commit). Saat server restart, sesi yang tersimpan otomatis dilanjutkan.
 - Reconnect otomatis; logout menghapus folder sesi.
 - Pesan `.vmenu` membalas menu ASCII berisi semua command dengan prefiks `.v`.
