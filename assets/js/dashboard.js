@@ -595,15 +595,25 @@
     supabaseClient = createClient(config.url, config.anonKey, {
       auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
     });
-    const { data } = await supabaseClient.auth.getSession();
-    if (!data?.session) return null;
 
-    authToken = data.session.access_token;
+    let sessionData = null;
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const { data } = await supabaseClient.auth.getSession();
+      if (data?.session) {
+        sessionData = data.session;
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+
+    if (!sessionData) return null;
+
+    authToken = sessionData.access_token;
     supabaseClient.auth.onAuthStateChange((event, nextSession) => {
       if (event === 'SIGNED_OUT') redirectLogin();
       if (nextSession?.access_token) authToken = nextSession.access_token;
     });
-    return data.session.user;
+    return sessionData.user;
   };
 
   const init = async () => {

@@ -31,10 +31,28 @@
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
   };
 
+  let idleDotCount = 0;
+  let idleTimer = null;
+
   const setStatus = (message, isError = false) => {
     if (!statusEl) return;
-    statusEl.textContent = message || '';
-    statusEl.classList.toggle('is-error', isError);
+    window.clearInterval(idleTimer);
+    idleTimer = null;
+    if (isError) {
+      statusEl.textContent = message || '';
+      statusEl.classList.add('is-error');
+      return;
+    }
+    statusEl.classList.remove('is-error');
+    if (message) {
+      statusEl.textContent = message;
+      idleTimer = window.setInterval(() => {
+        idleDotCount = (idleDotCount % 3) + 1;
+        statusEl.textContent = `${message} ${'.'.repeat(idleDotCount)}`;
+      }, 500);
+    } else {
+      statusEl.textContent = '';
+    }
   };
 
   const setIcon = (name) => {
@@ -61,12 +79,11 @@
 
     if (index !== active) {
       if (active >= 0) {
-        lineEls[active]?.row.classList.remove('is-active');
+        lineEls[active]?.row.classList.remove('is-active-line');
         hideFill(lineEls[active]);
       }
       active = index;
       lineEls.forEach((entry, i) => {
-        entry.row.classList.toggle('is-active', i === index);
         entry.row.classList.toggle('is-past', i < index);
         if (i !== index) hideFill(entry);
       });
