@@ -1,0 +1,217 @@
+[
+  {
+    "id": "downloader",
+    "name": "Downloader",
+    "icon": "download",
+    "description": "Ambil video, audio, dan media dari platform populer langsung lewat chat.",
+    "features": [
+      "TikTok Downloader",
+      "YouTube Video Downloader",
+      "YouTube Audio Downloader",
+      "Instagram Reels Downloader",
+      "Facebook Video Downloader",
+      "Pinterest Downloader",
+      "Spotify Track Information",
+      "MediaFire Downloader",
+      "TikTok Search",
+      "YouTube Search"
+    ]
+  },
+  {
+    "id": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "icon": "sparkles",
+    "description": "Asisten cerdas untuk percakapan, gambar, suara, dan analisis teks.",
+    "features": [
+      "AI Chat",
+      "AI Image Understanding",
+      "AI Anime Generator",
+      "AI Image Editing",
+      "AI Text to Speech",
+      "Speech to Text",
+      "AI Translator",
+      "AI Text Summarizer",
+      "AI Character Roleplay",
+      "Per-Chat AI Memory"
+    ]
+  },
+  {
+    "id": "anime-otaku",
+    "name": "Anime & Otaku",
+    "icon": "torii",
+    "description": "Jelajahi dunia anime: pencarian, karakter, kutipan, hingga kuis.",
+    "features": [
+      "Random Anime",
+      "Random Waifu",
+      "Anime Search",
+      "Manga Search",
+      "WhatAnime",
+      "Anime Quotes",
+      "Anime Wallpaper",
+      "Anime Character Information",
+      "Anime GIF Reaction",
+      "Anime Trivia Quiz"
+    ]
+  },
+  {
+    "id": "sticker-media",
+    "name": "Sticker & Media Maker",
+    "icon": "sticker",
+    "description": "Ubah gambar, video, dan teks menjadi stiker serta aset media siap pakai.",
+    "features": [
+      "Sticker Maker",
+      "Animated Sticker",
+      "Brat Sticker",
+      "Text to Sticker",
+      "Emoji Mix",
+      "Sticker to Image",
+      "Video to MP3",
+      "Image to PDF",
+      "Image Upscaler",
+      "Remove Background",
+      "Meme Generator",
+      "QR Code Generator",
+      "Brat Video Sticker",
+      "IQC Quote Card",
+      "TTQC Quote Card"
+    ]
+  },
+  {
+    "id": "games-entertainment",
+    "name": "Games & Entertainment",
+    "icon": "gamepad",
+    "description": "Hiburan ringan dan sistem progres untuk komunitas yang aktif.",
+    "features": [
+      "Tebak Anime",
+      "Tebak Gambar",
+      "Tebak Lagu",
+      "Anime Quiz",
+      "Tic Tac Toe",
+      "Suit",
+      "Truth or Dare",
+      "Daily XP",
+      "Level System",
+      "Leaderboard",
+      "Profile Card",
+      "Daily Rewards"
+    ]
+  },
+  {
+    "id": "group-management",
+    "name": "Group Management",
+    "icon": "users",
+    "description": "Jaga grup tetap tertib dengan moderasi otomatis dan kontrol admin.",
+    "features": [
+      "Welcome & Goodbye",
+      "Anti-Link",
+      "Anti-Spam",
+      "Anti-Delete",
+      "Anti-Tagall",
+      "Auto Moderation",
+      "Promote / Demote",
+      "Group Information",
+      "Tag All",
+      "Hidden Tag",
+      "Group Rules",
+      "Warning System",
+      "Auto Responder"
+    ]
+  },
+  {
+    "id": "search-utilities",
+    "name": "Search & Utilities",
+    "icon": "search",
+    "description": "Informasi cepat dan alat bantu harian dalam satu perintah.",
+    "features": [
+      "Google Search",
+      "Wikipedia Search",
+      "Weather Information",
+      "Translator",
+      "Calculator",
+      "Reminder",
+      "Short URL",
+      "Website Screenshot",
+      "Check Ping",
+      "Text Formatter",
+      "Jadwal Sholat",
+      "Info Gempa BMKG",
+      "Pencarian Lirik"
+    ]
+  },
+  {
+    "id": "islami-pengingat",
+    "name": "Islami & Pengingat",
+    "icon": "moon",
+    "description": "Jadwal ibadah harian, pengingat waktu sholat, dan konten Islami.",
+    "features": [
+      "Pengingat Waktu Sholat",
+      "Doa Harian",
+      "Al-Quran",
+      "Audio Al-Quran"
+    ]
+  },
+  {
+    "id": "rpg-collection",
+    "name": "RPG & Collection",
+    "icon": "swords",
+    "description": "Bangun profil, kumpulkan karakter, dan naikkan level bersama komunitas.",
+    "features": [
+      "User Profile",
+      "XP System",
+      "Level Progression",
+      "Inventory",
+      "Anime Character Collection",
+      "Character Rarity",
+      "Achievements",
+      "Daily Rewards",
+      "Global Leaderboard"
+    ]
+  },
+  {
+    "id": "plugin-system",
+    "name": "Plugin System",
+    "icon": "plug",
+    "description": "Arsitektur modular yang fleksibel untuk memperluas kemampuan bot.",
+    "features": [
+      "Modular Plugin Architecture",
+      "Enable / Disable Plugin",
+      "Plugin Information",
+      "Plugin Configuration",
+      "Custom Command",
+      "Plugin Updates"
+    ]
+  },
+  {
+    "id": "owner-system",
+    "name": "Owner & System",
+    "icon": "settings",
+    "description": "Kontrol penuh atas konfigurasi, status, dan operasional bot.",
+    "features": [
+      "Bot Information",
+      "Bot Statistics",
+      "Runtime Information",
+      "Database Status",
+      "Plugin Manager",
+      "User Management",
+      "Group Management",
+      "Maintenance Mode",
+      "System Logs",
+      "Bot Configuration"
+    ]
+  },
+  {
+    "id": "api-integrasi",
+    "name": "API & Integrasi",
+    "icon": "cloud",
+    "description": "Lapisan integrasi REST dengan katalog endpoint dan proxy aman.",
+    "features": [
+      "REST Gateway",
+      "134 Endpoint Catalog",
+      "Binary Media Proxy",
+      "Server-side API Key",
+      "Upstream Error Handling",
+      "Command Mapping",
+      "Vercel Serverless"
+    ]
+  }
+]

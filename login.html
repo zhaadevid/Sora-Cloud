@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - SORA CLOUD</title>
+  <meta name="description" content="Masuk ke dashboard Sora Cloud dengan akun Google.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f0e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <header class="auth-topbar">
+      <a class="brand" href="index.html" aria-label="Sora Cloud - Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+        </svg>
+        <span class="brand-word">Sora Cloud</span>
+      </a>
+      <a class="text-link" href="index.html"><i class="fa-icon fa-solid fa-arrow-left" aria-hidden="true"></i> Beranda</a>
+    </header>
+
+    <div class="auth-grid">
+      <section class="auth-visual" aria-labelledby="auth-visual-title">
+        <div>
+          <p class="eyebrow">Dashboard <span class="eyebrow-code">LOGIN</span></p>
+          <h1 class="auth-visual-title" id="auth-visual-title">Satu akun untuk mengelola koneksi WhatsApp.</h1>
+        </div>
+        <p class="auth-visual-note">Masuk dengan Google untuk membuka dashboard, memindai QR WhatsApp, dan melihat menu command.</p>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <p class="eyebrow">Akun</p>
+        <h2 class="auth-title" id="auth-title">Masuk ke Sora Cloud</h2>
+        <p class="auth-sub">Login hanya tersedia melalui Google. Tidak ada kata sandi yang disimpan.</p>
+
+        <button class="btn btn-primary btn-block auth-google" type="button" data-login-google>
+          <i class="fa-icon fa-brands fa-google" aria-hidden="true"></i>
+          Lanjutkan dengan Google
+        </button>
+
+        <div class="auth-divider">atau</div>
+        <p class="auth-note">Jika kamu belum punya akses, hubungi pemilik bot. Data akun disimpan di Supabase dan dilindungi Row Level Security.</p>
+        <p class="auth-status" data-login-status role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <p class="error-footer" style="margin-top: 40px;">&copy; <span data-year>2026</span> Sora Cloud.</p>
+  </main>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/supabase-config.generated.js" defer></script>
+  <script src="assets/vendor/supabase.min.js" defer></script>
+  <script src="assets/js/login.js" defer></script>
+</body>
+</html>

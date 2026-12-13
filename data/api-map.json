@@ -1,0 +1,273 @@
+{
+  "commands": {
+    ".tiktok": {
+      "endpoint": "dl1",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".ytmp4": {
+      "endpoint": "custom_1785292336_2504",
+      "params": {
+        "url": "url",
+        "quality": "quality"
+      },
+      "fixed": {
+        "type": "video"
+      }
+    },
+    ".ytmp3": {
+      "endpoint": "custom_1785292336_2504",
+      "params": {
+        "url": "url"
+      },
+      "fixed": {
+        "type": "audio"
+      }
+    },
+    ".instagram": {
+      "endpoint": "custom_1784576901_1889",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".facebook": {
+      "endpoint": "custom_1784577180_6296",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".pinterest": {
+      "endpoint": "custom_1785134286_4890",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".spotify": {
+      "endpoint": "custom_1785072413_9881",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".mediafire": {
+      "endpoint": "custom_1785127663_2096",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".ytsearch": {
+      "endpoint": "custom_1784548512_7396",
+      "params": {
+        "q": "q"
+      }
+    },
+    ".ai": {
+      "endpoint": "custom_1784539626_3839",
+      "params": {
+        "prompt": "q"
+      }
+    },
+    ".vision": {
+      "endpoint": "custom_1785331388_5108",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".translate": {
+      "endpoint": "custom_1784539626_3839",
+      "params": {
+        "text": "q"
+      },
+      "promptPrefix": "Terjemahkan teks berikut ke bahasa Indonesia. Balas hanya dengan terjemahannya:\n"
+    },
+    ".summarize": {
+      "endpoint": "custom_1784539626_3839",
+      "params": {
+        "text": "q"
+      },
+      "promptPrefix": "Ringkas teks berikut dalam bahasa Indonesia dengan padat:\n"
+    },
+    ".roleplay": {
+      "endpoint": "custom_1785294130_4213",
+      "params": {
+        "q": "q"
+      }
+    },
+    ".anime": {
+      "endpoint": "a1",
+      "params": {
+        "search": "search"
+      }
+    },
+    ".manga": {
+      "endpoint": "km4",
+      "params": {
+        "q": "q",
+        "page": "page"
+      }
+    },
+    ".wallpaper": {
+      "endpoint": "r2"
+    },
+    ".randomanime": {
+      "endpoint": "r2"
+    },
+    ".brat": {
+      "endpoint": "cv1",
+      "params": {
+        "text": "text"
+      }
+    },
+    ".bratvid": {
+      "endpoint": "cv2",
+      "params": {
+        "text": "text"
+      }
+    },
+    ".iqc": {
+      "endpoint": "cv8",
+      "params": {
+        "text": "text"
+      }
+    },
+    ".ttiqc": {
+      "endpoint": "cv9",
+      "params": {
+        "url": "url",
+        "name": "name",
+        "text": "text"
+      }
+    },
+    ".upscale": {
+      "endpoint": "custom_1785129748_6180",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".removebg": {
+      "endpoint": "tl1",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".hdimg": {
+      "endpoint": "tl4",
+      "params": {
+        "url": "image"
+      }
+    },
+    ".meme": {
+      "endpoint": "cv16",
+      "params": {
+        "text1": "text1",
+        "text2": "text2"
+      }
+    },
+    ".qr": {
+      "endpoint": "custom_1784788119_6741",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".weather": {
+      "endpoint": "in2",
+      "params": {
+        "q": "q"
+      }
+    },
+    ".ss": {
+      "endpoint": "custom_1785332443_8094",
+      "params": {
+        "url": "url"
+      }
+    },
+    ".sholat": {
+      "endpoint": "is5",
+      "params": {
+        "provinsi": "provinsi",
+        "kabkota": "kabkota",
+        "bulan": "bulan",
+        "tahun": "tahun"
+      },
+      "defaults": {
+        "bulan": "currentMonth",
+        "tahun": "currentYear"
+      }
+    },
+    ".doa": {
+      "endpoint": "is1"
+    },
+    ".quran": {
+      "endpoint": "custom_1784579293_2423",
+      "params": {
+        "surah": "surah",
+        "ayat": "ayat"
+      }
+    },
+    ".quranaudio": {
+      "endpoint": "custom_1784687415_2512",
+      "params": {
+        "surah": "surah",
+        "mode": "mode"
+      }
+    },
+    ".gempa": {
+      "endpoint": "in1"
+    },
+    ".lyrics": {
+      "endpoint": "custom_1785425590_5832",
+      "params": {
+        "q": "q"
+      }
+    },
+    ".api": {
+      "gateway": true
+    }
+  },
+  "local": [
+    ".memory",
+    ".tebakanime",
+    ".tebakgambar",
+    ".tebaklagu",
+    ".quiz",
+    ".ttt",
+    ".suit",
+    ".truth",
+    ".dare",
+    ".daily",
+    ".profile",
+    ".leaderboard",
+    ".reward",
+    ".antilink",
+    ".antispam",
+    ".welcome",
+    ".tagall",
+    ".groupinfo",
+    ".promote",
+    ".demote",
+    ".hidetag",
+    ".rules",
+    ".warn",
+    ".autorespond",
+    ".calc",
+    ".reminder",
+    ".ping",
+    ".format",
+    ".pengingatsholat",
+    ".inventory",
+    ".collection",
+    ".rarity",
+    ".achievements",
+    ".plugins",
+    ".plugin",
+    ".enable",
+    ".disable",
+    ".botinfo",
+    ".botstats",
+    ".runtime",
+    ".dbstatus",
+    ".maintenance",
+    ".logs",
+    ".config"
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sora Cloud">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#b9c8df"/>
+      <stop offset="0.55" stop-color="#eef6ff"/>
+      <stop offset="1" stop-color="#53637d"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="#0f0f13" stroke="#2a2a33" stroke-width="2"/>
+  <path d="M19 45h26a9 9 0 0 0 .6-17.98A13 13 0 0 0 20 29.8 8 8 0 0 0 19 45Z" fill="none" stroke="url(#chrome)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m32 13 1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9-4.9-1.8 4.9-1.8L32 13Z" fill="#6f5cf5"/>
+</svg>

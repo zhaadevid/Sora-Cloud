@@ -1,0 +1,702 @@
+[
+  {
+    "name": ".tiktok",
+    "category": "Downloader",
+    "description": "Mengunduh video TikTok.",
+    "usage": ".tiktok <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".ytmp4",
+    "category": "Downloader",
+    "description": "Mengunduh video dari YouTube.",
+    "usage": ".ytmp4 <url> [kualitas]",
+    "status": "planned"
+  },
+  {
+    "name": ".ytmp3",
+    "category": "Downloader",
+    "description": "Mengunduh audio dari YouTube.",
+    "usage": ".ytmp3 <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".instagram",
+    "category": "Downloader",
+    "description": "Mengunduh foto, video, Reels, atau carousel Instagram.",
+    "usage": ".instagram <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".facebook",
+    "category": "Downloader",
+    "description": "Mengunduh video Facebook.",
+    "usage": ".facebook <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".pinterest",
+    "category": "Downloader",
+    "description": "Mengunduh media dari Pinterest.",
+    "usage": ".pinterest <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".spotify",
+    "category": "Downloader",
+    "description": "Menampilkan metadata dan tautan unduhan track Spotify.",
+    "usage": ".spotify <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".mediafire",
+    "category": "Downloader",
+    "description": "Mengunduh file dari MediaFire.",
+    "usage": ".mediafire <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".ttsearch",
+    "category": "Downloader",
+    "description": "Mencari video TikTok berdasarkan kata kunci.",
+    "usage": ".ttsearch <kata kunci>",
+    "status": "planned"
+  },
+  {
+    "name": ".ytsearch",
+    "category": "Downloader",
+    "description": "Mencari video YouTube berdasarkan kata kunci.",
+    "usage": ".ytsearch <kata kunci>",
+    "status": "planned"
+  },
+  {
+    "name": ".ai",
+    "category": "Artificial Intelligence",
+    "description": "Berpercakapan dengan model AI.",
+    "usage": ".ai <pertanyaan>",
+    "status": "planned"
+  },
+  {
+    "name": ".vision",
+    "category": "Artificial Intelligence",
+    "description": "Menganalisis gambar dari URL dan menghasilkan deskripsi atau prompt.",
+    "usage": ".vision <url gambar>",
+    "status": "planned"
+  },
+  {
+    "name": ".imagine",
+    "category": "Artificial Intelligence",
+    "description": "Membuat gambar dari prompt teks.",
+    "usage": ".imagine <prompt>",
+    "status": "planned"
+  },
+  {
+    "name": ".editimage",
+    "category": "Artificial Intelligence",
+    "description": "Mengedit gambar dengan instruksi bahasa alami.",
+    "usage": ".editimage <instruksi> (kirim gambar)",
+    "status": "planned"
+  },
+  {
+    "name": ".tts",
+    "category": "Artificial Intelligence",
+    "description": "Mengubah teks menjadi suara.",
+    "usage": ".tts <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".stt",
+    "category": "Artificial Intelligence",
+    "description": "Mentranskrip audio menjadi teks.",
+    "usage": ".stt (kirim audio)",
+    "status": "planned"
+  },
+  {
+    "name": ".translate",
+    "category": "Artificial Intelligence",
+    "description": "Menerjemahkan teks ke bahasa Indonesia dengan AI.",
+    "usage": ".translate <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".summarize",
+    "category": "Artificial Intelligence",
+    "description": "Merangkum teks dengan AI.",
+    "usage": ".summarize <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".roleplay",
+    "category": "Artificial Intelligence",
+    "description": "Memulai roleplay dengan karakter AI.",
+    "usage": ".roleplay <karakter>",
+    "status": "planned"
+  },
+  {
+    "name": ".memory",
+    "category": "Artificial Intelligence",
+    "description": "Melihat atau mengatur memori AI untuk chat ini.",
+    "usage": ".memory",
+    "status": "planned"
+  },
+  {
+    "name": ".anime",
+    "category": "Anime & Otaku",
+    "description": "Mencari anime subtitle Indonesia.",
+    "usage": ".anime <judul>",
+    "status": "planned"
+  },
+  {
+    "name": ".manga",
+    "category": "Anime & Otaku",
+    "description": "Mencari manga berdasarkan judul.",
+    "usage": ".manga <judul> [halaman]",
+    "status": "planned"
+  },
+  {
+    "name": ".waifu",
+    "category": "Anime & Otaku",
+    "description": "Mengirim gambar waifu acak.",
+    "usage": ".waifu",
+    "status": "planned"
+  },
+  {
+    "name": ".whatanime",
+    "category": "Anime & Otaku",
+    "description": "Mengidentifikasi anime dari potongan gambar.",
+    "usage": ".whatanime (kirim gambar)",
+    "status": "planned"
+  },
+  {
+    "name": ".animequote",
+    "category": "Anime & Otaku",
+    "description": "Menampilkan kutipan anime acak.",
+    "usage": ".animequote",
+    "status": "planned"
+  },
+  {
+    "name": ".wallpaper",
+    "category": "Anime & Otaku",
+    "description": "Mengirim wallpaper anime acak.",
+    "usage": ".wallpaper",
+    "status": "planned"
+  },
+  {
+    "name": ".anichar",
+    "category": "Anime & Otaku",
+    "description": "Menampilkan informasi karakter anime.",
+    "usage": ".anichar <nama>",
+    "status": "planned"
+  },
+  {
+    "name": ".anigif",
+    "category": "Anime & Otaku",
+    "description": "Mengirim GIF reaksi anime.",
+    "usage": ".anigif <reaksi>",
+    "status": "planned"
+  },
+  {
+    "name": ".anitrivia",
+    "category": "Anime & Otaku",
+    "description": "Kuis trivia seputar anime.",
+    "usage": ".anitrivia",
+    "status": "planned"
+  },
+  {
+    "name": ".randomanime",
+    "category": "Anime & Otaku",
+    "description": "Memberi rekomendasi anime secara acak.",
+    "usage": ".randomanime",
+    "status": "planned"
+  },
+  {
+    "name": ".sticker",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat stiker dari gambar atau video pendek.",
+    "usage": ".sticker (kirim media)",
+    "status": "planned"
+  },
+  {
+    "name": ".brat",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat stiker dengan gaya brat.",
+    "usage": ".brat <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".toimg",
+    "category": "Sticker & Media Maker",
+    "description": "Mengubah stiker menjadi gambar.",
+    "usage": ".toimg (kirim stiker)",
+    "status": "planned"
+  },
+  {
+    "name": ".emojimix",
+    "category": "Sticker & Media Maker",
+    "description": "Menggabungkan dua emoji menjadi satu gambar.",
+    "usage": ".emojimix <emoji1> <emoji2>",
+    "status": "planned"
+  },
+  {
+    "name": ".textsticker",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat stiker dari teks.",
+    "usage": ".textsticker <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".tomp3",
+    "category": "Sticker & Media Maker",
+    "description": "Mengubah video menjadi berkas MP3.",
+    "usage": ".tomp3 (kirim video)",
+    "status": "planned"
+  },
+  {
+    "name": ".topdf",
+    "category": "Sticker & Media Maker",
+    "description": "Mengubah gambar menjadi dokumen PDF.",
+    "usage": ".topdf (kirim gambar)",
+    "status": "planned"
+  },
+  {
+    "name": ".upscale",
+    "category": "Sticker & Media Maker",
+    "description": "Meningkatkan resolusi gambar.",
+    "usage": ".upscale <url gambar>",
+    "status": "planned"
+  },
+  {
+    "name": ".removebg",
+    "category": "Sticker & Media Maker",
+    "description": "Menghapus latar belakang gambar.",
+    "usage": ".removebg <url gambar>",
+    "status": "planned"
+  },
+  {
+    "name": ".meme",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat meme template Drake dari dua teks.",
+    "usage": ".meme <teks atas>|<teks bawah>",
+    "status": "planned"
+  },
+  {
+    "name": ".qr",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat QR code dari teks atau tautan.",
+    "usage": ".qr <teks atau url>",
+    "status": "planned"
+  },
+  {
+    "name": ".bratvid",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat video stiker bergaya Brat dari teks.",
+    "usage": ".bratvid <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".hdimg",
+    "category": "Sticker & Media Maker",
+    "description": "Meningkatkan kualitas dan resolusi gambar.",
+    "usage": ".hdimg <url gambar>",
+    "status": "planned"
+  },
+  {
+    "name": ".iqc",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat quote card bergaya iPhone.",
+    "usage": ".iqc <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".ttiqc",
+    "category": "Sticker & Media Maker",
+    "description": "Membuat quote card bergaya komentar TikTok (TTQC).",
+    "usage": ".ttiqc <url foto>|<nama>|<teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".tebakanime",
+    "category": "Games & Entertainment",
+    "description": "Game menebak judul anime.",
+    "usage": ".tebakanime",
+    "status": "planned"
+  },
+  {
+    "name": ".tebakgambar",
+    "category": "Games & Entertainment",
+    "description": "Game menebak objek dari gambar.",
+    "usage": ".tebakgambar",
+    "status": "planned"
+  },
+  {
+    "name": ".tebaklagu",
+    "category": "Games & Entertainment",
+    "description": "Game menebak judul lagu.",
+    "usage": ".tebaklagu",
+    "status": "planned"
+  },
+  {
+    "name": ".quiz",
+    "category": "Games & Entertainment",
+    "description": "Kuis pengetahuan umum.",
+    "usage": ".quiz",
+    "status": "planned"
+  },
+  {
+    "name": ".ttt",
+    "category": "Games & Entertainment",
+    "description": "Bermain tic tac toe.",
+    "usage": ".ttt",
+    "status": "planned"
+  },
+  {
+    "name": ".suit",
+    "category": "Games & Entertainment",
+    "description": "Bermain suit: batu, gunting, atau kertas.",
+    "usage": ".suit <batu|gunting|kertas>",
+    "status": "planned"
+  },
+  {
+    "name": ".truth",
+    "category": "Games & Entertainment",
+    "description": "Pertanyaan truth untuk permainan truth or dare.",
+    "usage": ".truth",
+    "status": "planned"
+  },
+  {
+    "name": ".dare",
+    "category": "Games & Entertainment",
+    "description": "Tantangan dare untuk permainan truth or dare.",
+    "usage": ".dare",
+    "status": "planned"
+  },
+  {
+    "name": ".daily",
+    "category": "Games & Entertainment",
+    "description": "Mengambil XP harian.",
+    "usage": ".daily",
+    "status": "planned"
+  },
+  {
+    "name": ".profile",
+    "category": "Games & Entertainment",
+    "description": "Menampilkan profil, level, dan progres pengguna.",
+    "usage": ".profile [@user]",
+    "status": "planned"
+  },
+  {
+    "name": ".leaderboard",
+    "category": "Games & Entertainment",
+    "description": "Menampilkan papan peringkat pengguna.",
+    "usage": ".leaderboard",
+    "status": "planned"
+  },
+  {
+    "name": ".reward",
+    "category": "Games & Entertainment",
+    "description": "Mengklaim hadiah harian.",
+    "usage": ".reward",
+    "status": "planned"
+  },
+  {
+    "name": ".antilink",
+    "category": "Group Management",
+    "description": "Mengatur moderasi tautan di grup.",
+    "usage": ".antilink <on|off>",
+    "status": "planned"
+  },
+  {
+    "name": ".antispam",
+    "category": "Group Management",
+    "description": "Mengatur moderasi pesan spam di grup.",
+    "usage": ".antispam <on|off>",
+    "status": "planned"
+  },
+  {
+    "name": ".welcome",
+    "category": "Group Management",
+    "description": "Mengatur pesan sambutan dan perpisahan anggota.",
+    "usage": ".welcome <on|off>",
+    "status": "planned"
+  },
+  {
+    "name": ".tagall",
+    "category": "Group Management",
+    "description": "Menyebut seluruh anggota grup.",
+    "usage": ".tagall <pesan>",
+    "status": "planned"
+  },
+  {
+    "name": ".groupinfo",
+    "category": "Group Management",
+    "description": "Menampilkan informasi grup.",
+    "usage": ".groupinfo",
+    "status": "planned"
+  },
+  {
+    "name": ".promote",
+    "category": "Group Management",
+    "description": "Menjadikan anggota sebagai admin grup.",
+    "usage": ".promote @user",
+    "status": "planned"
+  },
+  {
+    "name": ".demote",
+    "category": "Group Management",
+    "description": "Mencabut status admin anggota grup.",
+    "usage": ".demote @user",
+    "status": "planned"
+  },
+  {
+    "name": ".hidetag",
+    "category": "Group Management",
+    "description": "Menyebut anggota tanpa menampilkan daftar mention.",
+    "usage": ".hidetag <pesan>",
+    "status": "planned"
+  },
+  {
+    "name": ".rules",
+    "category": "Group Management",
+    "description": "Menampilkan atau mengatur aturan grup.",
+    "usage": ".rules",
+    "status": "planned"
+  },
+  {
+    "name": ".warn",
+    "category": "Group Management",
+    "description": "Memberi peringatan kepada anggota grup.",
+    "usage": ".warn @user <alasan>",
+    "status": "planned"
+  },
+  {
+    "name": ".autorespond",
+    "category": "Group Management",
+    "description": "Mengatur balasan otomatis untuk pemicu tertentu.",
+    "usage": ".autorespond <pemicu>|<balasan>",
+    "status": "planned"
+  },
+  {
+    "name": ".google",
+    "category": "Search & Utilities",
+    "description": "Mencari informasi di Google.",
+    "usage": ".google <kata kunci>",
+    "status": "planned"
+  },
+  {
+    "name": ".wiki",
+    "category": "Search & Utilities",
+    "description": "Mencari artikel di Wikipedia.",
+    "usage": ".wiki <topik>",
+    "status": "planned"
+  },
+  {
+    "name": ".weather",
+    "category": "Search & Utilities",
+    "description": "Menampilkan informasi cuaca suatu kota.",
+    "usage": ".weather <kota>",
+    "status": "planned"
+  },
+  {
+    "name": ".calc",
+    "category": "Search & Utilities",
+    "description": "Menghitung ekspresi matematika.",
+    "usage": ".calc <ekspresi>",
+    "status": "planned"
+  },
+  {
+    "name": ".reminder",
+    "category": "Search & Utilities",
+    "description": "Membuat pengingat pada waktu tertentu.",
+    "usage": ".reminder <waktu> <pesan>",
+    "status": "planned"
+  },
+  {
+    "name": ".shorturl",
+    "category": "Search & Utilities",
+    "description": "Memperpendek tautan.",
+    "usage": ".shorturl <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".ss",
+    "category": "Search & Utilities",
+    "description": "Mengambil tangkapan layar website (desktop).",
+    "usage": ".ss <url>",
+    "status": "planned"
+  },
+  {
+    "name": ".ping",
+    "category": "Search & Utilities",
+    "description": "Mengukur latensi respons bot.",
+    "usage": ".ping",
+    "status": "planned"
+  },
+  {
+    "name": ".format",
+    "category": "Search & Utilities",
+    "description": "Memformat teks menjadi gaya tertentu.",
+    "usage": ".format <teks>",
+    "status": "planned"
+  },
+  {
+    "name": ".sholat",
+    "category": "Islami & Pengingat",
+    "description": "Menampilkan jadwal sholat bulanan.",
+    "usage": ".sholat <provinsi>|<kabkota> [bulan] [tahun]",
+    "status": "planned"
+  },
+  {
+    "name": ".doa",
+    "category": "Islami & Pengingat",
+    "description": "Menampilkan kumpulan doa harian.",
+    "usage": ".doa",
+    "status": "planned"
+  },
+  {
+    "name": ".quran",
+    "category": "Islami & Pengingat",
+    "description": "Menampilkan ayat Al-Quran beserta terjemahan.",
+    "usage": ".quran <surah> <ayat>",
+    "status": "planned"
+  },
+  {
+    "name": ".quranaudio",
+    "category": "Islami & Pengingat",
+    "description": "Mengirim audio bacaan Al-Quran.",
+    "usage": ".quranaudio <surah> [mode]",
+    "status": "planned"
+  },
+  {
+    "name": ".gempa",
+    "category": "Search & Utilities",
+    "description": "Menampilkan info gempa terbaru dari BMKG.",
+    "usage": ".gempa",
+    "status": "planned"
+  },
+  {
+    "name": ".lyrics",
+    "category": "Search & Utilities",
+    "description": "Mencari lirik lagu.",
+    "usage": ".lyrics <judul atau potongan lirik>",
+    "status": "planned"
+  },
+  {
+    "name": ".pengingatsholat",
+    "category": "Islami & Pengingat",
+    "description": "Mengatur pengingat waktu sholat.",
+    "usage": ".pengingatsholat <kota> <on|off>",
+    "status": "planned"
+  },
+  {
+    "name": ".inventory",
+    "category": "RPG & Collection",
+    "description": "Menampilkan isi inventory pengguna.",
+    "usage": ".inventory",
+    "status": "planned"
+  },
+  {
+    "name": ".collection",
+    "category": "RPG & Collection",
+    "description": "Menampilkan koleksi karakter anime pengguna.",
+    "usage": ".collection",
+    "status": "planned"
+  },
+  {
+    "name": ".rarity",
+    "category": "RPG & Collection",
+    "description": "Menampilkan daftar tingkat kelangkaan karakter.",
+    "usage": ".rarity",
+    "status": "planned"
+  },
+  {
+    "name": ".achievements",
+    "category": "RPG & Collection",
+    "description": "Menampilkan pencapaian yang sudah dibuka.",
+    "usage": ".achievements",
+    "status": "planned"
+  },
+  {
+    "name": ".plugins",
+    "category": "Plugin System",
+    "description": "Menampilkan daftar plugin yang terpasang.",
+    "usage": ".plugins",
+    "status": "planned"
+  },
+  {
+    "name": ".plugin",
+    "category": "Plugin System",
+    "description": "Menampilkan informasi detail sebuah plugin.",
+    "usage": ".plugin <nama>",
+    "status": "planned"
+  },
+  {
+    "name": ".enable",
+    "category": "Plugin System",
+    "description": "Mengaktifkan plugin tertentu.",
+    "usage": ".enable <nama>",
+    "status": "planned"
+  },
+  {
+    "name": ".disable",
+    "category": "Plugin System",
+    "description": "Menonaktifkan plugin tertentu.",
+    "usage": ".disable <nama>",
+    "status": "planned"
+  },
+  {
+    "name": ".botinfo",
+    "category": "Owner & System",
+    "description": "Menampilkan informasi bot dan versi.",
+    "usage": ".botinfo",
+    "status": "planned"
+  },
+  {
+    "name": ".botstats",
+    "category": "Owner & System",
+    "description": "Menampilkan statistik penggunaan bot.",
+    "usage": ".botstats",
+    "status": "planned"
+  },
+  {
+    "name": ".runtime",
+    "category": "Owner & System",
+    "description": "Menampilkan informasi runtime dan uptime.",
+    "usage": ".runtime",
+    "status": "planned"
+  },
+  {
+    "name": ".dbstatus",
+    "category": "Owner & System",
+    "description": "Menampilkan status database.",
+    "usage": ".dbstatus",
+    "status": "planned"
+  },
+  {
+    "name": ".maintenance",
+    "category": "Owner & System",
+    "description": "Mengaktifkan atau menonaktifkan mode maintenance.",
+    "usage": ".maintenance <on|off>",
+    "status": "planned"
+  },
+  {
+    "name": ".logs",
+    "category": "Owner & System",
+    "description": "Menampilkan log sistem terbaru.",
+    "usage": ".logs",
+    "status": "planned"
+  },
+  {
+    "name": ".config",
+    "category": "Owner & System",
+    "description": "Menampilkan atau mengubah konfigurasi bot.",
+    "usage": ".config <kunci> <nilai>",
+    "status": "planned"
+  },
+  {
+    "name": ".api",
+    "category": "API & Integrasi",
+    "description": "Memanggil endpoint API secara langsung dengan parameter.",
+    "usage": ".api <endpoint-id> [param=nilai...]",
+    "status": "planned"
+  }
+]

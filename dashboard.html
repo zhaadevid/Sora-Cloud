@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - SORA CLOUD</title>
+  <meta name="description" content="Dashboard Sora Cloud untuk menghubungkan WhatsApp dan melihat menu command.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f0e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-shell">
+    <header class="dashboard-topbar">
+      <a class="brand" href="index.html" aria-label="Sora Cloud - Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#b85c3e"/>
+        </svg>
+        <span class="brand-word">Sora Cloud</span>
+      </a>
+      <div class="dashboard-user">
+        <span class="auth-avatar" data-user-avatar aria-hidden="true"></span>
+        <span class="dashboard-user-name" data-user-name>Memuat...</span>
+        <button class="btn btn-outline btn-sm" type="button" data-logout>
+          <i class="fa-icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="dashboard-card" aria-labelledby="wa-title">
+        <div class="dashboard-card-head">
+          <div>
+            <p class="eyebrow">WhatsApp <span class="eyebrow-code">CONNECTOR</span></p>
+            <h2 id="wa-title">Hubungkan WhatsApp</h2>
+          </div>
+          <span class="wa-status" data-wa-status>Memuat</span>
+        </div>
+        <p>Pindai QR dengan WhatsApp di ponsel. Sesi disimpan di server, bukan di browser.</p>
+
+        <div class="wa-qr-wrap" data-wa-qr>
+          <div class="wa-placeholder">
+            <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>Klik Hubungkan untuk membuat QR.</span>
+          </div>
+        </div>
+
+        <div class="wa-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-wa-connect>
+            <i class="fa-icon fa-solid fa-qrcode" aria-hidden="true"></i>
+            Hubungkan
+          </button>
+          <button class="btn btn-outline btn-sm" type="button" data-wa-logout>
+            <i class="fa-icon fa-solid fa-power-off" aria-hidden="true"></i>
+            Putuskan
+          </button>
+        </div>
+
+        <div class="wa-meta">
+          <div><span>Nomor</span><span data-wa-user>Belum terhubung</span></div>
+          <div><span>Pembaruan</span><span data-wa-updated>-</span></div>
+        </div>
+        <p class="dashboard-error" data-wa-error></p>
+      </section>
+
+      <section class="dashboard-card" aria-labelledby="vmenu-title">
+        <div class="dashboard-card-head">
+          <div>
+            <p class="eyebrow">Command <span class="eyebrow-code">VMENU</span></p>
+            <h2 id="vmenu-title">Menu ASCII</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" data-vmenu-copy>
+            <i class="fa-icon fa-solid fa-copy" aria-hidden="true"></i>
+            Salin
+          </button>
+        </div>
+        <p>Kirim <code>.vmenu</code> di WhatsApp untuk mendapatkan daftar ini. Semua command memakai awalan <code>.v</code>.</p>
+        <pre class="dashboard-menu-preview" data-vmenu-preview>Memuat menu...</pre>
+        <p class="dashboard-note" data-vmenu-note></p>
+      </section>
+    </div>
+
+    <p class="error-footer" style="margin-top: 40px;">&copy; <span data-year>2026</span> Sora Cloud.</p>
+  </main>
+
+  <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/supabase-config.generated.js" defer></script>
+  <script src="assets/vendor/supabase.min.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
+</body>
+</html>

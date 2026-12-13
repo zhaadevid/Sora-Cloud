@@ -1,0 +1,12 @@
+{
+  "name": "Zhaa MD",
+  "tagline": "One Bot. Endless Possibilities.",
+  "description": "WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
+  "version": "1.0.0",
+  "developer": "Zhaa",
+  "platform": "WhatsApp",
+  "whatsappNumber": "",
+  "githubUrl": "",
+  "contactEmail": "",
+  "locale": "id-ID"
+}

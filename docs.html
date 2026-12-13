@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation - SORA CLOUD</title>
+  <meta name="description" content="Dokumentasi Sora Cloud untuk Zhaa MD: getting started, cara koneksi, referensi command, panduan AI, downloader, manajemen grup, troubleshooting, dan FAQ.">
+  <meta name="theme-color" content="#070709">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sora Cloud">
+  <meta property="og:url" content="https://sora-cloud.vercel.app/docs.html">
+  <meta property="og:title" content="Documentation - SORA CLOUD">
+  <meta property="og:description" content="Panduan lengkap Sora Cloud dan Zhaa MD, WhatsApp multifunction bot.">
+  <link rel="canonical" href="https://sora-cloud.vercel.app/docs.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html#home" aria-label="Sora Cloud - Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+        </svg>
+        <span class="brand-word">Sora Cloud</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="index.html#features">Features</a>
+        <a class="nav-link" href="index.html#commands">Commands</a>
+        <a class="nav-link" href="docs.html" aria-current="page">Documentation</a>
+        <a class="nav-link" href="index.html#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm auth-trigger" href="login.html">
+          <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
+          Login
+        </a>
+        <a class="btn btn-outline btn-sm" href="login.html">
+          Connect Bot
+          <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu" data-nav-toggle>
+          <i class="fa-icon fa-solid fa-bars" aria-hidden="true" data-nav-icon></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <nav class="mobile-nav" aria-label="Navigasi mobile">
+          <a class="nav-link" href="index.html#home">Home <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="index.html#features">Features <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="index.html#commands">Commands <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="docs.html">Documentation <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="index.html#about">About <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <div class="mobile-menu-actions">
+            <a class="btn btn-outline btn-sm" href="login.html">
+              <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
+              Login
+            </a>
+            <a class="btn btn-primary btn-sm" href="login.html">Connect Bot</a>
+            <a class="btn btn-outline btn-sm" href="index.html#commands">Commands</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero" aria-labelledby="docs-title">
+      <div class="wrap docs-hero-inner">
+        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Documentation</span>
+        </nav>
+        <h1 id="docs-title">Documentation</h1>
+        <p>Dokumentasi Sora Cloud untuk Zhaa MD, dari koneksi pertama sampai referensi command, AI, downloader, manajemen grup, dan troubleshooting.</p>
+      </div>
+    </section>
+
+    <div class="wrap docs-layout">
+      <aside class="docs-sidebar" aria-label="Daftar halaman dokumentasi">
+        <button class="docs-menu-toggle" type="button" aria-expanded="true" aria-controls="docs-nav" data-docs-toggle>
+          Daftar halaman
+          <i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <nav class="docs-nav" id="docs-nav" aria-label="Halaman dokumentasi">
+          <a class="docs-nav-link" href="#getting-started" data-doc-link><span class="docs-nav-num">01</span> Getting Started</a>
+          <a class="docs-nav-link" href="#how-to-connect" data-doc-link><span class="docs-nav-num">02</span> How to Connect</a>
+          <a class="docs-nav-link" href="#command-guide" data-doc-link><span class="docs-nav-num">03</span> Command Guide</a>
+          <a class="docs-nav-link" href="#ai-guide" data-doc-link><span class="docs-nav-num">04</span> AI Guide</a>
+          <a class="docs-nav-link" href="#downloader-guide" data-doc-link><span class="docs-nav-num">05</span> Downloader Guide</a>
+          <a class="docs-nav-link" href="#group-management-guide" data-doc-link><span class="docs-nav-num">06</span> Group Management Guide</a>
+          <a class="docs-nav-link" href="#troubleshooting" data-doc-link><span class="docs-nav-num">07</span> Troubleshooting</a>
+          <a class="docs-nav-link" href="#faq-docs" data-doc-link><span class="docs-nav-num">08</span> FAQ</a>
+          <a class="docs-nav-link" href="#api-guide" data-doc-link><span class="docs-nav-num">09</span> API Guide</a>
+        </nav>
+        <p class="docs-nav-foot">Sora Cloud<br>Zhaa MD <span data-version>v--</span></p>
+      </aside>
+
+      <div class="docs-content">
+        <article class="doc-article" id="getting-started" data-doc-page>
+          <h2 class="doc-title">Getting Started</h2>
+          <p class="doc-lead">Panduan singkat untuk mengenal Zhaa MD dan memulai percakapan pertama di WhatsApp.</p>
+          <p>Zhaa MD adalah bot multifungsi untuk WhatsApp. Ia menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities ke dalam satu antarmuka chat.</p>
+
+          <div class="callout">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i> Status command</span>
+            <p>Badge status di situs ini diambil dari konfigurasi data. Command yang tercantum belum tentu aktif di backend. Baca status pada setiap command sebelum menggunakannya.</p>
+          </div>
+
+          <h3>Yang perlu disiapkan</h3>
+          <ul>
+            <li>Akun WhatsApp yang aktif.</li>
+            <li>Nomor bot resmi. Nomor belum dipublikasikan di situs ini sampai pemilik bot mengonfigurasinya.</li>
+            <li>Koneksi internet yang stabil.</li>
+            <li>Pemahaman dasar tentang prefix command.</li>
+          </ul>
+
+          <h3>Langkah pertama</h3>
+          <ol>
+            <li>Pastikan nomor bot resmi sudah tersedia. Jangan menggunakan nomor yang tidak jelas asalnya.</li>
+            <li>Simpan nomor bot ke kontak WhatsApp.</li>
+            <li>Buka chat dan kirim pesan sapaan.</li>
+            <li>Gunakan prefix titik untuk memanggil command, misalnya <code>.anime</code>.</li>
+            <li>Buka halaman Commands untuk melihat status ketersediaan tiap command.</li>
+          </ol>
+
+          <h3>Format command</h3>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel format command">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Elemen</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prefix</td><td><code>.</code> (titik)</td></tr>
+                <tr><td>Format</td><td><code>.command &lt;argumen&gt;</code></td></tr>
+                <tr><td>Contoh</td><td><code>.weather Jakarta</code></td></tr>
+                <tr><td>Status</td><td>Badge pada halaman Commands atau Command Guide</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout is-neutral">
+            <span class="callout-title"><i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i> Koneksi WhatsApp</span>
+            <p>Tombol Connect Bot membuka halaman login. Setelah login Google, dashboard menampilkan QR WhatsApp untuk dipindai dari menu Perangkat tertaut.</p>
+          </div>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#how-to-connect">How to Connect <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="how-to-connect" data-doc-page>
+          <h2 class="doc-title">How to Connect</h2>
+          <p class="doc-lead">Cara menghubungkan WhatsApp ke Zhaa MD melalui dashboard Sora Cloud.</p>
+
+          <div class="callout">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Penting</span>
+            <p>Koneksi WhatsApp dilakukan dengan memindai QR di dashboard. Jangan pernah membagikan QR, kode sesi, atau folder sesi kepada orang lain.</p>
+          </div>
+
+          <h3>Untuk pengguna</h3>
+          <ol>
+            <li>Klik Connect Bot, lalu masuk dengan akun Google.</li>
+            <li>Buka dashboard dan klik Hubungkan pada panel WhatsApp.</li>
+            <li>Di WhatsApp, buka Pengaturan &gt; Perangkat tertaut &gt; Tautkan perangkat.</li>
+            <li>Pindai QR yang tampil. Tunggu sampai status berubah menjadi Terhubung.</li>
+            <li>Kirim pesan pembuka, lalu gunakan command dengan prefix titik.</li>
+            <li>Jika bot tidak merespons, lihat bagian Troubleshooting.</li>
+          </ol>
+
+          <h3>Untuk pemilik bot</h3>
+          <p>Konektor memakai Baileys dan menyimpan sesi di folder <code>.wa-auth</code> pada server. Folder itu tidak boleh dibagikan atau dimasukkan ke repositori.</p>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi koneksi">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Kunci</th><th>Lokasi</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>SUPABASE_URL</code></td><td>Environment</td><td>URL proyek Supabase untuk login Google.</td></tr>
+                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Environment</td><td>Anon key Supabase. Publik, dilindungi Row Level Security.</td></tr>
+                <tr><td><code>SORA_DEV_BYPASS_AUTH</code></td><td>Environment</td><td>Hanya untuk pengembangan lokal. Jangan aktifkan di server publik.</td></tr>
+                <tr><td><code>whatsappNumber</code></td><td><code>config/bot.json</code></td><td>Nomor kontak bot. Opsional.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Jalankan <code>npm run build:data</code> setelah mengubah konfigurasi Supabase, lalu mulai ulang server dengan <code>npm start</code>.</p>
+          <p>Untuk integrasi API dan deployment Vercel, lihat <a href="#api-guide">API Guide</a>.</p>
+
+          <h3>QR tidak muncul?</h3>
+          <p>Pastikan login Supabase sudah dikonfigurasi dan konektor WhatsApp berjalan di server Node yang persisten. Vercel hanya menghosting situs dan gateway API, bukan sesi Baileys yang berjalan lama.</p>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#command-guide">Command Guide <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="command-guide" data-doc-page>
+          <h2 class="doc-title">Command Guide</h2>
+          <p class="doc-lead">Referensi seluruh command yang terdokumentasi, lengkap dengan kategori, contoh penggunaan, dan status ketersediaan.</p>
+
+          <div class="callout">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-terminal" aria-hidden="true"></i> Cara membaca status</span>
+            <p><strong>Via API</strong> berarti command dipetakan ke endpoint API. <strong>Bot-side</strong> berarti dijalankan oleh bot WhatsApp karena membutuhkan sesi, state grup, database, atau penjadwal. <strong>Belum dipetakan</strong> berarti endpoint pendukungnya belum tersedia.</p>
+          </div>
+
+          <h3>Anatomi command</h3>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel anatomi command">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Bagian</th><th>Contoh</th><th>Arti</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Nama</td><td><code>.ytmp3</code></td><td>Command yang dipanggil.</td></tr>
+                <tr><td>Argumen</td><td><code>&lt;url&gt;</code></td><td>Nilai yang wajib dikirim pengguna.</td></tr>
+                <tr><td>Opsi</td><td><code>[on|off]</code></td><td>Nilai opsional atau pilihan.</td></tr>
+                <tr><td>Media</td><td><code>(kirim gambar)</code></td><td>Command membutuhkan lampiran media.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Daftar command</h3>
+          <p>Dikelompokkan berdasarkan kategori. Urutan mengikuti konfigurasi data.</p>
+          <div id="doc-command-list"></div>
+          <noscript><p>Aktifkan JavaScript untuk menampilkan daftar command dari konfigurasi.</p></noscript>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#ai-guide">AI Guide <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="ai-guide" data-doc-page>
+          <h2 class="doc-title">AI Guide</h2>
+          <p class="doc-lead">Ringkasan kemampuan AI Zhaa MD, contoh pemakaian, dan batasan yang perlu diketahui.</p>
+
+          <h3>Kemampuan AI</h3>
+          <ul data-doc-feature-list="Artificial Intelligence">
+            <li>Daftar fitur dimuat dari konfigurasi data.</li>
+          </ul>
+
+          <h3>Contoh penggunaan</h3>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel contoh command AI">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Command</th><th>Contoh</th><th>Fungsi</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>.ai</code></td><td><code>.ai jelaskan hukum Newton</code></td><td>Percakapan dengan model AI.</td></tr>
+                <tr><td><code>.vision</code></td><td><code>.vision apa isi gambar ini</code></td><td>Menganalisis gambar yang dikirim.</td></tr>
+                <tr><td><code>.imagine</code></td><td><code>.imagine kota Tokyo saat hujan</code></td><td>Membuat gambar dari prompt.</td></tr>
+                <tr><td><code>.translate</code></td><td><code>.translate halo dunia</code></td><td>Menerjemahkan teks.</td></tr>
+                <tr><td><code>.summarize</code></td><td><code>.summarize &lt;teks panjang&gt;</code></td><td>Merangkum teks.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Privasi dan batasan</h3>
+          <ul>
+            <li>Teks, gambar, atau audio yang diproses AI dapat dikirim ke penyedia model. Hindari mengirim data sensitif.</li>
+            <li>Hasil AI bisa tidak akurat. Periksa kembali informasi penting.</li>
+            <li>Fitur AI memerlukan API key dan kuota pada sisi bot, bukan di halaman frontend.</li>
+            <li>Memori AI berlaku per chat dan dapat diatur dengan command terkait.</li>
+            <li>Status ketersediaan tiap command mengikuti badge pada referensi command.</li>
+          </ul>
+
+          <div class="callout is-neutral">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Keamanan</span>
+            <p>Jangan pernah menempelkan API key atau kredensial ke chat, situs ini, atau repositori publik.</p>
+          </div>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#downloader-guide">Downloader Guide <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="downloader-guide" data-doc-page>
+          <h2 class="doc-title">Downloader Guide</h2>
+          <p class="doc-lead">Cara memakai fitur downloader dan hal yang perlu diperhatikan sebelum mengunduh media.</p>
+
+          <h3>Fitur downloader</h3>
+          <ul data-doc-feature-list="Downloader">
+            <li>Daftar fitur dimuat dari konfigurasi data.</li>
+          </ul>
+
+          <h3>Cara memakai</h3>
+          <ol>
+            <li>Salin tautan media yang bersifat publik.</li>
+            <li>Kirim command yang sesuai dengan platform, misalnya <code>.tiktok &lt;url&gt;</code>.</li>
+            <li>Tunggu proses selesai. Ukuran file dan waktu proses bergantung pada media.</li>
+            <li>Jika gagal, pastikan tautan masih aktif dan dapat diakses tanpa login.</li>
+          </ol>
+
+          <div class="callout">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Hak cipta</span>
+            <p>Unduh hanya konten yang kamu berhak akses atau gunakan. Hormati hak cipta, ketentuan platform, dan privasi pemilik konten.</p>
+          </div>
+
+          <h3>Jika unduhan gagal</h3>
+          <ul>
+            <li>Periksa apakah tautan memerlukan login atau bersifat privat.</li>
+            <li>Coba kirim ulang tautan tanpa spasi tambahan.</li>
+            <li>Periksa apakah command berstatus tersedia pada backend.</li>
+            <li>Lihat Troubleshooting untuk langkah lanjutan.</li>
+          </ul>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#group-management-guide">Group Management Guide <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="group-management-guide" data-doc-page>
+          <h2 class="doc-title">Group Management Guide</h2>
+          <p class="doc-lead">Mengatur moderasi, sambutan, dan alat admin grup dengan aman.</p>
+
+          <h3>Fitur grup</h3>
+          <ul data-doc-feature-list="Group Management">
+            <li>Daftar fitur dimuat dari konfigurasi data.</li>
+          </ul>
+
+          <h3>Siapa yang bisa memakai</h3>
+          <ul>
+            <li>Admin grup dan owner bot biasanya memiliki akses ke command pengaturan.</li>
+            <li>Beberapa tindakan seperti promote, demote, atau kick memerlukan bot sebagai admin grup.</li>
+            <li>Hak akses dapat berbeda tergantung konfigurasi backend.</li>
+          </ul>
+
+          <h3>Praktik aman</h3>
+          <ol>
+            <li>Aktifkan satu fitur moderasi terlebih dahulu, lalu evaluasi hasilnya.</li>
+            <li>Tulis aturan grup yang jelas dengan fitur rules.</li>
+            <li>Gunakan sistem peringatan sebelum tindakan yang lebih berat.</li>
+            <li>Beri tahu anggota jika fitur anti-delete menyimpan pesan yang dihapus.</li>
+            <li>Matikan anti-tagall saat pengumuman penting benar-benar diperlukan.</li>
+          </ol>
+
+          <div class="callout is-neutral">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-users" aria-hidden="true"></i> Etika komunitas</span>
+            <p>Moderasi sebaiknya transparan. Jelaskan aturan, beri kesempatan, dan jangan memakai fitur otomatis untuk membungkam anggota tanpa alasan.</p>
+          </div>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#troubleshooting">Troubleshooting <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="troubleshooting" data-doc-page>
+          <h2 class="doc-title">Troubleshooting</h2>
+          <p class="doc-lead">Masalah umum dan langkah pemeriksaan awal sebelum melaporkan bug.</p>
+
+          <div class="accordion" data-accordion>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-1" id="ts-trigger-1">
+                Bot tidak merespons
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-1" role="region" aria-labelledby="ts-trigger-1" hidden>
+                <p>Pastikan nomor bot benar, bot tidak dalam mode maintenance, dan status koneksi tersedia. Jika baru menambah nomor, konfigurasi harus di-build ulang dan server dijalankan kembali.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-2" id="ts-trigger-2">
+                Command tidak dikenali
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-2" role="region" aria-labelledby="ts-trigger-2" hidden>
+                <p>Periksa prefix titik, ejaan command, dan jumlah argumen. Bandingkan dengan Command Guide. Command yang berstatus dalam pengembangan mungkin belum diimplementasikan di backend.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-3" id="ts-trigger-3">
+                Media gagal diunduh
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-3" role="region" aria-labelledby="ts-trigger-3" hidden>
+                <p>Gunakan tautan publik yang bisa dibuka tanpa login. Pastikan file tidak terlalu besar dan platform masih didukung. Coba satu tautan per command.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-4" id="ts-trigger-4">
+                Fitur AI error
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-4" role="region" aria-labelledby="ts-trigger-4" hidden>
+                <p>Kemungkinan penyebab: API key belum diatur, kuota habis, model tidak tersedia, atau input terlalu panjang. Hubungi pemilik bot untuk konfigurasi AI.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-5" id="ts-trigger-5">
+                Stiker tidak muncul
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-5" role="region" aria-labelledby="ts-trigger-5" hidden>
+                <p>Gunakan gambar atau video pendek dengan format yang didukung. Periksa batas ukuran dan pastikan media dikirim bersama command yang tepat.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="ts-panel-6" id="ts-trigger-6">
+                Bot tidak beraksi di grup
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="ts-panel-6" role="region" aria-labelledby="ts-trigger-6" hidden>
+                <p>Pastikan bot ada di grup, fitur diaktifkan, dan bot memiliki izin admin jika tindakan memerlukannya. Beberapa command hanya bisa dipakai admin.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3>Saat melaporkan bug</h3>
+          <ul>
+            <li>Sertakan command yang dipakai dan argumennya.</li>
+            <li>Jelaskan langkah reproduksi dan hasil yang diharapkan.</li>
+            <li>Salin pesan error jika ada.</li>
+            <li>Tambahkan screenshot tanpa data pribadi.</li>
+          </ul>
+          <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah WhatsApp atau GitHub resmi tersedia, tautan akan muncul di footer.</p>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#faq-docs">FAQ <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="faq-docs" data-doc-page>
+          <h2 class="doc-title">FAQ</h2>
+          <p class="doc-lead">Pertanyaan yang paling sering muncul tentang Zhaa MD.</p>
+
+          <div class="accordion" data-accordion>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-1" id="faq-doc-trigger-1">
+                Apa itu Zhaa MD?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-1" role="region" aria-labelledby="faq-doc-trigger-1" hidden>
+                <p>Zhaa MD adalah bot multifungsi untuk WhatsApp yang menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities dalam satu tempat.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-2" id="faq-doc-trigger-2">
+                Bagaimana cara menggunakan Zhaa MD?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-2" role="region" aria-labelledby="faq-doc-trigger-2" hidden>
+                <p>Simpan nomor bot resmi, buka chat WhatsApp, lalu kirim command dengan prefix titik. Nomor bot belum dicantumkan di situs ini; lihat <a href="#how-to-connect">How to Connect</a>.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-3" id="faq-doc-trigger-3">
+                Apakah Zhaa MD gratis?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-3" role="region" aria-labelledby="faq-doc-trigger-3" hidden>
+                <p>Belum ada informasi resmi mengenai harga atau paket akses. Status biaya akan diumumkan oleh developer melalui kanal resmi.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-4" id="faq-doc-trigger-4">
+                Bagaimana cara melihat daftar command?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-4" role="region" aria-labelledby="faq-doc-trigger-4" hidden>
+                <p>Buka <a href="#command-guide">Command Guide</a> di halaman ini atau halaman Commands di situs utama. Setiap command dilengkapi contoh penggunaan dan status.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-5" id="faq-doc-trigger-5">
+                Apakah Zhaa MD mendukung grup?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-5" role="region" aria-labelledby="faq-doc-trigger-5" hidden>
+                <p>Ya, ada kategori Group Management seperti welcome, anti-link, anti-spam, tag all, dan sistem peringatan. Ketersediaan tiap command tetap mengikuti status pada backend.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-6" id="faq-doc-trigger-6">
+                Apakah Zhaa MD memiliki fitur AI?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-6" role="region" aria-labelledby="faq-doc-trigger-6" hidden>
+                <p>Ada. Kategori Artificial Intelligence mencakup AI chat, pemahaman gambar, generator gambar, text to speech, speech to text, translator, summarizer, roleplay, dan memori per chat. Fitur AI memerlukan konfigurasi API key pada sisi bot.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-7" id="faq-doc-trigger-7">
+                Bagaimana cara melaporkan bug?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-7" role="region" aria-labelledby="faq-doc-trigger-7" hidden>
+                <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah tautan GitHub atau WhatsApp resmi tersedia, gunakan kanal tersebut dan sertakan command, langkah reproduksi, serta pesan error.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-doc-8" id="faq-doc-trigger-8">
+                Bagaimana cara menghubungi developer?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+              <div class="accordion-panel" id="faq-doc-8" role="region" aria-labelledby="faq-doc-trigger-8" hidden>
+                <p>Informasi kontak developer belum dipublikasikan di situs ini. Tautan WhatsApp dan GitHub akan muncul di footer setelah dikonfigurasi oleh pemilik bot.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-next">
+            <span>Selanjutnya</span>
+            <a href="#api-guide">API Guide <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="doc-article" id="api-guide" data-doc-page>
+          <h2 class="doc-title">API Guide</h2>
+          <p class="doc-lead">Integrasi REST untuk media, AI, canvas, Islami, dan tools di Sora Cloud.</p>
+
+          <div class="callout">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> API key hanya di server</span>
+            <p>Jangan pernah menaruh API key di HTML, JavaScript frontend, atau repositori publik. Proxy serverless membaca <code>SORA_API_KEY</code> dari environment.</p>
+          </div>
+
+          <h3>Konfigurasi</h3>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel konfigurasi API">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Variabel</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>SORA_API_URL</code></td><td>Base URL gateway API. Opsional; server memiliki default.</td></tr>
+                <tr><td><code>SORA_API_KEY</code></td><td>Kunci API. Wajib hanya untuk endpoint yang meminta key.</td></tr>
+                <tr><td><code>SUPABASE_URL</code></td><td>URL proyek Supabase untuk login Google.</td></tr>
+                <tr><td><code>SUPABASE_ANON_KEY</code></td><td>Anon key Supabase. Bersifat publik dan dilindungi Row Level Security.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Sebagian endpoint dapat dipanggil tanpa key. Endpoint AI, hosting manager, atau layanan tertentu membutuhkan key dari pengelola API.</p>
+
+          <h3>Gateway API</h3>
+          <p>Website menyediakan <code>GET /api/gateway</code>. Ada tiga cara memakai:</p>
+          <div class="doc-table-wrap" tabindex="0" role="region" aria-label="Tabel contoh pemanggilan gateway API">
+            <table class="doc-table">
+              <thead>
+                <tr><th>Mode</th><th>Contoh</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Katalog</td><td><code>/api/gateway?catalog=1</code></td><td>Daftar endpoint yang diizinkan.</td></tr>
+                <tr><td>Command</td><td><code>/api/gateway?cmd=brat&amp;text=Halo</code></td><td>Memakai pemetaan command Zhaa MD.</td></tr>
+                <tr><td>Endpoint</td><td><code>/api/gateway?endpoint=cv1&amp;text=Halo</code></td><td>Memanggil endpoint katalog secara langsung.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Contoh lain: <code>cmd=hdimg&amp;url=...</code>, <code>cmd=sholat&amp;provinsi=Jawa%20Barat&amp;kabkota=Kab.%20Kuningan</code>, atau <code>cmd=ytsearch&amp;q=lo-fi</code>.</p>
+
+          <h3>Arti status command</h3>
+          <ul>
+            <li><strong>Via API</strong> - command dipetakan ke endpoint API dan dipanggil lewat gateway.</li>
+            <li><strong>Bot-side</strong> - command membutuhkan sesi WhatsApp, state grup, database, atau penjadwal; tidak bisa berdiri sendiri sebagai HTTP API.</li>
+            <li><strong>Belum dipetakan</strong> - belum ada endpoint API yang cocok untuk command tersebut.</li>
+          </ul>
+          <p>Pengingat waktu sholat adalah contoh bot-side: jadwal diambil dari endpoint Islami, lalu bot menyimpan preferensi pengguna dan menjalankan penjadwal. Gateway API menyediakan data jadwal, bukan pengingat berulang tanpa state.</p>
+
+          <h3>Login Google dan Supabase</h3>
+          <p>Situs menyediakan login hanya melalui Google. Supabase menangani OAuth dan menyimpan profil pengguna.</p>
+          <ol>
+            <li>Buat proyek Supabase.</li>
+            <li>Aktifkan provider Google di Authentication &gt; Providers, lalu isi Client ID dan Client Secret dari Google Cloud.</li>
+            <li>Tambahkan URL situs dan redirect URL di Auth &gt; URL Configuration.</li>
+            <li>Jalankan <code>supabase/schema.sql</code> di SQL Editor.</li>
+            <li>Isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code>, lalu jalankan <code>npm run build:data</code>.</li>
+          </ol>
+          <p>Jika konfigurasi kosong, dialog login menampilkan status konfigurasi dan tidak membuat sesi palsu.</p>
+
+          <h3>Deploy di Vercel</h3>
+          <ol>
+            <li>Impor folder proyek ke Vercel.</li>
+            <li>Tambahkan <code>SORA_API_KEY</code>, <code>SUPABASE_URL</code>, dan <code>SUPABASE_ANON_KEY</code> di Project Settings &gt; Environment Variables.</li>
+            <li>Deploy. Fungsi di folder <code>api/</code> menjadi serverless endpoint, sementara HTML dan aset disajikan statis.</li>
+            <li>Jalankan <code>npm run build:data</code> setiap kali JSON atau konfigurasi berubah.</li>
+          </ol>
+
+          <div class="callout is-neutral">
+            <span class="callout-title"><i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i> Batasan</span>
+            <p>Ketersediaan upstream dapat berubah, rate limit dapat diterapkan, dan gateway hanya mengizinkan endpoint dari katalog. Gateway tidak menerima URL arbitrer dari pengguna. Endpoint spam dan manipulasi engagement diblokir secara default.</p>
+          </div>
+
+          <div class="doc-next">
+            <span>Kembali ke awal</span>
+            <a href="#getting-started">Getting Started <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html#home" aria-label="Sora Cloud - Home">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+            </svg>
+            <span class="brand-word">Sora Cloud</span>
+          </a>
+          <p class="footer-desc">Sora Cloud - pusat informasi dan antarmuka untuk Zhaa MD, WhatsApp multifunction bot.</p>
+          <p class="footer-chrome">Y2K // CHROME // API CLOUD</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Navigate</h2>
+          <a href="index.html#home">Home</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#commands">Commands</a>
+          <a href="docs.html">Documentation</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Features</h2>
+          <a href="index.html#features">Downloader</a>
+          <a href="index.html#features">Artificial Intelligence</a>
+          <a href="index.html#features">Anime &amp; Otaku</a>
+          <a href="index.html#features">Sticker &amp; Media</a>
+          <a href="index.html#features">Games</a>
+          <a href="index.html#features">Group Management</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Documentation</h2>
+          <a href="#getting-started">Getting Started</a>
+          <a href="#command-guide">Command Guide</a>
+          <a href="#ai-guide">AI Guide</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+          <a href="#faq-docs">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Contact</h2>
+          <span class="footer-muted" data-contact-whatsapp>
+            <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+            WhatsApp
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+          <span class="footer-muted" data-contact-github>
+            <i class="fa-icon fa-brands fa-github" aria-hidden="true"></i>
+            GitHub
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+          <span class="footer-muted" data-contact-email>
+            <i class="fa-icon fa-solid fa-envelope" aria-hidden="true"></i>
+            Email
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Sora Cloud. All rights reserved.</span>
+        <div class="footer-bottom-meta">
+          <span>Dibuat oleh Zhaa</span>
+          <a href="index.html#home">Beranda</a>
+          <a href="#getting-started">Kembali ke dokumentasi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  
+
+  <script src="assets/js/data.generated.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/docs.js" defer></script>
+</body>
+</html>

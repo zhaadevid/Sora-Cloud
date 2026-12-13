@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SORA CLOUD</title>
+  <meta name="description" content="Sora Cloud adalah pusat informasi Zhaa MD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <meta name="theme-color" content="#070709">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sora Cloud">
+  <meta property="og:url" content="https://sora-cloud.vercel.app/">
+  <meta property="og:title" content="SORA CLOUD">
+  <meta property="og:description" content="Sora Cloud adalah pusat informasi Zhaa MD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SORA CLOUD">
+  <meta name="twitter:description" content="Sora Cloud adalah pusat informasi Zhaa MD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.">
+  <link rel="canonical" href="https://sora-cloud.vercel.app/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Sora Cloud",
+      "url": "https://sora-cloud.vercel.app/",
+      "description": "Pusat informasi Zhaa MD, WhatsApp multifunction bot dengan AI, anime, downloader, games, sticker maker, group management, dan utilities.",
+      "inLanguage": "id-ID"
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html#home" aria-label="Sora Cloud - Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+        </svg>
+        <span class="brand-word">Sora Cloud</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#commands">Commands</a>
+        <a class="nav-link" href="docs.html">Documentation</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm auth-trigger" href="login.html">
+          <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
+          Login
+        </a>
+        <a class="btn btn-outline btn-sm" href="login.html">
+          Connect Bot
+          <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu" data-nav-toggle>
+          <i class="fa-icon fa-solid fa-bars" aria-hidden="true" data-nav-icon></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap">
+        <nav class="mobile-nav" aria-label="Navigasi mobile">
+          <a class="nav-link" href="#home">Home <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="#features">Features <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="#commands">Commands <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="docs.html">Documentation <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="nav-link" href="#about">About <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <div class="mobile-menu-actions">
+            <a class="btn btn-outline btn-sm" href="login.html">
+              <i class="fa-icon fa-solid fa-user" aria-hidden="true"></i>
+              Login
+            </a>
+            <a class="btn btn-primary btn-sm" href="login.html">Connect Bot</a>
+            <a class="btn btn-outline btn-sm" href="docs.html">Read Docs</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-vanta" id="vanta-clouds" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="hero-lottie" id="hero-lottie" aria-hidden="true"></span>
+            WhatsApp Multifunction Bot
+            <span class="eyebrow-code">Y2K // CHROME</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">One Bot. Endless Possibilities<span class="accent">.</span></h1>
+          <p class="hero-lead">Zhaa MD adalah WhatsApp multifunction bot yang menghadirkan AI, anime, downloader, games, sticker maker, dan berbagai tools dalam satu platform.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features">
+              Explore Features
+              <i class="fa-icon fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-outline" href="login.html">
+              <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Connect WhatsApp
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Informasi singkat Zhaa MD">
+            <div class="stat">
+              <div class="stat-value">
+                <span class="status-dot is-offline" data-bot-status-dot></span>
+                <span data-bot-status>Offline</span>
+              </div>
+              <div class="stat-label">Bot Status</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" data-total-features>--</div>
+              <div class="stat-label">Total Features</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" data-total-commands>--</div>
+              <div class="stat-label">Command Reference</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" data-version>v--</div>
+              <div class="stat-label">Version</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="hero-vertical" aria-hidden="true">Y2K / CHROME / API CLOUD</span>
+          <span class="hero-orb" aria-hidden="true"></span>
+          <div class="bot-preview">
+            <div class="preview-window" role="img" aria-label="Ilustrasi antarmuka percakapan Zhaa MD di WhatsApp">
+              <div class="preview-bar">
+                <span class="window-dots"><span></span><span></span><span></span></span>
+                <span>Zhaa MD / Preview</span>
+              </div>
+              <div class="chat-head">
+                <span class="chat-avatar">Z</span>
+                <div>
+                  <div class="chat-title">Zhaa MD</div>
+                  <div class="chat-sub">WhatsApp Bot - Pratinjau antarmuka</div>
+                </div>
+                <div class="chat-head-icons">
+                  <i class="fa-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <i class="fa-icon fa-solid fa-circle-info" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="chat-body">
+                <span class="chat-day">Pratinjau</span>
+                <div class="bubble bubble-bot">Halo. Saya Zhaa MD, bot multifungsi WhatsApp. Jelajahi fitur atau kirim command dengan prefix titik.</div>
+                <div class="menu-card">
+                  <div class="menu-card-head">
+                    <i class="fa-icon fa-solid fa-layer-group" aria-hidden="true"></i>
+                    Kategori
+                  </div>
+                  <div class="menu-row">
+                    <i class="fa-icon fa-solid fa-download" aria-hidden="true"></i>
+                    <span>Downloader</span>
+                    <span>01</span>
+                  </div>
+                  <div class="menu-row">
+                    <i class="fa-icon fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <span>Artificial Intelligence</span>
+                    <span>02</span>
+                  </div>
+                  <div class="menu-row">
+                    <i class="fa-icon fa-solid fa-torii-gate" aria-hidden="true"></i>
+                    <span>Anime &amp; Otaku</span>
+                    <span>03</span>
+                  </div>
+                  <div class="menu-row">
+                    <i class="fa-icon fa-solid fa-note-sticky" aria-hidden="true"></i>
+                    <span>Sticker &amp; Media</span>
+                    <span>04</span>
+                  </div>
+                </div>
+                <div class="bubble bubble-user">.anime</div>
+                <div class="bubble bubble-bot">Contoh respons akan muncul di sini sebagai kartu, teks, atau media.<span class="bubble-meta">Ilustrasi</span></div>
+                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+              <div class="chat-input">
+                <div class="chat-field">Ketik command...</div>
+                <span class="chat-send"><i class="fa-icon fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+              </div>
+            </div>
+            <p class="preview-caption">Ilustrasi antarmuka - tampilan sebenarnya dapat berbeda</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="wrap" style="padding-block: 24px;">
+        <div class="callout">
+          <p>Aktifkan JavaScript untuk menampilkan daftar fitur, command, dan data konfigurasi dari Zhaa MD.</p>
+        </div>
+      </div>
+    </noscript>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 - Kemampuan <span class="eyebrow-code">CORE</span></p>
+          <h2 class="section-title" id="features-title">Everything in one chat.</h2>
+          <p class="section-lead">Sepuluh kategori fitur, dari mengunduh media dan mengobrol dengan AI sampai mengelola grup dan membangun koleksi. Cari, filter, lalu buka referensi command tiap kategori. Ketersediaan tiap fitur mengikuti status command pada backend.</p>
+        </div>
+
+        <div class="features-toolbar reveal">
+          <div class="toolbar-top">
+            <div class="search-field">
+              <i class="fa-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label class="sr-only" for="feature-search">Cari fitur atau kategori</label>
+              <input class="search-input" id="feature-search" type="search" placeholder="Cari fitur atau kategori..." autocomplete="off">
+              <button class="search-clear" type="button" data-clear="feature-search" aria-label="Hapus pencarian fitur" hidden>
+                <i class="fa-icon fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="results-note" id="feature-results" aria-live="polite"></p>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Filter</span>
+            <div class="filter-chips" id="feature-filters" role="group" aria-label="Filter kategori fitur"></div>
+          </div>
+        </div>
+
+        <div class="feature-grid" id="feature-grid"></div>
+      </div>
+    </section>
+
+    <section class="section commands-section" id="commands" aria-labelledby="commands-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 - Referensi <span class="eyebrow-code">API</span></p>
+          <h2 class="section-title" id="commands-title">Command directory.</h2>
+          <p class="section-lead">Setiap command dilengkapi kategori, deskripsi, contoh penggunaan, dan status. <strong>Via API</strong> berarti command dipetakan ke endpoint API, <strong>Bot-side</strong> berarti dijalankan oleh bot WhatsApp, dan <strong>Belum dipetakan</strong> berarti endpoint pendukungnya belum tersedia.</p>
+        </div>
+
+        <div class="commands-toolbar reveal">
+          <div class="toolbar-top">
+            <div class="search-field">
+              <i class="fa-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <label class="sr-only" for="command-search">Cari command</label>
+              <input class="search-input" id="command-search" type="search" placeholder="Cari command, kategori, atau kegunaan..." autocomplete="off">
+              <button class="search-clear" type="button" data-clear="command-search" aria-label="Hapus pencarian command" hidden>
+                <i class="fa-icon fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="results-note" id="command-results" aria-live="polite"></p>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Kategori</span>
+            <div class="filter-chips" id="command-filters" role="group" aria-label="Filter kategori command"></div>
+          </div>
+          <div class="commands-meta">
+            <span class="meta-item"><span class="status-dot"></span> Via API: <span data-status-count="api">0</span></span>
+            <span class="meta-item">Bot-side: <span data-status-count="local">0</span></span>
+            <span class="meta-item">Belum dipetakan: <span data-status-count="planned">0</span></span>
+            <span class="meta-item">Prefix: <code>.</code></span>
+          </div>
+        </div>
+
+        <div class="command-grid" id="command-grid"></div>
+
+        <div class="commands-footer">
+          <button class="btn btn-outline btn-sm" type="button" id="command-more" hidden>Muat lebih banyak</button>
+          <p class="results-note" id="command-legend">Status ketersediaan mengikuti konfigurasi data. Periksa badge pada setiap command.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="documentation" aria-labelledby="documentation-title">
+      <div class="wrap docs-grid">
+        <div class="docs-intro reveal">
+          <div class="section-head">
+            <p class="eyebrow">03 - Panduan <span class="eyebrow-code">DOCS</span></p>
+            <h2 class="section-title" id="documentation-title">Read before you type.</h2>
+            <p class="section-lead">Dokumentasi tersusun dari langkah koneksi, referensi command, panduan AI, downloader, dan manajemen grup, sampai troubleshooting dan FAQ.</p>
+          </div>
+          <a class="btn btn-outline" href="docs.html">
+            Buka Dokumentasi
+            <i class="fa-icon fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <div class="docs-chrome-mark" aria-hidden="true">API</div>
+        </div>
+
+        <div class="doc-index reveal reveal-delay-1">
+          <a class="doc-index-link" href="docs.html#getting-started">
+            <span class="doc-index-num">01</span>
+            <span class="doc-index-name">Getting Started</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#how-to-connect">
+            <span class="doc-index-num">02</span>
+            <span class="doc-index-name">How to Connect</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#command-guide">
+            <span class="doc-index-num">03</span>
+            <span class="doc-index-name">Command Guide</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#ai-guide">
+            <span class="doc-index-num">04</span>
+            <span class="doc-index-name">AI Guide</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#downloader-guide">
+            <span class="doc-index-num">05</span>
+            <span class="doc-index-name">Downloader Guide</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#group-management-guide">
+            <span class="doc-index-num">06</span>
+            <span class="doc-index-name">Group Management Guide</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#troubleshooting">
+            <span class="doc-index-num">07</span>
+            <span class="doc-index-name">Troubleshooting</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#faq-docs">
+            <span class="doc-index-num">08</span>
+            <span class="doc-index-name">FAQ</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="doc-index-link" href="docs.html#api-guide">
+            <span class="doc-index-num">09</span>
+            <span class="doc-index-name">API Guide</span>
+            <i class="fa-icon fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">04 - Tentang <span class="eyebrow-code">PROFILE</span></p>
+          <h2 class="about-title" id="about-title">Built for Your WhatsApp Experience.</h2>
+          <p class="about-desc">Zhaa MD menghadirkan berbagai tools dan hiburan dalam satu bot WhatsApp. Dirancang untuk memberikan pengalaman yang praktis, fleksibel, dan mudah digunakan.</p>
+          <div class="about-signature">Zhaa - WhatsApp Bot</div>
+        </div>
+
+        <dl class="about-meta reveal reveal-delay-1">
+          <div class="about-meta-row">
+            <dt>Website</dt>
+            <dd>Sora Cloud</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>Product Name</dt>
+            <dd>Zhaa MD</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>Platform</dt>
+            <dd>WhatsApp</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>Category</dt>
+            <dd>Multifunction Bot</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>Developer</dt>
+            <dd>Zhaa</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>Current Version</dt>
+            <dd data-version>v--</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-side reveal">
+          <div class="section-head">
+            <p class="eyebrow">05 - Bantuan <span class="eyebrow-code">SUPPORT</span></p>
+            <h2 class="section-title" id="faq-title">Questions, answered.</h2>
+          </div>
+          <p class="faq-side-note">Belum menemukan jawaban? Buka <a href="docs.html#troubleshooting">Troubleshooting</a> atau halaman <a href="docs.html">dokumentasi</a> untuk panduan yang lebih lengkap.</p>
+        </div>
+
+        <div class="accordion reveal reveal-delay-1" data-accordion>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-1" id="faq-trigger-1">
+                Apa itu Zhaa MD?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" hidden>
+              <p>Zhaa MD adalah bot multifungsi untuk WhatsApp yang menggabungkan downloader, AI, anime, sticker maker, games, manajemen grup, dan utilities dalam satu tempat.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
+                Bagaimana cara menggunakan Zhaa MD?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+              <p>Simpan nomor bot resmi, buka chat WhatsApp, lalu kirim command dengan prefix titik, misalnya <code>.anime</code>. Nomor bot belum dicantumkan di situs ini; lihat <a href="docs.html#how-to-connect">How to Connect</a> untuk status terbaru.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
+                Apakah Zhaa MD gratis?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+              <p>Belum ada informasi resmi mengenai harga atau paket akses. Status biaya akan diumumkan oleh developer melalui kanal resmi.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
+                Bagaimana cara melihat daftar command?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" hidden>
+              <p>Gunakan halaman <a href="#commands">Commands</a> di situs ini atau buka <a href="docs.html#command-guide">Command Guide</a> di dokumentasi. Setiap command dilengkapi kategori, contoh penggunaan, dan status ketersediaan.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-5" id="faq-trigger-5">
+                Apakah Zhaa MD mendukung grup?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" hidden>
+              <p>Ya, ada kategori Group Management seperti welcome, anti-link, anti-spam, tag all, dan sistem peringatan. Ketersediaan tiap command tetap mengikuti status pada backend.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-6" id="faq-trigger-6">
+                Apakah Zhaa MD memiliki fitur AI?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-6" role="region" aria-labelledby="faq-trigger-6" hidden>
+              <p>Ada. Kategori Artificial Intelligence mencakup AI chat, pemahaman gambar, generator gambar, text to speech, speech to text, translator, summarizer, roleplay, dan memori per chat. Fitur AI memerlukan konfigurasi API key pada sisi bot.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-7" id="faq-trigger-7">
+                Bagaimana cara melaporkan bug?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-7" role="region" aria-labelledby="faq-trigger-7" hidden>
+              <p>Kanal kontak resmi belum dikonfigurasi di situs ini. Setelah tautan GitHub atau WhatsApp resmi tersedia, gunakan kanal tersebut dan sertakan command, langkah reproduksi, serta pesan error.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-8" id="faq-trigger-8">
+                Bagaimana cara menghubungi developer?
+                <span class="accordion-icon"><i class="fa-icon fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq-panel-8" role="region" aria-labelledby="faq-trigger-8" hidden>
+              <p>Informasi kontak developer belum dipublikasikan di situs ini. Tautan WhatsApp dan GitHub akan muncul di footer setelah dikonfigurasi oleh pemilik bot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html#home" aria-label="Sora Cloud - Home">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9.5 22h13a4.5 4.5 0 0 0 .3-8.99A6.5 6.5 0 0 0 10 14.4 4 4 0 0 0 9.5 22Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m16 6.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="#6f5cf5"/>
+            </svg>
+            <span class="brand-word">Sora Cloud</span>
+          </a>
+          <p class="footer-desc">Sora Cloud - pusat informasi dan antarmuka untuk Zhaa MD, WhatsApp multifunction bot.</p>
+          <p class="footer-chrome">Y2K // CHROME // API CLOUD</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Navigate</h2>
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#commands">Commands</a>
+          <a href="docs.html">Documentation</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Features</h2>
+          <a href="#features" data-feature-jump="Downloader">Downloader</a>
+          <a href="#features" data-feature-jump="Artificial Intelligence">Artificial Intelligence</a>
+          <a href="#features" data-feature-jump="Anime &amp; Otaku">Anime &amp; Otaku</a>
+          <a href="#features" data-feature-jump="Sticker &amp; Media Maker">Sticker &amp; Media</a>
+          <a href="#features" data-feature-jump="Games &amp; Entertainment">Games</a>
+          <a href="#features" data-feature-jump="Group Management">Group Management</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Documentation</h2>
+          <a href="docs.html#getting-started">Getting Started</a>
+          <a href="docs.html#command-guide">Command Guide</a>
+          <a href="docs.html#ai-guide">AI Guide</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+          <a href="docs.html#faq-docs">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Contact</h2>
+          <span class="footer-muted" data-contact-whatsapp>
+            <i class="fa-icon fa-brands fa-whatsapp" aria-hidden="true"></i>
+            WhatsApp
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+          <span class="footer-muted" data-contact-github>
+            <i class="fa-icon fa-brands fa-github" aria-hidden="true"></i>
+            GitHub
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+          <span class="footer-muted" data-contact-email>
+            <i class="fa-icon fa-solid fa-envelope" aria-hidden="true"></i>
+            Email
+            <span class="mini-label">Belum tersedia</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Sora Cloud. All rights reserved.</span>
+        <div class="footer-bottom-meta">
+          <span>Dibuat oleh Zhaa</span>
+          <a href="docs.html#getting-started">Getting Started</a>
+          <a href="#home">Kembali ke atas</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  
+
+  <script src="assets/js/data.generated.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/effects.js" defer></script>
+</body>
+</html>
