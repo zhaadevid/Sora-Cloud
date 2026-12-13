@@ -182,6 +182,15 @@ Command `.lirikvid <judul lagu>` (juga `.vlirikvid`) mencari lagu, mengambil lir
 
 Halaman `lirik.html` menampilkan artwork, judul, dan artis di atas daftar lirik pada panggung gelap dengan teks putih. Baris aktif diperbesar dan teksnya terisi mengikuti waktu lagu (efek karaoke) memakai `clip-path`, bukan gradien. Jika LRCLIB menyediakan timing per kata, tiap kata terisi sendiri secara halus. Audio diambil dari endpoint YouTube Music gateway bila tersedia; jika tidak, lirik tetap tampil tanpa sinkronisasi. Bilah progres dapat diklik untuk seek, dan setiap baris lirik dapat diklik untuk melompat ke waktunya.
 
+## Video lirik terminal (`.vcodelyrics`)
+
+Command `.vcodelyrics <judul lagu>` merender video MP4 vertikal (720x1280) bergaya terminal: artwork lagu, panel terminal, lirik dengan isi karaoke per kata, dan status bar waktu/progres.
+
+- Membutuhkan **ffmpeg + ffprobe** dengan `libass` dan `libx264` di server.
+- Durasi dibatasi `SORA_CODELYRICS_MAX_SECONDS` (default 90 detik) agar file dan proses tetap wajar.
+- Tema (header, warna aksen, baris kode) dapat dibuat AI jika `XKIRO_API_KEY` diisi. Default model: `meta/muse-ember-1.1:free`, base URL `XKIRO_BASE_URL` (opsional) dan `XKIRO_MODEL` dapat diubah. Tanpa key, dipakai tema bawaan.
+- Video dikirim lewat konektor Baileys. Konektor Cloud API hanya membalas teks.
+
 ## System dan Inspect di WhatsApp
 
 - `.vping` mengirim menu box-drawing berisi platform, CPU, load, RAM, storage, uptime, versi Node, dan latensi ping jaringan.

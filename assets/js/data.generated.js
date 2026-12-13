@@ -1266,6 +1266,13 @@ window.ZHAA_DATA = {
       "status": "local"
     },
     {
+      "name": ".codelyrics",
+      "category": "Downloader",
+      "description": "Membuat video lirik bergaya terminal dari lagu (butuh ffmpeg).",
+      "usage": ".vcodelyrics <judul lagu>",
+      "status": "local"
+    },
+    {
       "name": ".inspect",
       "category": "Search & Utilities",
       "description": "Mengambil informasi halaman web dan screenshot bila browser tersedia.",

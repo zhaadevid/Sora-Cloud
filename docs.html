@@ -208,6 +208,8 @@
                 <tr><td><code>WA_VERIFY_TOKEN</code></td><td>Environment</td><td>Token verifikasi webhook Cloud API.</td></tr>
                 <tr><td><code>WA_WEBHOOK_SECRET</code></td><td>Environment</td><td>Secret untuk memvalidasi signature webhook (atau <code>WA_APP_SECRET</code> dari Meta).</td></tr>
                 <tr><td><code>WA_MODE</code></td><td>Environment</td><td>Set <code>cloud</code> di server Node untuk memakai Cloud API; default Baileys (QR).</td></tr>
+                <tr><td><code>XKIRO_API_KEY</code></td><td>Environment</td><td>Opsional. Mengaktifkan AI untuk tema video lirik terminal.</td></tr>
+                <tr><td><code>XKIRO_MODEL</code></td><td>Environment</td><td>Model AI, default <code>meta/muse-ember-1.1:free</code>.</td></tr>
                 <tr><td><code>whatsappNumber</code></td><td><code>config/bot.json</code></td><td>Nomor kontak bot. Opsional.</td></tr>
               </tbody>
             </table>
@@ -325,7 +327,8 @@
           </ol>
 
           <h3>Lirik lagu (<code>.lirikvid</code>)</h3>
-          <p>Kirim <code>.lirikvid judul lagu</code> (atau <code>.vlirikvid</code>). Bot mencari lirik tersinkron lalu membalas cuplikan lirik beserta tautan pemutar lirik. Halaman <a href="lirik">lirik.html</a> menampilkan teks utama yang terisi mengikuti lagu, dengan bilah progres di dalam teks.</p>
+          <p>Kirim <code>.lirikvid judul lagu</code> (atau <code>.vlirikvid</code>). Bot mencari lirik tersinkron lalu membalas cuplikan lirik beserta tautan pemutar lirik. Halaman <a href="lirik">pemutar lirik</a> menampilkan teks utama yang terisi mengikuti lagu, dengan bilah progres di dalam teks.</p>
+          <p><code>.vcodelyrics judul lagu</code> merender video lirik bergaya terminal (MP4 vertikal) dengan animasi per kata. Fitur ini membutuhkan ffmpeg dengan libass/libx264 di server, dan hanya dikirim melalui konektor Baileys. Tema video dapat dibuat AI bila <code>XKIRO_API_KEY</code> diisi (model default <code>meta/muse-ember-1.1:free</code>).</p>
 
           <div class="callout">
             <span class="callout-title"><i class="fa-icon fa-solid fa-shield-halved" aria-hidden="true"></i> Hak cipta</span>
