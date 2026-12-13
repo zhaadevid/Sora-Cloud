@@ -256,6 +256,8 @@ Console panel adalah pengganti terminal lokal: `npm run build:data` juga bisa di
   Jika tidak ada IP publik, gunakan Cloudflare Tunnel (`cloudflared tunnel --url http://127.0.0.1:26531`) atau layanan serupa.
 - Setelah domain HTTPS aktif, perbarui Supabase Site URL dan Redirect URLs ke `https://wa.domain-anda.com` dan `https://wa.domain-anda.com/dashboard.html`.
 
+Fork Baileys (`vendor/baileys`) dan `libsignal` (`vendor/libsignal`) sudah divendorkan, jadi instalasi tidak membutuhkan akses `git` ke GitHub. Jika panel memblokir install-scripts untuk `whatsapp-rust-bridge`, setujui script itu lewat kebijakan npm panel.
+
 Peringatan `npm warn install-scripts ... blocked` bukan error fatal. Jika Baileys gagal dimuat saat QR dibuat, jalankan `npm rebuild @whiskeysockets/baileys protobufjs` atau setujui script-nya dengan `npm install-scripts approve @whiskeysockets/baileys protobufjs`.
 
 Base URL resmi: `https://sora-cloud.vercel.app`.
